@@ -80,7 +80,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-808fa2b54be4417f9355fb1d1925d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -126,10 +126,10 @@ window.Quarto = {
 <meta name="citation_author" content="Bryce Frank">
 <meta name="citation_author" content="KaDonna Randolph">
 <meta name="citation_author" content="Jim Westfall">
-<meta name="citation_publication_date" content="2026-11-20">
-<meta name="citation_cover_date" content="2026-11-20">
+<meta name="citation_publication_date" content="2026-11-30">
+<meta name="citation_cover_date" content="2026-11-30">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-11-20">
+<meta name="citation_online_date" content="2026-11-30">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="Forest Ecology and Management">
 <meta name="citation_reference" content="citation_title=A spatial and temporal assessment of nonresponse in the national forest inventory of the US; citation_author=James A Westfall; citation_author=Todd A Schroeder; citation_author=Joseph M McCollum; citation_author=Paul L Patterson; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_issue=8; citation_volume=194; citation_firstpage=530; citation_journal_title=Environmental Monitoring and Assessment; citation_publisher=Springer;">
@@ -281,13 +281,14 @@ window.Quarto = {
 <section id="study-area" class="level3" data-number="2.1">
 <h3 data-number="2.1" class="anchored" data-anchor-id="study-area"><span class="header-section-number">2.1</span> Study Area</h3>
 <p>To achieve an adequately comprehensive assessment of the anticipated statistical consequences of our simulated VAE scenarios, we focused this study on three US states (Maine, Alabama, and Montana) distinct with respect to i) the national FIA Program’s underlying regional structure; ii) their nominally prescribed FIA inventory cycle lengths; and iii) the extant range of forest types and conditions, levels of primary productivity, and ecological disturbance regimes across CONUS.</p>
+<p>The Northern Research Station (NRS) FIA state of ME is under an operational 5-year inventory cycle. The Southern Research Station (SRS) FIA state of AL is under an operational 7-year inventory cycle. The Rocky Mountain Research Station (RMRS) FIA state of MT is on an operational 10-year inventory cycle. <span style="color:red;">Add some stuff about ecoprovinces in each state?</span></p>
 <!-- ---
 title: "initial-notation" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 </section>
 <section id="sample-locations-micropanels-and-macropanels" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="sample-locations-micropanels-and-macropanels"><span class="header-section-number">2.2</span> Sample locations, micropanels, and macropanels</h3>
-<p>In a subsequent section, we describe our use of FIA forest vegetation measurement data obtained at fixed sample locations at various points in time. However, it is useful to begin with a notation focused solely on individual, time-invariant sample locations, and sets thereof aggregated into partitions of varying size.</p>
+<p>In a subsequent section, we describe our use of FIA forest vegetation remeasurement data obtained at fixed sample locations at various points in time. However, it is useful to begin with a notation focused solely on individual, time-invariant sample locations, and sets thereof aggregated into partitions of varying size.</p>
 <section id="sample-locations" class="level4" data-number="2.2.1">
 <h4 data-number="2.2.1" class="anchored" data-anchor-id="sample-locations"><span class="header-section-number">2.2.1</span> Sample locations</h4>
 <p>Let</p>
@@ -298,12 +299,12 @@ title: "initial-notation" (commenting out title to keep it from replacing main t
 <p>Let</p>
 <p><span class="math display">\[\mathcal{Q} = \{q_r : \ r=1, \ldots, R\}\]</span></p>
 <p>be a set of “micropanels” <span class="math inline">\(q_r\)</span> that partition the <span class="math inline">\(n\)</span> sample locations into approximately equivalently-sized subsets, such that each <span class="math inline">\(q_r \in \mathcal{Q}\)</span> achieves approximate spatial dispersion across the focal state of each of the <span class="math inline">\(\mathbf{s}_i\)</span> it contains. The <span class="math inline">\(q_r\)</span> defined here are meant to correspond to collections of sample locations referred to in the FIA Program as “Panel 70’s”, which imply <span class="math inline">\(R = 70\)</span>, or “Panel 140’s”, which imply <span class="math inline">\(R = 140\)</span>.</p>
-<p>In CONUS states where the FIA Program is administered by the Pacific Northwest Research Station, <span class="math inline">\(R = 140\)</span> in present day inventory operations. In the rest of the CONUS states, <span class="math inline">\(R = 70\)</span>. Though this notation is intended to be flexible enough to accommodate a range of possible values of <span class="math inline">\(R\)</span>, in this study we don’t consider PNWRS states, and so we’ll only consider <span class="math inline">\(R = 70\)</span> for practical purposes.</p>
+<p>In CONUS states where the FIA Program is administered by the Pacific Northwest Research Station, <span class="math inline">\(R = 70\)</span> or <span class="math inline">\(R = 140\)</span> in present day inventory operations. In the rest of the CONUS states, <span class="math inline">\(R = 70\)</span> only. Though this notation is intended to be flexible enough to accommodate a range of possible values of <span class="math inline">\(R\)</span>, in this study we don’t consider PNWRS states, and so we’ll only consider <span class="math inline">\(R = 70\)</span> for practical purposes.</p>
 </section>
 <section id="macropanels" class="level4" data-number="2.2.3">
 <h4 data-number="2.2.3" class="anchored" data-anchor-id="macropanels"><span class="header-section-number">2.2.3</span> Macropanels</h4>
-<p>The <span class="math inline">\(R\)</span> micropanels can be further aggregated into the set of <span class="math inline">\(M\)</span> macropanels</p>
-<p><span class="math display">\[\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}\]</span> for any value of <span class="math inline">\(M\)</span> such that <span class="math inline">\(M \vert R\)</span>; that is, such that <span class="math inline">\(R\)</span> is evenly divisible by <span class="math inline">\(M\)</span>, and so the macropanels <span class="math inline">\(P_m \in \mathcal{P}_M\)</span> are perfectly evenly partitioned by the micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span> (though the micropanels themselves may contain slightly different numbers of <span class="math inline">\(\mathbf{s}_i\)</span>.</p>
+<p>The <span class="math inline">\(R\)</span> micropanels can be further aggregated into the set of <span class="math inline">\(M\)</span> macropanels <span class="math inline">\(\mathcal{P}_M\)</span>, where</p>
+<p><span class="math display">\[\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}\]</span> for any value of <span class="math inline">\(M\)</span> such that <span class="math inline">\(M \vert R\)</span>; that is, such that <span class="math inline">\(R\)</span> is evenly divisible by <span class="math inline">\(M\)</span>, and so the macropanels <span class="math inline">\(P_m \in \mathcal{P}_M\)</span> are perfectly evenly partitioned by the micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span> (though the micropanels themselves may contain slightly different numbers of <span class="math inline">\(\mathbf{s}_i\)</span> for various reasons).</p>
 <!--In the context of FIA, each $P_m \in \mathcal{P}_M$ can be thought of as an "annual 
 panel", meaning that each $s_i \subset q_r \subset P_m$ is scheduled to be visited
 by a field crew in year in the $t^{th}$ year in a chronological series of years 
@@ -313,10 +314,10 @@ $$\mathcal{T} = \{t: t = 1,\ldots,T\}$$
 where $T = M$. Therefore, $\mathcal{P}_M$ can be thought of as in inventory cycle,
 of cycle length $M$, composed of the annual panels $P_m \in \mathcal{P}_M$, which 
 themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}$. -->
-<p>The macropanels described above are intended to correspond to the ``annual panels’’ into which the <span class="math inline">\(s_i\)</span> in each state are partitioned for measurement scheduling purposes. <span class="math inline">\(M\)</span>, therefore, is intended to correspond to conceivable state-level inventory cycle lengths prescribed in the FIA program for <span class="math inline">\(R = 70\)</span>, and so in this study <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>. Because the micropanels are initially evenly distributed across the macropanels, the number of micropanels per macropanel can be denoted by <span class="math inline">\(k\)</span> as</p>
+<p>The macropanels described above are intended to correspond to the “annual panels” into which the <span class="math inline">\(s_i\)</span> in each state are partitioned for FIA field measurement scheduling purposes. <span class="math inline">\(M\)</span>, therefore, is intended to correspond to conceivable state-level inventory cycle lengths prescribed in the FIA program for <span class="math inline">\(R = 70\)</span>, and so in this study <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>. Because the micropanels are initially evenly distributed across the macropanels, the number of micropanels per macropanel can be denoted by <span class="math inline">\(k\)</span> as</p>
 <p><span class="math display">\[k = \frac{R}{M}\]</span></p>
-<p>A general expression to recover the identities of the micropanels contained in any macropanel <span class="math inline">\(P_m\)</span> is given by</p>
-<p><span class="math display">\[P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}\]</span>.</p>
+<p>A general expression to recover the identities of the micropanels contained in any macropanel <span class="math inline">\(P_m\)</span> is therefore</p>
+<p><span class="math display">\[P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}\]</span></p>
 </section>
 <section id="macropanel-lookup-function" class="level4" data-number="2.2.4">
 <h4 data-number="2.2.4" class="anchored" data-anchor-id="macropanel-lookup-function"><span class="header-section-number">2.2.4</span> Macropanel Lookup Function</h4>
@@ -335,7 +336,7 @@ themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}$. -->
 </section>
 <section id="vae-scenarios" class="level3" data-number="2.3">
 <h3 data-number="2.3" class="anchored" data-anchor-id="vae-scenarios"><span class="header-section-number">2.3</span> VAE Scenarios</h3>
-<p>The basic premise of VAE is to enable the modification of remeasurement schedules by adjusting the macropanel assignments of some micropanels in a focal state. However, in the scenarios explored below, all <span class="math inline">\(\mathbf{s}_i\)</span> retain their original micropanel assignments. We now extend the initial notation to describe in general terms three VAE scenarios achieved by either i) reassigning micropanels to different macropanels, or ii) dropping fixed numbers of micropanels per macropanel over the course of an inventory cycle.</p>
+<p>The basic premise of VAE as explored in this study is to enable the modification of remeasurement schedules by adjusting the macropanel assignments of some micropanels in a focal state, in such a way that all <span class="math inline">\(\mathbf{s}_i\)</span> retain their original micropanel assignments. We now extend the initial notation to describe in general terms three VAE scenarios achieved by either i) reassigning micropanels to new or existing macropanels, or ii) dropping fixed numbers of micropanels per macropanel over the course of an inventory cycle.</p>
 <!-- ---
 title: "fast-slow" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
@@ -344,35 +345,42 @@ title: "fast-slow" (commenting out title to keep it from replacing main title wh
 <section id="slow-start" class="level5" data-number="2.3.1.1">
 <h5 data-number="2.3.1.1" class="anchored" data-anchor-id="slow-start"><span class="header-section-number">2.3.1.1</span> Slow Start</h5>
 <p>In the context of FIA, the “slow start” scenarios we simulated are intended to represent a budgetary or workforce shortfall in the first <span class="math inline">\(z\)</span> years early in an inventory cycle, necessitating a planned reduction of field visitation by a fixed proportion of micropanels per macropanel in the first <span class="math inline">\(z\)</span> macropanels in <span class="math inline">\(\mathcal{P}_M\)</span>.</p>
-<p>Then, a budgetary or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in the final macropanel <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., we’re “back on time”).</p>
+<p>Then, a budgetary and/or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in one or more of the final macropanels <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., the inventory cycle is “back on schedule”).</p>
 </section>
 <section id="fast-start" class="level5" data-number="2.3.1.2">
 <h5 data-number="2.3.1.2" class="anchored" data-anchor-id="fast-start"><span class="header-section-number">2.3.1.2</span> Fast Start</h5>
-<p>Under the “fast start” scenarios we simulated, our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources of field work is reversed. That is, extra resources for field work enable a fixed proportion of “early” micropanels per macropanel for the first <span class="math inline">\(z\)</span> macropanels in <span class="math inline">\(\mathcal{P}_M\)</span>. Annual sampling effort is then reduced by the same proportion micropanels per macropanel for the subsequent <span class="math inline">\(z\)</span> macropanels to<br>
-“get back on schedule”; and the nominally prescribed rate of <span class="math inline">\(k\)</span> micropanels per macropanel is reestablished for macropanel <span class="math inline">\(M\)</span>. A more detailed demonstrative example can be found in <a href="#sec-supp-mat" class="quarto-xref">Section&nbsp;6</a>.</p>
+<p>Under the “fast start” scenarios we simulated, our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources to conduct field work is reversed. That is, extra resources for field work enable a fixed proportion of “early” micropanels per macropanel for the first <span class="math inline">\(z\)</span> macropanels in <span class="math inline">\(\mathcal{P}_M\)</span>.</p>
+<p>Annual sampling effort is then reduced by the same proportion of micropanels per macropanel for the subsequent <span class="math inline">\(z\)</span> macropanels to “get back on schedule”, and the nominally prescribed rate of <span class="math inline">\(k\)</span> micropanels per macropanel is reestablished for one or more of the final macropanels in the cycle. A more detailed demonstrative example can be found in <a href="#sec-supp-mat" class="quarto-xref">Section&nbsp;6</a>.</p>
 </section>
 <section id="generalizing-shifted-macropanel-boundaries" class="level5" data-number="2.3.1.3">
 <h5 data-number="2.3.1.3" class="anchored" data-anchor-id="generalizing-shifted-macropanel-boundaries"><span class="header-section-number">2.3.1.3</span> Generalizing Shifted Macropanel Boundaries</h5>
-<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for VAE purposes as the slow and fast start scenarios are intended to represent, the micropanels no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent an arbitraty, newly constituted cycle <span class="math inline">\(\mathcal{P}^\prime_M\)</span> following repositioning of micropanels (i.e., to represent and facilitate the application of a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
+<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for slow and fast start VAE purposes, the micropanels will no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent a newly constituted cycle <span class="math inline">\(\mathcal{P}_{M^*}\)</span> following repositioning of micropanels (i.e., to represent a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
 <p>Let <span class="math inline">\(\mathbf{U}_M\)</span> be the baseline uniform boundary sequence vector of length <span class="math inline">\(M+1\)</span>, where the elements are determined by the constant step-size <span class="math inline">\(k = \frac{R}{M}\)</span>:</p>
-<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M), \quad \text{where } u_m = m \cdot k\]</span></p>
-<p>To then specify a slow or fast start regimen that can be applied arbitrarily for any value of <span class="math inline">\(M\)</span>, we further define the boundary deviation vector <span class="math inline">\(\boldsymbol{\delta}_M\)</span> of length <span class="math inline">\(M+1\)</span> as:</p>
-<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span></p>
-<p>The shifted boundary sequence vector <span class="math inline">\(\mathbf{B}\)</span> can then be obtained by summing the baseline boundary vector and the boundary deviation vector:</p>
-<p><span class="math display">\[\mathbf{B} = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M)\]</span></p>
-<p>If the originally prescribed boundaries are unshifted, <span class="math inline">\(\boldsymbol{\delta}_M\)</span> is an <span class="math inline">\(M + 1\)</span> vector of <span class="math inline">\(0\)</span>’s, and <span class="math inline">\(\mathbf{B}\)</span> is therefore simply the baseline boundary vector <span class="math inline">\(\mathbf{U}_M\)</span> under the originally prescribed distribution of micropanels across macropanels.</p>
-<p><span class="math inline">\(\mathbf{B}\)</span> then takes the form</p>
-<p><span class="math display">\[\mathbf{B} = (b_0, b_1, \ldots,b_M),\]</span> where the <span class="math inline">\(M+1\)</span> elements therein represent an intitial index <span class="math inline">\(b_0\)</span> and the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last of each<br>
-of the sequence of shifted micropanels in the newly reconstituted macropanels. Each modified macropanel <span class="math inline">\(P_m*\)</span> (<span class="math inline">\(m* = 1,\ldots, M\)</span>) can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}\)</span>:</p>
-<p><span class="math display">\[P_m* = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
+<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\]</span> where <span class="math inline">\(u_0\)</span> represents an initial boundary index and the subsequent <span class="math inline">\(M\)</span> values <span class="math inline">\(u_m = m \cdot k\)</span> represent the upper micropanel boundaries <span class="math inline">\(r\)</span> of each macropanel under the original annualized FIA sample design.</p>
+<p>To then specify a slow or fast start regimen that can be applied arbitrarily for any value of <span class="math inline">\(M\)</span>, we further define the cumulative boundary deviation vector <span class="math inline">\(\boldsymbol{\delta}_M\)</span> of length <span class="math inline">\(M+1\)</span> as:</p>
+<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span> In practice, it’s convenient to prescribe a slow or fast start scenario with respect to the extent of the sampling intensity modification in each macropanel, so let <span class="math inline">\(\rho \in (0, 1)\)</span> be the proportion of micropanels per macropanel shifted during the disruption and recovery phases, such that the integer number of shifted micropanels per macropanel is <span class="math inline">\(c = \rho \cdot k\)</span>, where the constraint <span class="math inline">\(c \leq k - 1\)</span><br>
+ensures every macropanel retains at least one micropanel.</p>
+<p>As described above, let <span class="math inline">\(z \in \{1, \dots, \lfloor M/2 \rfloor\}\)</span> be the number of macropanels to which both the initial shift associated with a sampling intensity reduction (or increase, under fast start) and the subsequent shift associated with a sampling intensity increase (or reduction, under fast start) will apply. Finally, define <span class="math inline">\(s \in \{-1, 1\}\)</span> to be a scenario direction indicator, where <span class="math inline">\(s = -1\)</span> denotes a slow start (sampling intensity reduced in the first <span class="math inline">\(z\)</span> macropanels) and <span class="math inline">\(s = 1\)</span> denotes a fast start (sampling intensity increased in the first <span class="math inline">\(z\)</span> macropanels).</p>
+<p>In principle, under more complex slow and fast start scenarios, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(z\)</span>, and <span class="math inline">\(c\)</span> could all vary within a particular regimen, and <span class="math inline">\(s\)</span> could toggle from positive to negative more than once (indicating finer undulations in field resource availability over the macropanels in the cycle). In the present study, however, we only consider fixed values of these variables for each state, and further require that <span class="math inline">\(2z \leq M\)</span> so that each cycle finishes on schedule.</p>
+<p>Each element of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> can now be written directly as a function of <span class="math inline">\(m\)</span>, <span class="math inline">\(z\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(s\)</span>:</p>
+<p><span class="math display">\[\delta_m = \begin{cases} 0, &amp; m = 0 \\ s \cdot m \cdot c, &amp; 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, &amp; z &lt; m \leq 2z \\ 0, &amp; 2z &lt; m \leq M \end{cases}\]</span></p>
+<p>The shifted boundary sequence vector <span class="math inline">\(\mathbf{B}_M\)</span> can then be obtained by summing the baseline boundary vector and the boundary deviation vector:</p>
+<p><span class="math display">\[\mathbf{B}_M = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).\]</span> <span class="math inline">\(\mathbf{B}_M\)</span> ultimately takes the form</p>
+<p><span class="math display">\[\mathbf{B}_M = (b_0, b_1, \ldots,b_M),\]</span></p>
+<p>where the <span class="math inline">\(M+1\)</span> elements therein represent an intitial index <span class="math inline">\(b_0\)</span> followed by the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last micropanel in each of the newly reconstituted macropanels.</p>
+<p>If the originally prescribed boundaries are unshifted, <span class="math inline">\(\boldsymbol{\delta}_M\)</span> is an <span class="math inline">\(M + 1\)</span> vector of <span class="math inline">\(0\)</span>’s, and <span class="math inline">\(\mathbf{B}_M\)</span> is therefore simply the baseline boundary vector <span class="math inline">\(\mathbf{U}_M\)</span> under the originally prescribed distribution of micropanels across macropanels.</p>
+<p>Each modified macropanel <span class="math inline">\(P_{m^*} \in \mathcal{P}_{M^*}\)</span> for <span class="math inline">\(m^* = 1,\ldots, M\)</span> can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}_M\)</span> via</p>
+<p><span class="math display">\[P_{m^*} = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
 </section>
 <section id="modified-macropanel-lookup-function" class="level5" data-number="2.3.1.4">
 <h5 data-number="2.3.1.4" class="anchored" data-anchor-id="modified-macropanel-lookup-function"><span class="header-section-number">2.3.1.4</span> Modified Macropanel Lookup Function</h5>
-<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine macropanel assignment <span class="math inline">\(m\)</span> of any macropanel <span class="math inline">\(r\)</span>.<br>
-However, such a function is still needed to describe and implement the slow start and fast start VAE scenarios.</p>
-<p>We can define a modified macropanel lookup function <span class="math inline">\(f_b(r)\)</span> that counts how many upper bounds <span class="math inline">\(b_m\)</span> from the sequence <span class="math inline">\(\mathbf{B}\)</span> are strictly less than <span class="math inline">\(r\)</span>, and then offsets the result by 1. Using bracket notation (where the brackets evaluate to <span class="math inline">\(1\)</span> if the enclosed condition is true, and <span class="math inline">\(0\)</span> if false):</p>
-<p><span class="math display">\[f_b(r) = 1 + \sum_{m=1}^{M-1} [r &gt; b_m]\]</span></p>
-<p>Demonstrative examples of the construction of <span class="math inline">\(\mathbf{U}_M\)</span>, <span class="math inline">\(\boldsymbol{\delta}_M\)</span>, <span class="math inline">\(\mathbf{B}\)</span>, and the use of <span class="math inline">\(f_b(r)\)</span> can be found in <a href="#sec-supp-mat" class="quarto-xref">Section&nbsp;6</a>.</p>
+<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine the new macropanel assignment <span class="math inline">\(m^*\)</span> of a micropanel <span class="math inline">\(r\)</span>.</p>
+<p>However, such a function is still useful to describe and implement the slow start and fast start VAE scenarios. We can define a modified macropanel lookup function <span class="math inline">\(f_*(r)\)</span> that counts the number of upper bounds <span class="math inline">\(b_m\)</span> from the sequence <span class="math inline">\(\mathbf{B}_M\)</span> that are strictly less than <span class="math inline">\(r\)</span>, and then offsets the result by 1. Using bracket notation (where the brackets evaluate to <span class="math inline">\(1\)</span> if the enclosed condition is true, and <span class="math inline">\(0\)</span> if false):</p>
+<p><span class="math display">\[f_*(r) = 1 + \sum_{m=1}^{M-1} [r &gt; b_m]\]</span></p>
+<p>The baseline vectors <span class="math inline">\(U_M\)</span> for <span class="math inline">\(M = 5, 7\)</span> and <span class="math inline">\(10\)</span> in ME, AL, and MT are, respectively,</p>
+<p><span class="math display">\[U_5 = (0,14,28,42,56,70)\]</span> <span class="math display">\[U_7 = (0,10,20,30,40,50,60,70)\]</span> and</p>
+<p><span class="math display">\[U_{10} = (0,7,14,21,28,35,42,49,56,63,70).\]</span></p>
+<p>Demonstrative examples of the construction of <span class="math inline">\(\mathbf{U}_M\)</span>, <span class="math inline">\(\boldsymbol{\delta}_M\)</span>, <span class="math inline">\(\mathbf{B}_M\)</span>, and the use of <span class="math inline">\(f_*(r)\)</span> can be found in <a href="#sec-supp-mat" class="quarto-xref">Section&nbsp;6</a>.</p>
 <p><span style="color: red;">I think the idea of a baseline vector and a deviation vector is useful for generalization, but the way this is written doesn’t give the analyst any useful instructions for application. Should the deviation vector maybe be expressed in terms of proportions of micropanels to hold back or push forward?</span></p>
 <!-- ---
 title: "extend-shorten" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
@@ -387,20 +395,14 @@ title: "extend-shorten" (commenting out title to keep it from replacing main tit
 <section id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths" class="level5" data-number="2.3.2.1">
 <h5 data-number="2.3.2.1" class="anchored" data-anchor-id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths"><span class="header-section-number">2.3.2.1</span> A modified macropanel lookup function for extended and shortened cycle lengths</h5>
 <p>To map any micropanel from its originally prescribed macropanel <span class="math inline">\(P_m\)</span> to its new macropanel <span class="math inline">\(P^\prime_m\)</span> under a shortened or extended cycle length, we define a function that uses both the original macropanel index <span class="math inline">\(m\)</span> and the local micropanel offset <span class="math inline">\(l\)</span> within that macropanel.</p>
-<p>Let:</p>
-<ul>
-<li><span class="math inline">\(M, k\)</span> be the parameters of the original configuration (e.g., <span class="math inline">\(M=5, k=14\)</span>).</li>
-<li><span class="math inline">\(M^\prime, k^\prime\)</span> be the parameters of the new configuration (e.g., <span class="math inline">\(M^\prime=7, k^\prime=10\)</span>).</li>
-<li><span class="math inline">\(m\)</span> be the original macropanel index, where <span class="math inline">\(m \in \{1, 2, \dots, M\}\)</span>.</li>
-<li><span class="math inline">\(l\)</span> be the local index of the micropanel within <span class="math inline">\(P_m\)</span>, where <span class="math inline">\(l \in \{1, 2, \dots, k\}\)</span>.</li>
-</ul>
+<p>Let <span class="math inline">\(M^\prime\)</span> and <span class="math inline">\(k^\prime\)</span> be parameters of the reconfigured cycle <span class="math inline">\(\mathcal{P}^\prime_M\)</span> under a shortened or extended cycle length, analogous to their originally prescribed values <span class="math inline">\(M\)</span> and <span class="math inline">\(k\)</span>. Further, let <span class="math inline">\(l\)</span> be the local index of the micropanel within <span class="math inline">\(P_m\)</span>, where <span class="math inline">\(l \in \{1, 2, \dots, k\}\)</span>.</p>
 <p>A micropanel’s local macropanel coordinate (i.e., the two unique values that determine its chronological position within its originally assigned macropanel and cycle) <span class="math inline">\((m,l)\)</span> links to its fixed global index <span class="math inline">\(r \in \{1,\ldots,R\}\)</span> via:</p>
 <p><span class="math display">\[r = (m - 1)k + l\]</span></p>
 <p>which implies the local index <span class="math inline">\(l\)</span> can be obtained via <span class="math inline">\(l = r - (m - 1)k = r - mk + k\)</span>.</p>
 <p>In the new cycle configuration <span class="math inline">\(\mathcal{P}^\prime_M\)</span>, each macropanel <span class="math inline">\(P^\prime_m\)</span> contains exactly <span class="math inline">\(k^\prime\)</span> micropanels. To determine which macropanel (i.e., which sequence of <span class="math inline">\(k^\prime\)</span> micropanels) the index <span class="math inline">\(r\)</span> falls within, we divide <span class="math inline">\(r\)</span> by <span class="math inline">\(k^\prime\)</span> and apply the ceiling function <span class="math inline">\(\lceil \cdot \rceil\)</span> to round up to the nearest integer:</p>
 <p><span class="math display">\[m^\prime = \left\lceil \frac{r}{k^\prime} \right\rceil\]</span></p>
-<p>Combining both steps yields the definitive closed-form mapping function <span class="math inline">\(\mathbf{f}(m,l)\)</span>:</p>
-<p><span class="math display">\[f^\prime(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil\]</span></p>
+<p>Combining both steps yields the modified macropanel lookup function <span class="math inline">\(\mathbf{f}(m,l)\)</span>:</p>
+<p><span class="math display">\[\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil\]</span></p>
 <p>Where <span class="math inline">\(\mathbf{f}(m,l) = m^\prime\)</span> represents the index of the modified macropanel (<span class="math inline">\(m^\prime \in \{1, 2, \dots, M^\prime\}\)</span>) to which micropanel <span class="math inline">\(r\)</span> is newly assigned and <span class="math inline">\(\lceil \cdot \rceil\)</span> represents the ceiling function described above.</p>
 <!-- ---
 title: "dropped-p70s" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
@@ -419,7 +421,7 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 <p><span class="math display">\[\mathcal{P}'_{M,d} = \{P'_1, P'_2, \dots, P'_M\}\]</span></p>
 <p>where each truncated macropanel <span class="math inline">\(P'_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
 <p><span class="math display">\[P'_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - d \}\]</span></p>
-<p>Under this generalized form, the modified number of micropanels per macropanel is reduced from <span class="math inline">\(k\)</span> to <span class="math inline">\(k - d\)</span>. Note that when <span class="math inline">\(d = 0\)</span>, <span class="math inline">\(\mathcal{D}_{M,0} = \emptyset\)</span> and <span class="math inline">\(\mathcal{P}'_{M,0} = \mathcal{P}_M\)</span> (because the inequality in the expression for <span class="math inline">\(\mathcal{D}_{M,d}\)</span> yields no valid integer solution); when <span class="math inline">\(d = k\)</span>, all micropanels are dropped (<span class="math inline">\(\mathcal{D}_{M,k} = \mathcal{Q}\)</span>) and each active macropanel becomes empty (<span class="math inline">\(P'_m = \emptyset\)</span>).</p>
+<p>Under this generalized form, the modified number of micropanels per macropanel is reduced from <span class="math inline">\(k\)</span> to <span class="math inline">\(k - d\)</span>. Note that when <span class="math inline">\(d = 0\)</span>, <span class="math inline">\(\mathcal{D}_{M,0} = \emptyset\)</span> and <span class="math inline">\(\mathcal{P}'_{M,0} = \mathcal{P}_M\)</span> (because the inequality in the expression for <span class="math inline">\(\mathcal{D}_{M,d}\)</span> yields no valid integer solution); and, when <span class="math inline">\(d = k\)</span>, all micropanels are dropped (<span class="math inline">\(\mathcal{D}_{M,k} = \mathcal{Q}\)</span>) and each macropanel and therefore the entire cycle becomes empty (<span class="math inline">\(P'_m = \emptyset\)</span>).</p>
 <p>In the simulation study, we evaluated <span class="math inline">\(d = (1,2,3)\)</span> for each of the three states.</p>
 <!-- ---
 title: "dropped-p70s" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
@@ -429,10 +431,20 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 </section>
 <section id="fia-data" class="level3" data-number="2.4">
 <h3 data-number="2.4" class="anchored" data-anchor-id="fia-data"><span class="header-section-number">2.4</span> FIA Data</h3>
-<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for describing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, the purpose of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest attributes at the locations they contain.</p>
+<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for describing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, of course, the purpose in FIA of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest (and, in some cases, nonforest) attributes at the locations they contain.</p>
 <section id="measurement-data" class="level4" data-number="2.4.1">
 <h4 data-number="2.4.1" class="anchored" data-anchor-id="measurement-data"><span class="header-section-number">2.4.1</span> Measurement Data</h4>
-<p>???</p>
+<p>VAE may influence FIA-based parameter estimates for different forest (and/or non-forest) attributes differently. Owing to the need to constrain the scope of this study, and to the broad importance of merchantable timber volume (as well as its often fairly high correlation with other attributes of common interest), we chose to focus on plot-level observations of net cubic foot volume, for large trees (diameter at breast height <span class="math inline">\(\geq 5\)</span> inches) of timber (i.e., non-woodland) species, stored in the FIA Tree Table as VOLCFNET.</p>
+<p>Therefore, let <span class="math inline">\(y_{i}\)</span> be a plot-level measurement of wood volume in <span class="math inline">\(ft^3\)</span> made at location <span class="math inline">\(\mathbf{s}_i\)</span>, in a yet-to-be-determined year.</p>
+</section>
+<section id="poststratified-estimation" class="level4" data-number="2.4.2">
+<h4 data-number="2.4.2" class="anchored" data-anchor-id="poststratified-estimation"><span class="header-section-number">2.4.2</span> Poststratified estimation</h4>
+<p>A poststratified estimator of the mean cycle-wide volume on forest land for a poststratum within a state of interest can be written as</p>
+<p><span id="eq-mu-hat-h"><span class="math display">\[\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h) \tag{1}\]</span></span></p>
+<p>where <span class="math inline">\(w_m\)</span> represent macropanel-specific weights, the summation</p>
+<p><span class="math display">\[\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},\]</span></p>
+<p>and where <span class="math inline">\(\text{I}(i \in H_h)\)</span> is a binary <span class="math inline">\([0,1]\)</span> poststratum membership indicator variable. In this study, and in practice in FIA, <span class="math inline">\(w_m = 1 \ \forall \ m\)</span>, though other weights could be considered.</p>
+<p>For poststratum mean estimation under the fast start and slow start scenarios described above, we substitute <span class="math inline">\(P_m*\)</span> where <span class="math inline">\(P_m\)</span> appears in <a href="#eq-mu-hat-h" class="quarto-xref">Eq.&nbsp;1</a>. Under the extended and shortened cycle length scenarios we substitute <span class="math inline">\(P^\prime_m\)</span> where <span class="math inline">\(P_m\)</span> appears in <a href="#eq-mu-hat-h" class="quarto-xref">Eq.&nbsp;1</a>. And finally</p>
 </section>
 </section>
 </section>
@@ -493,7 +505,22 @@ get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span
 <section id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors" class="level5" data-number="6.1.1.3">
 <h5 data-number="6.1.1.3" class="anchored" data-anchor-id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors"><span class="header-section-number">6.1.1.3</span> Illustration of the baseline and shifted boundary deviation vectors</h5>
 <p>Continuing with the example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
-<p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span> <span class="math display">\[\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\]</span></p>
+<p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span></p>
+<ul>
+<li><strong>Inputs:</strong> <span class="math inline">\(z = 2\)</span> years, <span class="math inline">\(s = -1\)</span> (slow start), and <span class="math inline">\(\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4\)</span> micropanels per year.</li>
+<li><strong>Resulting <span class="math inline">\(\delta_m\)</span>:</strong>
+<ul>
+<li><span class="math inline">\(m = 0 \implies \delta_0 = 0\)</span></li>
+<li><span class="math inline">\(m = 1 \implies \delta_1 = (-1)(1)(4) = -4\)</span></li>
+<li><span class="math inline">\(m = 2 \implies \delta_2 = (-1)(2)(4) = -8\)</span></li>
+<li><span class="math inline">\(m = 3 \implies \delta_3 = (-1)(4 - 3)(4) = -4\)</span></li>
+<li><span class="math inline">\(m = 4 \implies \delta_4 = (-1)(4 - 4)(4) = 0\)</span></li>
+<li><span class="math inline">\(m = 5 \implies \delta_5 = 0\)</span></li>
+</ul></li>
+</ul>
+<p>This automatically produces <span class="math inline">\(\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\)</span> without requiring the analyst to manually track cumulative sums. Changing <span class="math inline">\(s\)</span> from <span class="math inline">\(-1\)</span> to <span class="math inline">\(+1\)</span> immediately generates the corresponding fast start vector <span class="math inline">\(\boldsymbol{\delta}_5 = (0, 4, 8, 4, 0, 0)\)</span>.</p>
+<p><em>(Note: If you prefer defining <span class="math inline">\(c\)</span> directly as a rounded integer when <span class="math inline">\(\rho \cdot k\)</span> is not an exact whole number for certain combinations of <span class="math inline">\(\rho\)</span> and <span class="math inline">\(M\)</span>, you can write <span class="math inline">\(c = \lfloor \rho \cdot k \rceil\)</span> or specify <span class="math inline">\(\rho\)</span> as a rational fraction compatible with <span class="math inline">\(k\)</span>.)</em></p>
+<p><span class="math display">\[\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\]</span></p>
 <p>Evaluating the vector addition:</p>
 <p><span class="math display">\[\mathbf{B}_5 = (0 + 0, 14 - 4, 28 - 8, 42 - 4, 56 + 0, 70 + 0) = (0, 10, 20, 38, 56, 70)\]</span></p>
 </section>
@@ -727,7 +754,7 @@ Westfall, James A, Todd A Schroeder, Joseph M McCollum, and Paul L Patterson. 20
     and Westfall, Jim},
   title = {Assessing the Influence of Variable Annual Sampling Effort on
     Official National Forest Inventory Statistics},
-  date = {2026-11-20},
+  date = {2026-11-30},
   langid = {en},
   abstract = {In this study we...}
 }
@@ -735,7 +762,7 @@ Westfall, James A, Todd A Schroeder, Joseph M McCollum, and Paul L Patterson. 20
 C. Gaines III, George, Bryce Frank, KaDonna Randolph, and Jim Westfall.
 2026. <span>“Assessing the Influence of Variable Annual Sampling Effort
 on Official National Forest Inventory Statistics.”</span> Forest Ecology
-and Management, November 20.
+and Management, November 30.
 </div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">

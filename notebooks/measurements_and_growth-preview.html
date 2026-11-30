@@ -159,13 +159,13 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-808fa2b54be4417f9355fb1d1925d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
     document.body.classList.add('hypothesis-enabled');
   });
-</script>  
+</script>   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
       </head>
 
   <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -194,10 +194,20 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 --- -->
 <section id="fia-data" class="level3">
 <h3 class="anchored" data-anchor-id="fia-data">FIA Data</h3>
-<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for describing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, the purpose of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest attributes at the locations they contain.</p>
+<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for describing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, of course, the purpose in FIA of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest (and, in some cases, nonforest) attributes at the locations they contain.</p>
 <section id="measurement-data" class="level4">
 <h4 class="anchored" data-anchor-id="measurement-data">Measurement Data</h4>
-<p>???</p>
+<p>VAE may influence FIA-based parameter estimates for different forest (and/or non-forest) attributes differently. Owing to the need to constrain the scope of this study, and to the broad importance of merchantable timber volume (as well as its often fairly high correlation with other attributes of common interest), we chose to focus on plot-level observations of net cubic foot volume, for large trees (diameter at breast height <span class="math inline">\(\geq 5\)</span> inches) of timber (i.e., non-woodland) species, stored in the FIA Tree Table as VOLCFNET.</p>
+<p>Therefore, let <span class="math inline">\(y_{i}\)</span> be a plot-level measurement of wood volume in <span class="math inline">\(ft^3\)</span> made at location <span class="math inline">\(\mathbf{s}_i\)</span>, in a yet-to-be-determined year.</p>
+</section>
+<section id="poststratified-estimation" class="level4">
+<h4 class="anchored" data-anchor-id="poststratified-estimation">Poststratified estimation</h4>
+<p>A poststratified estimator of the mean cycle-wide volume on forest land for a poststratum within a state of interest can be written as</p>
+<p><span class="math display">\[\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h)\]</span>{#eq-mu-hat-h}</p>
+<p>where <span class="math inline">\(w_m\)</span> represent macropanel-specific weights, the summation</p>
+<p><span class="math display">\[\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},\]</span></p>
+<p>and where <span class="math inline">\(\text{I}(i \in H_h)\)</span> is a binary <span class="math inline">\([0,1]\)</span> poststratum membership indicator variable. In this study, and in practice in FIA, <span class="math inline">\(w_m = 1 \ \forall \ m\)</span>, though other weights could be considered.</p>
+<p>For poststratum mean estimation under the fast start and slow start scenarios described above, we substitute <span class="math inline">\(P_m*\)</span> where <span class="math inline">\(P_m\)</span> appears in <span class="citation" data-cites="eq-mu-hat-h">@eq-mu-hat-h</span>. Under the extended and shortened cycle length scenarios we substitute <span class="math inline">\(P^\prime_m\)</span> where <span class="math inline">\(P_m\)</span> appears in <span class="citation" data-cites="eq-mu-hat-h">@eq-mu-hat-h</span>. And finally</p>
 </section>
 </section>
      </main>

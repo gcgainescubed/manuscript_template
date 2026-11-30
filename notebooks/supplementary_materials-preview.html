@@ -159,7 +159,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-808fa2b54be4417f9355fb1d1925d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -232,7 +232,22 @@ get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span
 <section id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors" class="level5">
 <h5 class="anchored" data-anchor-id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors">Illustration of the baseline and shifted boundary deviation vectors</h5>
 <p>Continuing with the example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
-<p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span> <span class="math display">\[\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\]</span></p>
+<p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span></p>
+<ul>
+<li><strong>Inputs:</strong> <span class="math inline">\(z = 2\)</span> years, <span class="math inline">\(s = -1\)</span> (slow start), and <span class="math inline">\(\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4\)</span> micropanels per year.</li>
+<li><strong>Resulting <span class="math inline">\(\delta_m\)</span>:</strong>
+<ul>
+<li><span class="math inline">\(m = 0 \implies \delta_0 = 0\)</span></li>
+<li><span class="math inline">\(m = 1 \implies \delta_1 = (-1)(1)(4) = -4\)</span></li>
+<li><span class="math inline">\(m = 2 \implies \delta_2 = (-1)(2)(4) = -8\)</span></li>
+<li><span class="math inline">\(m = 3 \implies \delta_3 = (-1)(4 - 3)(4) = -4\)</span></li>
+<li><span class="math inline">\(m = 4 \implies \delta_4 = (-1)(4 - 4)(4) = 0\)</span></li>
+<li><span class="math inline">\(m = 5 \implies \delta_5 = 0\)</span></li>
+</ul></li>
+</ul>
+<p>This automatically produces <span class="math inline">\(\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\)</span> without requiring the analyst to manually track cumulative sums. Changing <span class="math inline">\(s\)</span> from <span class="math inline">\(-1\)</span> to <span class="math inline">\(+1\)</span> immediately generates the corresponding fast start vector <span class="math inline">\(\boldsymbol{\delta}_5 = (0, 4, 8, 4, 0, 0)\)</span>.</p>
+<p><em>(Note: If you prefer defining <span class="math inline">\(c\)</span> directly as a rounded integer when <span class="math inline">\(\rho \cdot k\)</span> is not an exact whole number for certain combinations of <span class="math inline">\(\rho\)</span> and <span class="math inline">\(M\)</span>, you can write <span class="math inline">\(c = \lfloor \rho \cdot k \rceil\)</span> or specify <span class="math inline">\(\rho\)</span> as a rational fraction compatible with <span class="math inline">\(k\)</span>.)</em></p>
+<p><span class="math display">\[\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\]</span></p>
 <p>Evaluating the vector addition:</p>
 <p><span class="math display">\[\mathbf{B}_5 = (0 + 0, 14 - 4, 28 - 8, 42 - 4, 56 + 0, 70 + 0) = (0, 10, 20, 38, 56, 70)\]</span></p>
 </section>

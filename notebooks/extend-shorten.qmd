@@ -33,12 +33,10 @@ new macropanel $P^\prime_m$ under a shortened or extended cycle length,
 we define a function that uses both the original macropanel index $m$ 
 and the local micropanel offset $l$ within that macropanel.
 
-Let:
-
-* $M, k$ be the parameters of the original configuration (e.g., $M=5, k=14$).
-* $M^\prime, k^\prime$ be the parameters of the new configuration (e.g., $M^\prime=7, k^\prime=10$).
-* $m$ be the original macropanel index, where $m \in \{1, 2, \dots, M\}$.
-* $l$ be the local index of the micropanel within $P_m$, where $l \in \{1, 2, \dots, k\}$.
+Let $M^\prime$ and $k^\prime$ be parameters of the reconfigured cycle $\mathcal{P}^\prime_M$
+under a shortened or extended cycle length, analogous to their originally prescribed
+values $M$ and $k$. Further, let $l$ be the local index of the micropanel 
+within $P_m$, where $l \in \{1, 2, \dots, k\}$.
 
 A micropanel's local macropanel coordinate (i.e., the two unique values that determine
 its chronological position within its originally assigned macropanel and cycle)
@@ -55,10 +53,9 @@ and apply the ceiling function $\lceil \cdot \rceil$ to round up to the nearest 
 
 $$m^\prime = \left\lceil \frac{r}{k^\prime} \right\rceil$$
 
-Combining both steps yields the definitive closed-form mapping 
-function $\mathbf{f}(m,l)$:
+Combining both steps yields the modified macropanel lookup function $\mathbf{f}(m,l)$:
 
-$$f^\prime(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil$$
+$$\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil$$
 
 Where $\mathbf{f}(m,l) = m^\prime$ represents the index of the modified macropanel 
 ($m^\prime \in \{1, 2, \dots, M^\prime\}$) to which micropanel $r$ is newly assigned 

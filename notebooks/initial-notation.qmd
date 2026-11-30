@@ -3,7 +3,7 @@ title: "initial-notation" (commenting out title to keep it from replacing main t
 --- -->
 ### Sample locations, micropanels, and macropanels
 
-In a subsequent section, we describe our use of FIA forest vegetation measurement 
+In a subsequent section, we describe our use of FIA forest vegetation remeasurement 
 data obtained at fixed sample locations at various points in time. However, 
 it is useful to begin with a notation focused solely on individual, time-invariant
 sample locations, and sets thereof aggregated into partitions of varying size.
@@ -30,19 +30,19 @@ to in the FIA Program as "Panel 70's", which imply $R = 70$, or "Panel 140's",
 which imply $R = 140$. 
 
 In CONUS states where the FIA Program is administered by the Pacific Northwest Research Station,
-$R = 140$ in present day inventory operations. In the rest of the CONUS states,
-$R = 70$. Though this notation is intended to be flexible enough 
+$R = 70$ or $R = 140$ in present day inventory operations. In the rest of the CONUS states,
+$R = 70$ only. Though this notation is intended to be flexible enough 
 to accommodate a range of possible values of $R$, in this study we don't consider 
 PNWRS states, and so we'll only consider $R = 70$ for practical purposes.
 
 #### Macropanels
-The $R$ micropanels can be further aggregated into the set of $M$ macropanels
+The $R$ micropanels can be further aggregated into the set of $M$ macropanels $\mathcal{P}_M$, where
 
 $$\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}$$
 for any value of $M$ such that $M \vert R$; that is, such that $R$ is evenly divisible by $M$,
 and so the macropanels $P_m \in \mathcal{P}_M$ are perfectly evenly partitioned 
 by the micropanels $q_r \in \mathcal{Q}$ (though the micropanels themselves may contain
-slightly different numbers of $\mathbf{s}_i$.
+slightly different numbers of $\mathbf{s}_i$ for various reasons).
 
 <!--In the context of FIA, each $P_m \in \mathcal{P}_M$ can be thought of as an "annual 
 panel", meaning that each $s_i \subset q_r \subset P_m$ is scheduled to be visited
@@ -54,8 +54,8 @@ where $T = M$. Therefore, $\mathcal{P}_M$ can be thought of as in inventory cycl
 of cycle length $M$, composed of the annual panels $P_m \in \mathcal{P}_M$, which 
 themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}$. -->
 
-The macropanels described above are intended to correspond to the ``annual panels'' 
-into which the $s_i$ in each state are partitioned for measurement scheduling 
+The macropanels described above are intended to correspond to the "annual panels" 
+into which the $s_i$ in each state are partitioned for FIA field measurement scheduling 
 purposes. $M$, therefore, is intended to correspond to conceivable state-level inventory cycle lengths
 prescribed in the FIA program for $R = 70$, and so in this study $M \in \{5, 7, 10, 14\}$. 
 Because the micropanels are initially evenly distributed across the macropanels, the number 
@@ -64,9 +64,9 @@ of micropanels per macropanel can be denoted by $k$ as
 $$k = \frac{R}{M}$$
 
 A general expression to recover the identities of the micropanels contained in any 
-macropanel $P_m$ is given by 
+macropanel $P_m$ is therefore  
 
-$$P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}$$.
+$$P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}$$
 
 #### Macropanel Lookup Function
 Conversely, to determine the identity of the macropanel to which micropanel $r$ 

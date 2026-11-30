@@ -159,7 +159,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-808fa2b54be4417f9355fb1d1925d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -194,7 +194,7 @@ title: "initial-notation" (commenting out title to keep it from replacing main t
 --- -->
 <section id="sample-locations-micropanels-and-macropanels" class="level3">
 <h3 class="anchored" data-anchor-id="sample-locations-micropanels-and-macropanels">Sample locations, micropanels, and macropanels</h3>
-<p>In a subsequent section, we describe our use of FIA forest vegetation measurement data obtained at fixed sample locations at various points in time. However, it is useful to begin with a notation focused solely on individual, time-invariant sample locations, and sets thereof aggregated into partitions of varying size.</p>
+<p>In a subsequent section, we describe our use of FIA forest vegetation remeasurement data obtained at fixed sample locations at various points in time. However, it is useful to begin with a notation focused solely on individual, time-invariant sample locations, and sets thereof aggregated into partitions of varying size.</p>
 <section id="sample-locations" class="level4">
 <h4 class="anchored" data-anchor-id="sample-locations">Sample locations</h4>
 <p>Let</p>
@@ -205,12 +205,12 @@ title: "initial-notation" (commenting out title to keep it from replacing main t
 <p>Let</p>
 <p><span class="math display">\[\mathcal{Q} = \{q_r : \ r=1, \ldots, R\}\]</span></p>
 <p>be a set of “micropanels” <span class="math inline">\(q_r\)</span> that partition the <span class="math inline">\(n\)</span> sample locations into approximately equivalently-sized subsets, such that each <span class="math inline">\(q_r \in \mathcal{Q}\)</span> achieves approximate spatial dispersion across the focal state of each of the <span class="math inline">\(\mathbf{s}_i\)</span> it contains. The <span class="math inline">\(q_r\)</span> defined here are meant to correspond to collections of sample locations referred to in the FIA Program as “Panel 70’s”, which imply <span class="math inline">\(R = 70\)</span>, or “Panel 140’s”, which imply <span class="math inline">\(R = 140\)</span>.</p>
-<p>In CONUS states where the FIA Program is administered by the Pacific Northwest Research Station, <span class="math inline">\(R = 140\)</span> in present day inventory operations. In the rest of the CONUS states, <span class="math inline">\(R = 70\)</span>. Though this notation is intended to be flexible enough to accommodate a range of possible values of <span class="math inline">\(R\)</span>, in this study we don’t consider PNWRS states, and so we’ll only consider <span class="math inline">\(R = 70\)</span> for practical purposes.</p>
+<p>In CONUS states where the FIA Program is administered by the Pacific Northwest Research Station, <span class="math inline">\(R = 70\)</span> or <span class="math inline">\(R = 140\)</span> in present day inventory operations. In the rest of the CONUS states, <span class="math inline">\(R = 70\)</span> only. Though this notation is intended to be flexible enough to accommodate a range of possible values of <span class="math inline">\(R\)</span>, in this study we don’t consider PNWRS states, and so we’ll only consider <span class="math inline">\(R = 70\)</span> for practical purposes.</p>
 </section>
 <section id="macropanels" class="level4">
 <h4 class="anchored" data-anchor-id="macropanels">Macropanels</h4>
-<p>The <span class="math inline">\(R\)</span> micropanels can be further aggregated into the set of <span class="math inline">\(M\)</span> macropanels</p>
-<p><span class="math display">\[\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}\]</span> for any value of <span class="math inline">\(M\)</span> such that <span class="math inline">\(M \vert R\)</span>; that is, such that <span class="math inline">\(R\)</span> is evenly divisible by <span class="math inline">\(M\)</span>, and so the macropanels <span class="math inline">\(P_m \in \mathcal{P}_M\)</span> are perfectly evenly partitioned by the micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span> (though the micropanels themselves may contain slightly different numbers of <span class="math inline">\(\mathbf{s}_i\)</span>.</p>
+<p>The <span class="math inline">\(R\)</span> micropanels can be further aggregated into the set of <span class="math inline">\(M\)</span> macropanels <span class="math inline">\(\mathcal{P}_M\)</span>, where</p>
+<p><span class="math display">\[\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}\]</span> for any value of <span class="math inline">\(M\)</span> such that <span class="math inline">\(M \vert R\)</span>; that is, such that <span class="math inline">\(R\)</span> is evenly divisible by <span class="math inline">\(M\)</span>, and so the macropanels <span class="math inline">\(P_m \in \mathcal{P}_M\)</span> are perfectly evenly partitioned by the micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span> (though the micropanels themselves may contain slightly different numbers of <span class="math inline">\(\mathbf{s}_i\)</span> for various reasons).</p>
 <!--In the context of FIA, each $P_m \in \mathcal{P}_M$ can be thought of as an "annual 
 panel", meaning that each $s_i \subset q_r \subset P_m$ is scheduled to be visited
 by a field crew in year in the $t^{th}$ year in a chronological series of years 
@@ -220,10 +220,10 @@ $$\mathcal{T} = \{t: t = 1,\ldots,T\}$$
 where $T = M$. Therefore, $\mathcal{P}_M$ can be thought of as in inventory cycle,
 of cycle length $M$, composed of the annual panels $P_m \in \mathcal{P}_M$, which 
 themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}$. -->
-<p>The macropanels described above are intended to correspond to the ``annual panels’’ into which the <span class="math inline">\(s_i\)</span> in each state are partitioned for measurement scheduling purposes. <span class="math inline">\(M\)</span>, therefore, is intended to correspond to conceivable state-level inventory cycle lengths prescribed in the FIA program for <span class="math inline">\(R = 70\)</span>, and so in this study <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>. Because the micropanels are initially evenly distributed across the macropanels, the number of micropanels per macropanel can be denoted by <span class="math inline">\(k\)</span> as</p>
+<p>The macropanels described above are intended to correspond to the “annual panels” into which the <span class="math inline">\(s_i\)</span> in each state are partitioned for FIA field measurement scheduling purposes. <span class="math inline">\(M\)</span>, therefore, is intended to correspond to conceivable state-level inventory cycle lengths prescribed in the FIA program for <span class="math inline">\(R = 70\)</span>, and so in this study <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>. Because the micropanels are initially evenly distributed across the macropanels, the number of micropanels per macropanel can be denoted by <span class="math inline">\(k\)</span> as</p>
 <p><span class="math display">\[k = \frac{R}{M}\]</span></p>
-<p>A general expression to recover the identities of the micropanels contained in any macropanel <span class="math inline">\(P_m\)</span> is given by</p>
-<p><span class="math display">\[P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}\]</span>.</p>
+<p>A general expression to recover the identities of the micropanels contained in any macropanel <span class="math inline">\(P_m\)</span> is therefore</p>
+<p><span class="math display">\[P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}\]</span></p>
 </section>
 <section id="macropanel-lookup-function" class="level4">
 <h4 class="anchored" data-anchor-id="macropanel-lookup-function">Macropanel Lookup Function</h4>
