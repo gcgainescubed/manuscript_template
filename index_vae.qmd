@@ -169,15 +169,21 @@ ii) their nominally prescribed FIA inventory cycle lengths; and
 iii) the extant range of forest types and conditions, levels of primary productivity, and 
 ecological disturbance regimes across CONUS.
 
+The Northern Research Station (NRS) FIA state of ME is under an operational 5-year
+inventory cycle. The Southern Research Station (SRS) FIA state of AL is under an 
+operational 7-year inventory cycle. The Rocky Mountain Research Station (RMRS) FIA
+state of MT is on an operational 10-year inventory cycle. 
+[Add some stuff about ecoprovinces in each state?]{style="color:red;"}
+
 {{< include notebooks/initial-notation.qmd >}}
 
 ### VAE Scenarios
 
-The basic premise of VAE is to enable the modification of remeasurement schedules 
-by adjusting the macropanel assignments of some micropanels in a focal state. However, in
-the scenarios explored below, all $\mathbf{s}_i$ retain their original micropanel assignments.
+The basic premise of VAE as explored in this study is to enable the modification of remeasurement schedules 
+by adjusting the macropanel assignments of some micropanels in a focal state, in such 
+a way that all $\mathbf{s}_i$ retain their original micropanel assignments.
 We now extend the initial notation to describe in general terms three 
-VAE scenarios achieved by either i) reassigning micropanels to different macropanels,
+VAE scenarios achieved by either i) reassigning micropanels to new or existing macropanels,
 or ii) dropping fixed numbers of micropanels per macropanel over the course of
 an inventory cycle.
 

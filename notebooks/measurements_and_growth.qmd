@@ -6,11 +6,40 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 Apart from some conceptual linkages to inventory cycles and annual periods,
 the Data and Methods section has focused exclusively on the development of notation
 for describing the micropanels and macropanels prescribed by the annual FIA sample 
-design, and versions of them modified to represent 3 VAE scenarios. However, 
-the purpose of the micropanel and macropanel structures is to schedule, in
+design, and versions of them modified to represent 3 VAE scenarios. However, of course,
+the purpose in FIA of the micropanel and macropanel structures is to schedule, in
 particular field season years, measurements 
-of forest attributes at the locations they contain. 
+of forest (and, in some cases, nonforest) attributes at the locations they contain. 
 
 #### Measurement Data
 
-???
+VAE may influence FIA-based parameter estimates for different forest (and/or non-forest)
+attributes differently. Owing to the need to constrain the scope of this study,
+and to the broad importance of merchantable timber volume (as well as its often 
+fairly high correlation with other attributes of common interest), we chose to focus
+on plot-level observations of net cubic foot volume, for large trees (diameter at 
+breast height $\geq 5$ inches) of timber (i.e., non-woodland) species, stored in
+the FIA Tree Table as VOLCFNET.
+
+Therefore, let $y_{i}$ be a plot-level measurement of wood volume in $ft^3$
+made at location $\mathbf{s}_i$, in a yet-to-be-determined year.
+
+#### Poststratified estimation
+
+A poststratified estimator of the mean cycle-wide volume on forest land for a 
+poststratum within a state of interest can be written as
+
+$$\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h)$${#eq-mu-hat-h} 
+
+where $w_m$ represent macropanel-specific weights, the summation 
+
+$$\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},$$ 
+
+and where $\text{I}(i \in H_h)$ is 
+a binary $[0,1]$ poststratum membership indicator variable. In this study, and in 
+practice in FIA, $w_m = 1 \ \forall \ m$, though other weights could be considered.
+
+For poststratum mean estimation under the fast start and slow start scenarios described above, 
+we substitute $P_m*$ where $P_m$ appears in @eq-mu-hat-h. Under the extended and shortened 
+cycle length scenarios we substitute $P^\prime_m$ where $P_m$ appears in @eq-mu-hat-h.
+And finally 

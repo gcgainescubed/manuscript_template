@@ -45,7 +45,8 @@ $$P'_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - d \}$$
 Under this generalized form, the modified number of micropanels per 
 macropanel is reduced from $k$ to $k - d$. Note that when $d = 0$, $\mathcal{D}_{M,0} = \emptyset$ 
 and $\mathcal{P}'_{M,0} = \mathcal{P}_M$ (because the inequality in the expression for 
-$\mathcal{D}_{M,d}$ yields no valid integer solution); when $d = k$, all micropanels are dropped 
-($\mathcal{D}_{M,k} = \mathcal{Q}$) and each active macropanel becomes empty ($P'_m = \emptyset$).
+$\mathcal{D}_{M,d}$ yields no valid integer solution); and, when $d = k$, all micropanels are dropped 
+($\mathcal{D}_{M,k} = \mathcal{Q}$) and each macropanel and therefore the entire
+cycle becomes empty ($P'_m = \emptyset$).
 
 In the simulation study, we evaluated $d = (1,2,3)$ for each of the three states.

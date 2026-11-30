@@ -71,6 +71,20 @@ the uniform $R = 70$, $M = 5$, and $k = 14$ boundary vector to the specific
 VAE regimen described can be obtained via:
 
 $$\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)$$
+
+* **Inputs:** $z = 2$ years, $s = -1$ (slow start), and $\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4$ micropanels per year.
+* **Resulting $\delta_m$:**
+  * $m = 0 \implies \delta_0 = 0$
+  * $m = 1 \implies \delta_1 = (-1)(1)(4) = -4$
+  * $m = 2 \implies \delta_2 = (-1)(2)(4) = -8$
+  * $m = 3 \implies \delta_3 = (-1)(4 - 3)(4) = -4$
+  * $m = 4 \implies \delta_4 = (-1)(4 - 4)(4) = 0$
+  * $m = 5 \implies \delta_5 = 0$
+
+This automatically produces $\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)$ without requiring the analyst to manually track cumulative sums. Changing $s$ from $-1$ to $+1$ immediately generates the corresponding fast start vector $\boldsymbol{\delta}_5 = (0, 4, 8, 4, 0, 0)$.
+
+*(Note: If you prefer defining $c$ directly as a rounded integer when $\rho \cdot k$ is not an exact whole number for certain combinations of $\rho$ and $M$, you can write $c = \lfloor \rho \cdot k \rceil$ or specify $\rho$ as a rational fraction compatible with $k$.)*
+
 $$\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)$$
 
 Evaluating the vector addition:
