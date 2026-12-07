@@ -204,7 +204,6 @@ head(slow_results)
 
 ### FAST START THEN SLOW
 fast <- plots_p70
-fast$NEWINVYR <- 0
 
 table(fast$INVYR) # Original INVYR distribution
 table(ceiling(fast$PANEL_70/14)) # How many P70's per panel in 5 year cycle?
@@ -213,6 +212,7 @@ table(fast$INVYR,fast$PANEL_70)
 
 # Need to account for fact that Panel 70s 1 - 14 are in Panel 5, not Panel 1... 
 
+fast$NEWINVYR <- 0
 for(i in 1:nrow(fast)){
   if(fast$PANEL_70[i] > 14 & fast$PANEL_70[i] <= 32){fast$NEWINVYR[i] <- 2020} else # Fast: 18 P70's
     if(fast$PANEL_70[i] > 32 & fast$PANEL_70[i] <= 50){fast$NEWINVYR[i] <- 2021} else # Fast: 18 P70's

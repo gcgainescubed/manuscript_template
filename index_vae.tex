@@ -1,0 +1,1290 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  number]{elsarticle}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[]{natbib}
+\bibliographystyle{elsarticle-num}
+
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Assessing the influence of variable annual sampling effort on official national forest inventory statistics},
+  pdfkeywords={Forest Inventory and Analysis, national forest inventory,
+sample design},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\setlength{\parindent}{6pt}
+\begin{document}
+
+\begin{frontmatter}
+\title{Assessing the influence of variable annual sampling effort on
+official national forest inventory statistics}
+\author[1]{George C. Gaines III%
+\corref{cor1}%
+}
+ \ead{george.gaines@usda.gov} 
+\author[2]{Bryce Frank%
+%
+}
+
+\author[3]{KaDonna Randolph%
+%
+}
+
+\author[4]{Jim Westfall%
+%
+}
+
+
+\affiliation[1]{organization={USDA Forest Service, Rocky Mountain
+Research Station},city={Missoula},postcodesep={}}
+\affiliation[2]{organization={USDA Forest Service, Pacific Northwest
+Research Station},city={XXX},postcodesep={}}
+\affiliation[3]{organization={USDA Forest Service, Southern Research
+Station,},city={Knoxville},postcodesep={}}
+\affiliation[4]{organization={USDA Forest Service, Northern Research
+Station},city={XXX},postcodesep={}}
+
+\cortext[cor1]{Corresponding author}
+
+
+
+
+        
+\begin{abstract}
+In this study we\ldots{}
+\end{abstract}
+
+
+
+
+
+\begin{keyword}
+    
+    Forest Inventory and Analysis, national forest inventory, sample
+design
+\end{keyword}
+\end{frontmatter}
+    
+
+\section{Introduction}\label{sec-intro}
+
+The USFS Forest Inventory and Analysis (FIA) Program surveys and
+analyzes the forests of the United States through a nationwide network
+of permanent sample locations. These plot locations are distributed
+across all lands with a spatial sampling intensity of about 1 location
+per 2400 ha according to an unaligned, quasi-systematic equal
+probability sample design. This design is spatially dispersed with
+deviation from a regular grid to avoid alignment of sample locations
+with periodic population features. Statistical inference on forest
+population status and change parameters is enabled by measurements of
+forest vegetation traits made at these locations by field crews.
+
+Historically, FIA sample locations in each state were visited
+periodically as time, budgets, and workforce capacity allowed. This
+approach offered logistical flexibility but complicated analysis and
+reporting timelines. In the early 2000's the program shifted from
+periodic to annual inventory protocols calling for approximately equal
+numbers of plot measurements each year on schedules intended to be fixed
+and consistent within states. Under this annual inventory, each plot
+location in a state is assigned to one of a set of panels, and all plot
+locations assigned to a panel are designated for measurement in the same
+year. The panels in a state together comprise an inventory cycle, and
+inventory cycles range in length from 5 or 7 years in the eastern US to
+10 years in the west. Once the final panel in an inventory cycle is
+complete, remeasurements at sample locations in the first panel begin
+the following year. For more information regarding the FIA sample design
+see \citep[ Chapter 2]{gb1, gb2}.
+
+In general, FIA requires that a panel be complete before the associated
+tabular data are pushed to its public-facing databases, which the
+program endeavors to do within 1 year of panel completion. Similarly,
+FIA requires a complete inventory cycle within a state to publish
+official state-scale estimates of forest parameters in fulfillment of
+Congressional reporting obligations. In practice, however, adherence to
+the annual design described above has proven very challenging or
+impossible for the FIA Program. Instead, delayed and skipped field
+measurements cause unintentional lengthening of inventory cycles and/or
+survey nonresponse \citep[see, e.g.,][]{sarndal_nonresponse}, at rates
+that vary regionally and over time.
+
+The underlying causes of delayed and skipped field measurements are
+varied, and can be chronic (e.g., denied access to private lands
+\citep{westfall2022spatial}, logistical or administrative challenges in
+remote regions \citep{affleck2026inventory}, persistent workforce and
+budgetary constraints \citep{conroy_thesis}) or can result from discrete
+events (e.g., the COVID19 pandemic \citep{covid}). Late measurements of
+temporally dynamic variables can induce a ``time lag'' bias in point
+estimates when the time component of the estimand is not adjusted
+accordkingly. Further, survey nonresponse can introduce nonresponse bias
+to estimates of population parameters when response propensity is
+correlated with the attribute of interest. Better understanding of
+patterns in late and skipped measurements \citep{conroy_thesis}, and the
+investigation of new sampling and estimation techniques to ameliorate
+the statistical consequences of nonresponse
+\citep{westfall2022estimation, westfall2026double} are active research
+topics, but beyond the scope of the present study.
+
+Of immediate practical concern for FIA and its external partners are the
+strain on field staff and delays to tabular data publication that result
+from delayed field measurements. Methods have been proposed to control
+the measurement delay process by disaggregating FIA's annual panel
+structure into subpanels while still preserving the spatial dispersion
+of the FIA sample network within field season years. Disaggregation of
+panels into subpanels enables intentional alignment of workloads with
+anticipated data acquisition workforce capacity in each field season
+year through the application of variable annual field sampling effort
+within individual states.
+
+Though the logistical advantages of variable annual effort (VAE) are
+profound (i.e., it can help ensure the long-term viability of the
+inventory in the context of funding and staffing volatility), the
+statistical consequences of the redistribution of partial panels within
+inventory cycles, and of extended and variable inventory cycle lengths,
+are unknown across states and epochs. In particular, a need exists to
+understand and communicate to stakeholders how adoption of VAE protocols
+may influence the statistical properties of forest parameter estimates
+published by FIA in fulfillment of Congressional reporting imperatives.
+
+Therefore, our research objectives in this study are to:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  define three VAE regimens with respect to subpanels (fast and slow
+  start, dropped subpanels, and extended and shortened cycle lengths)
+  intended to be representative of circumstances FIA could conceivably
+  encounter in program administration
+\item
+  simulate the influence of those three VAE regimens on state-scale,
+  inventory-cycle wide estimates of total net merchantable timber volume
+  for three US states with distinct forest types, ecological attributes,
+  and FIA inventory cycle lengths.
+\item
+  visualize and discuss simulation results in the context of
+  implications for FIA program operations and the management of US
+  forests.
+\end{enumerate}
+
+\section{Data \& Methods}\label{sec-data-methods}
+
+\subsection{Study Area}\label{study-area}
+
+To achieve an adequately comprehensive assessment of the anticipated
+statistical consequences of our simulated VAE scenarios, we focused this
+study on three US states (Maine, Alabama, and Montana) distinct with
+respect to i) the national FIA Program's underlying regional structure;
+ii) their nominally prescribed FIA inventory cycle lengths; and iii) the
+extant range of forest types and conditions, levels of primary
+productivity, and ecological disturbance regimes across CONUS.
+
+The Northern Research Station (NRS) FIA state of ME is under an
+operational 5-year inventory cycle. The Southern Research Station (SRS)
+FIA state of AL is under an operational 7-year inventory cycle. The
+Rocky Mountain Research Station (RMRS) FIA state of MT is on an
+operational 10-year inventory cycle. {Add some stuff about ecoprovinces
+in each state?}
+
+\subsection{Sample locations, micropanels, and
+macropanels}\label{sample-locations-micropanels-and-macropanels}
+
+In a subsequent section, we describe our use of FIA forest vegetation
+remeasurement data obtained at fixed sample locations at various points
+in time. However, it is useful to begin with a notation focused solely
+on individual, time-invariant sample locations, and sets thereof
+aggregated into partitions of varying size.
+
+\subsubsection{Sample locations}\label{sample-locations}
+
+Let
+
+\[\mathbf{s}_i = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}\] be the
+bivariate spatial coordinate vector for the \(i^{th}\) FIA sample
+location in a focal US state, \(i = 1,\ldots,n\), where \(n\) is the
+number of all sample locations in the focal state, and \(x_1\) and
+\(x_2\) are measures of longitude and latitude respectively.
+
+\subsubsection{Micropanels}\label{micropanels}
+
+Let
+
+\[\mathcal{Q} = \{q_r : \ r=1, \ldots, R\}\]
+
+be a set of ``micropanels'' \(q_r\) that partition the \(n\) sample
+locations into approximately equivalently-sized subsets, such that each
+\(q_r \in \mathcal{Q}\) achieves approximate spatial dispersion across
+the focal state of each of the \(\mathbf{s}_i\) it contains. The \(q_r\)
+defined here are meant to correspond to collections of sample locations
+referred to in the FIA Program as ``Panel 70's'', which imply
+\(R = 70\), or ``Panel 140's'', which imply \(R = 140\).
+
+In CONUS states where the FIA Program is administered by the Pacific
+Northwest Research Station, \(R = 70\) or \(R = 140\) in present day
+inventory operations. In the rest of the CONUS states, \(R = 70\) only.
+Though this notation is intended to be flexible enough to accommodate a
+range of possible values of \(R\), in this study we don't consider PNWRS
+states, and so we'll only consider \(R = 70\) for practical purposes.
+
+\subsubsection{Macropanels}\label{macropanels}
+
+The \(R\) micropanels can be further aggregated into the set of \(M\)
+macropanels \(\mathcal{P}_M\), where
+
+\[\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}\] for any value of \(M\)
+such that \(M \vert R\); that is, such that \(R\) is evenly divisible by
+\(M\), and so the macropanels \(P_m \in \mathcal{P}_M\) are perfectly
+evenly partitioned by the micropanels \(q_r \in \mathcal{Q}\) (though
+the micropanels themselves may contain slightly different numbers of
+\(\mathbf{s}_i\) for various reasons).
+
+The macropanels described above are intended to correspond to the
+``annual panels'' into which the \(s_i\) in each state are partitioned
+for FIA field measurement scheduling purposes. \(M\), therefore, is
+intended to correspond to conceivable state-level inventory cycle
+lengths prescribed in the FIA program for \(R = 70\), and so in this
+study \(M \in \{5, 7, 10, 14\}\). Because the micropanels are initially
+evenly distributed across the macropanels, the number of micropanels per
+macropanel can be denoted by \(k\) as
+
+\[k = \frac{R}{M}\]
+
+A general expression to recover the identities of the micropanels
+contained in any macropanel \(P_m\) is therefore
+
+\[P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}\]
+
+\subsubsection{Macropanel Lookup
+Function}\label{macropanel-lookup-function}
+
+Conversely, to determine the identity of the macropanel to which
+micropanel \(r\) belongs, we can define a macropanel lookup function
+
+\[f(r) = \left\lceil \frac{r}{k} \right\rceil = \left\lceil \frac{r \cdot M}{R} \right\rceil\]
+where the ceiling function \(\lceil x \rceil\) returns the smallest
+integer not less than \(x\), and \(f(r) = m\) outputs the index of the
+macropanel (\(1 \leq m \leq M\)) to which the \(r^{th}\) micropanel is
+assigned.
+
+\subsection{VAE Scenarios}\label{vae-scenarios}
+
+The basic premise of VAE as explored in this study is to enable the
+modification of remeasurement schedules by adjusting the macropanel
+assignments of some micropanels in a focal state, in such a way that all
+\(\mathbf{s}_i\) retain their original micropanel assignments. We now
+extend the initial notation to describe in general terms three VAE
+scenarios achieved by either i) reassigning micropanels to new or
+existing macropanels, or ii) dropping fixed numbers of micropanels per
+macropanel over the course of an inventory cycle.
+
+\subsubsection{Slow Start and Fast Start
+Scenarios}\label{slow-start-and-fast-start-scenarios}
+
+\paragraph{Slow Start}\label{slow-start}
+
+In the context of FIA, the ``slow start'' scenarios we simulated are
+intended to represent a budgetary or workforce shortfall in the first
+\(z\) years early in an inventory cycle, necessitating a planned
+reduction of field visitation by a fixed proportion of micropanels per
+macropanel in the first \(z\) macropanels in \(\mathcal{P}_M\).
+
+Then, a budgetary and/or workforce recovery occurs, enabling a planned
+increase of field visitation by the same fixed proportion of micropanels
+per macropanel in the subsequent \(z\) macropanels. Finally, work
+capacity stabilizes, and the \(k\) micropanels in one or more of the
+final macropanels \(P_M\) in \(\mathcal{P}_M\) retain their original
+assignments (i.e., the inventory cycle is ``back on schedule'').
+
+\paragraph{Fast Start}\label{fast-start}
+
+Under the ``fast start'' scenarios we simulated, our VAE intentions are
+analogous to the slow start scenario described above, but the timing of
+the availability of resources to conduct field work is reversed. That
+is, extra resources for field work enable a fixed proportion of
+``early'' micropanels per macropanel for the first \(z\) macropanels in
+\(\mathcal{P}_M\).
+
+Annual sampling effort is then reduced by the same proportion of
+micropanels per macropanel for the subsequent \(z\) macropanels to ``get
+back on schedule'', and the nominally prescribed rate of \(k\)
+micropanels per macropanel is reestablished for one or more of the final
+macropanels in the cycle. A more detailed demonstrative example can be
+found in Section~\ref{sec-supp-mat}.
+
+\paragraph{Generalizing Shifted Macropanel
+Boundaries}\label{generalizing-shifted-macropanel-boundaries}
+
+If we preserve \(R\) and \(M\), but modify the original macropanel
+assignments of some micropanels for slow and fast start VAE purposes,
+the micropanels will no longer evenly partition the macropanels
+throughout \(\mathcal{P}_M\). Therefore, it is convenient to extend our
+notation to represent a newly constituted cycle \(\mathcal{P}_{M^*}\)
+following repositioning of micropanels (i.e., to represent a particular
+slow or fast start VAE regimen across any value of
+\(M \in \{5, 7, 10, 14\}\)).
+
+Let \(\mathbf{U}_M\) be the baseline uniform boundary sequence vector of
+length \(M+1\), where the elements are determined by the constant
+step-size \(k = \frac{R}{M}\):
+
+\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\] where \(u_0\) represents an
+initial boundary index and the subsequent \(M\) values
+\(u_m = m \cdot k\) represent the upper micropanel boundaries \(r\) of
+each macropanel under the original annualized FIA sample design.
+
+To then specify a slow or fast start regimen that can be applied
+arbitrarily for any value of \(M\), we further define the cumulative
+boundary deviation vector \(\boldsymbol{\delta}_M\) of length \(M+1\)
+as:
+
+\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\] In
+practice, it's convenient to prescribe a slow or fast start scenario
+with respect to the magnitude of the sampling intensity modification in
+each macropanel, so let \(\rho \in (0, 1)\) be the proportion of
+micropanels per macropanel shifted during the disruption and recovery
+phases, such that the integer number of shifted micropanels per
+macropanel is \(c = \rho \cdot k\), where the constraint
+\(c \leq k - 1\)\\
+ensures every macropanel retains at least one micropanel.
+
+As described above, let \(z \in \{1, \dots, \lfloor M/2 \rfloor\}\) be
+the number of macropanels to which both the initial shift associated
+with a sampling intensity reduction (or increase, under fast start) and
+the subsequent shift associated with a sampling intensity increase (or
+reduction, under fast start) will apply. The floor function
+\(\(\lfloor x \rfloor\)\) returns the greatest integer less than or
+equal to \(x\), and effectively caps the extent of both shift periods at
+half the cycle length. Finally, define \(s \in \{-1, 1\}\) to be a
+scenario direction indicator, where \(s = -1\) denotes a slow start
+(sampling intensity reduced in the first \(z\) macropanels) and
+\(s = 1\) denotes a fast start (sampling intensity increased in the
+first \(z\) macropanels).
+
+In principle, under more complex slow and fast start scenarios,
+\(\rho\), \(c\), and \(z\) could all vary within a particular regimen,
+and \(s\) could toggle from positive to negative more than once
+(indicating finer undulations in field resource availability over the
+macropanels in the cycle). In the present study, however, we only
+consider fixed values of these variables for each state, and further
+require that \(2z \leq M\) so that each cycle finishes on schedule.
+
+Each element of \(\boldsymbol{\delta}_M\) can now be obtained as a
+function of \(m\), \(z\), \(c\), and \(s\):
+
+\[\delta_m = \begin{cases} 0, & m = 0 \\ s \cdot m \cdot c, & 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, & z < m \leq 2z \\ 0, & 2z < m \leq M \end{cases}\]
+
+The shifted boundary sequence vector \(\mathbf{B}_M\) can then be
+obtained by summing the baseline boundary vector and the boundary
+deviation vector:
+
+\[\mathbf{B}_M = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).\]
+\(\mathbf{B}_M\) ultimately takes the form
+
+\[\mathbf{B}_M = (b_0, b_1, \ldots,b_M),\]
+
+where the \(M+1\) elements therein represent an intitial index \(b_0\)
+followed by the \(M\) new upper micropanel boundaries; i.e., the values
+of \(r\) associated with the last micropanel in each of the newly
+reconstituted macropanels.
+
+If the originally prescribed boundaries are unshifted,
+\(\boldsymbol{\delta}_M\) is an \(M + 1\) vector of \(0\)'s, and
+\(\mathbf{B}_M\) is therefore simply the baseline boundary vector
+\(\mathbf{U}_M\) under the originally prescribed distribution of
+micropanels across macropanels.
+
+Each modified macropanel \(P_{m^*} \in \mathcal{P}_{M^*}\) for
+\(m^* = 1,\ldots, M\) can then be constructed by obtaining indices for
+micropanels from between adjacent elements of \(\mathbf{B}_M\) via
+
+\[P_{m^*} = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]
+
+\paragraph{Modified Macropanel Lookup
+Function}\label{modified-macropanel-lookup-function}
+
+Because the distributions of micropanels across macropanels are no
+longer uniform under these shifted configurations, the scalar ceiling
+function cannot be used to determine the new macropanel assignment
+\(m^*\) of a micropanel \(r\).
+
+However, such a function is still useful to describe and implement the
+slow start and fast start VAE scenarios. We can define a modified
+macropanel lookup function \(f_*(r)\) that counts the number of upper
+bounds \(b_m\) from the sequence \(\mathbf{B}_M\) that are strictly less
+than \(r\), and then offsets the result by 1. Using bracket notation
+(where the brackets evaluate to \(1\) if the enclosed condition is true,
+and \(0\) if false):
+
+\[f_*(r) = 1 + \sum_{m=1}^{M-1} [r > b_m]\]
+
+\begin{table}
+
+\caption{\label{tbl-vae-scenarios}Parameterizations, baseline uniform
+boundary vectors (\(\mathbf{U}_M\)), boundary deviation vectors
+(\(\boldsymbol{\delta}_M\)), shifted boundary vectors
+(\(\mathbf{B}_M\)), and resulting annual micropanel allocations across
+\(R = 70\) micropanels for slow-start (\(s = -1\)) and fast-start
+(\(s = +1\)) variable annual effort (VAE) scenarios in Maine, Alabama,
+and Montana.}
+
+\centering{
+
+\centering\begingroup\fontsize{8.5}{10.5}\selectfont
+
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{threeparttable}
+\begin{tabular}[t]{lcccccllll}
+\toprule
+State & $M$ & $k$ & $z$ & $\rho$ & $c$ & Scenario & Deviation vector ($\boldsymbol{\delta}_M$) & Boundary vector ($\mathbf{U}_M$ or $\mathbf{B}_M$) & Micropanels per macropanel\\
+\midrule
+Maine & 5 & 14 & 2 & 2/7 & 4 & Baseline ($s = 0$) & $(0, 0, 0, 0, 0, 0)$ & $\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)$ & 14, 14, 14, 14, 14\\
+ &  &  &  &  &  & Slow start ($s = -1$) & $(0, -4, -8, -4, 0, 0)$ & $\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)$ & 10, 10, 18, 18, 14\\
+ &  &  &  &  &  & Fast start ($s = +1$) & $(0, 4, 8, 4, 0, 0)$ & $\mathbf{B}_5 = (0, 18, 36, 46, 56, 70)$ & 18, 18, 10, 10, 14\\
+\addlinespace
+Alabama & 7 & 10 & 3 & 1/5 & 2 & Baseline ($s = 0$) & $(0, 0, 0, 0, 0, 0, 0, 0)$ & $\mathbf{U}_7 = (0, 10, 20, 30, 40, 50, 60, 70)$ & 10, 10, 10, 10, 10, 10, 10\\
+ &  &  &  &  &  & Slow start ($s = -1$) & $(0, -2, -4, -6, -4, -2, 0, 0)$ & $\mathbf{B}_7 = (0, 8, 16, 24, 36, 48, 60, 70)$ & 8, 8, 8, 12, 12, 12, 10\\
+ &  &  &  &  &  & Fast start ($s = +1$) & $(0, 2, 4, 6, 4, 2, 0, 0)$ & $\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)$ & 12, 12, 12, 8, 8, 8, 10\\
+\addlinespace
+Montana & 10 & 7 & 4 & 2/7 & 2 & Baseline ($s = 0$) & $(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)$ & $\mathbf{U}_{10} = (0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70)$ & 7, 7, 7, 7, 7, 7, 7, 7, 7, 7\\
+ &  &  &  &  &  & Slow start ($s = -1$) & $(0, -2, -4, -6, -8, -6, -4, -2, 0, 0, 0)$ & $\mathbf{B}_{10} = (0, 5, 10, 15, 20, 29, 38, 47, 56, 63, 70)$ & 5, 5, 5, 5, 9, 9, 9, 9, 7, 7\\
+ &  &  &  &  &  & Fast start ($s = +1$) & $(0, 2, 4, 6, 8, 6, 4, 2, 0, 0, 0)$ & $\mathbf{B}_{10} = (0, 9, 18, 27, 36, 41, 46, 51, 56, 63, 70)$ & 9, 9, 9, 9, 5, 5, 5, 5, 7, 7\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $z$ is the duration (years) of the initial shift and recovery phases; $rho$ is the proportion of micropanels shifted per year during active phases; and $c = rho k$ is the annual integer shift in micropanels. Baseline rows ($s = 0$) reflect the unshifted uniform design where $boldsymbol{delta}_M = mathbf{0}$ and $mathbf{B}_M = mathbf{U}_M$.
+\end{tablenotes}
+\end{threeparttable}}
+\endgroup{}
+
+}
+
+\end{table}%
+
+\textsubscript{Source:
+\href{https://gcgainescubed.github.io/manuscript_template/index_vae.qmd.html}{Article
+Notebook}}
+
+Demonstrative examples of the construction of \(\mathbf{U}_M\),
+\(\boldsymbol{\delta}_M\), \(\mathbf{B}_M\), and the use of \(f_*(r)\)
+can be found in Section~\ref{sec-supp-mat}.
+
+{I think the idea of a baseline vector and a deviation vector is useful
+for generalization, but the way this is written doesn't give the analyst
+any useful instructions for application. Should the deviation vector
+maybe be expressed in terms of proportions of micropanels to hold back
+or push forward?}
+
+\subsubsection{Extended and Shortened Cycle
+Lengths}\label{extended-and-shortened-cycle-lengths}
+
+Under the slow and fast start VAE scenarios described above, the number
+of macropanels in the cycle \(\mathcal{P}_M\) (i.e., \(M\), which we can
+think of as corresponding to ``inventory cycle length'' in the context
+of FIA) is preserved by shifting an equivalent number of micropanels
+forward (for delayed field visitation) in some macropanels as are held
+backward (for early field visitation) in others.
+
+Another way VAE might be applied, for particular values of \(R\) and
+\(M\), is to evenly redistribute micropanels into a modified total
+number of macropanels, say
+\(M^{\prime} \in \{5,7,10,14\}, \quad M^{\prime} \neq M\), where
+\(M^{\prime}\) is still a factor of \(R\). If \(M^{\prime} > M\) the
+cycle length is extended, and the macropanel sampling intensity \(k\)
+(i.e., the annual effort) is reduced. Conversely, if \(M^{\prime} < M\)
+the cycle length is shortened and the annual effort in each newly
+configured macropanel \(P^\prime_m\) in in the modified cycle
+\(\mathcal{P}^\prime_M\) is increased.
+
+{I would prefer for the modified macropanels and cycles to be
+respectively symbolized as \(P_{m^\prime}\) and
+\(\mathcal{P}_{M^\prime}\) to align with the respective assignments of
+\(m^\prime\) and \(M^\prime\) as modified macropanel index and cycle
+length. However, as an example, for \(m = 1\) and \(M = 1\), it makes
+more sense to write \(P^\prime_1\) and \(\mathcal{P}^\prime_1\) than
+\(P_{1^\prime}\) and \(\mathcal{P}_{1^\prime}\)\ldots right?}
+
+\paragraph{A modified macropanel lookup function for extended and
+shortened cycle
+lengths}\label{a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths}
+
+To map any micropanel from its originally prescribed macropanel \(P_m\)
+to its new macropanel \(P^\prime_m\) under a shortened or extended cycle
+length, we define a function that uses both the original macropanel
+index \(m\) and the local micropanel offset \(l\) within that
+macropanel.
+
+Let \(M^\prime\) and \(k^\prime\) be parameters of the reconfigured
+cycle \(\mathcal{P}^\prime_M\) under a shortened or extended cycle
+length, analogous to their originally prescribed values \(M\) and \(k\).
+Further, let \(l\) be the local index of the micropanel within \(P_m\),
+where \(l \in \{1, 2, \dots, k\}\).
+
+A micropanel's local macropanel coordinate (i.e., the two unique values
+that determine its chronological position within its originally assigned
+macropanel and cycle) \((m,l)\) links to its fixed global index
+\(r \in \{1,\ldots,R\}\) via:
+
+\[r = (m - 1)k + l\]
+
+which implies the local index \(l\) can be obtained via
+\(l = r - (m - 1)k = r - mk + k\).
+
+In the new cycle configuration \(\mathcal{P}^\prime_M\), each macropanel
+\(P^\prime_m\) contains exactly \(k^\prime\) micropanels. To determine
+which macropanel (i.e., which sequence of \(k^\prime\) micropanels) the
+index \(r\) falls within, we divide \(r\) by \(k^\prime\) and apply the
+ceiling function \(\lceil \cdot \rceil\) to round up to the nearest
+integer:
+
+\[m^\prime = \left\lceil \frac{r}{k^\prime} \right\rceil\]
+
+Combining both steps yields the modified macropanel lookup function
+\(\mathbf{f}(m,l)\):
+
+\[\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil\]
+
+Where \(\mathbf{f}(m,l) = m^\prime\) represents the index of the
+modified macropanel (\(m^\prime \in \{1, 2, \dots, M^\prime\}\)) to
+which micropanel \(r\) is newly assigned and \(\lceil \cdot \rceil\)
+represents the ceiling function described above.
+
+\subsubsection{Dropped Micropanels}\label{dropped-micropanels}
+
+Under the slow and fast start scenarios, both the total number of
+micropanels \(R\) and the total number of macropanels \(M\) within the
+cycle are preserved, but some micropanels are reassigned to other
+macropanels such that the number of micropanels per macropanel is no
+longer the fixed value \(k\) as under the original configuration. Under
+the extended and shortened cycle length scenarios, the total number of
+micropanels \(R\) is retained, but micropanels are evenly and
+sequentially redistributed across macropanels such that \(M\) either
+gets larger or smaller.
+
+It's conceivable that FIA could encounter such dire obstacles to field
+operations that sampling intensities must be consistently reduced within
+every macropanel in a cycle, with no intention (or capability) to regain
+the nominal sampling intensity before the end of the cycle. This could
+be achieved by simply eliminating one or more micropanels per macropanel
+from consideration for field visitation, until its prescribed position
+in the following inventory cycle at the earliest. We refer to this
+cirucmstance as a ``dropped micropanel'' scenario.
+
+\paragraph{Micropanel Exclusion
+Notation}\label{micropanel-exclusion-notation}
+
+To generalize dropped micropanel scenarios, let
+\(d \in \{0, 1, \dots, k\}\) denote the number of trailing micropanels
+dropped from each macropanel in a cycle. Let
+\(\mathcal{D}_{M,d} \subset \mathcal{Q}\) be the set of dropped
+micropanels for cycle configuration \(\mathcal{P}_M\) under a sampling
+intensity reduction of the last \(d\) micropanels in each macropanl.
+Because the final \(d\) micropanels in macropanel \(m\) span the
+micropanel indices \(r = mk - d + 1\) through \(r = mk\), the set of
+dropped micropanels can be expressed as:
+
+\[\mathcal{D}_{M,d} = \{ q_r \in \mathcal{Q} : mk - d + 1 \leq r \leq mk, \text{ for } m = 1, 2, \dots, M \}\]
+
+The modified cycle \(\mathcal{P}'_{M,d}\) preserves the original \(M\)
+distinct macropanels, but truncates the upper micropanel boundary within
+each macropanel at \(r = mk - d\):
+
+\[\mathcal{P}'_{M,d} = \{P'_1, P'_2, \dots, P'_M\}\]
+
+where each truncated macropanel \(P'_m\) (for \(m = 1, 2, \dots, M\)) is
+explicitly defined by:
+
+\[P'_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - d \}\]
+
+Under this generalized form, the modified number of micropanels per
+macropanel is reduced from \(k\) to \(k - d\). Note that when \(d = 0\),
+\(\mathcal{D}_{M,0} = \emptyset\) and
+\(\mathcal{P}'_{M,0} = \mathcal{P}_M\) (because the inequality in the
+expression for \(\mathcal{D}_{M,d}\) yields no valid integer solution);
+and, when \(d = k\), all micropanels are dropped
+(\(\mathcal{D}_{M,k} = \mathcal{Q}\)) and each macropanel and therefore
+the entire cycle becomes empty (\(P'_m = \emptyset\)).
+
+In the simulation study, we evaluated \(d = (1,2,3)\) for each of the
+three states.
+
+\subsection{FIA Data}\label{fia-data}
+
+Apart from some conceptual linkages to inventory cycles and annual
+periods, the Data and Methods section has focused exclusively on the
+development of notation for describing the micropanels and macropanels
+prescribed by the annual FIA sample design, and versions of them
+modified to represent 3 VAE scenarios. However, of course, the purpose
+in FIA of the micropanel and macropanel structures is to schedule, in
+particular field season years, measurements of forest (and, in some
+cases, nonforest) attributes at the locations they contain.
+
+\subsubsection{Measurement Data}\label{measurement-data}
+
+VAE may influence FIA-based parameter estimates for different forest
+(and/or non-forest) attributes differently. Owing to the need to
+constrain the scope of this study, and to the broad importance of
+merchantable timber volume (as well as its often fairly high correlation
+with other attributes of common interest), we chose to focus on
+plot-level observations of net cubic foot volume, for large trees
+(diameter at breast height \(\geq 5\) inches) of timber (i.e.,
+non-woodland) species, stored in the FIA Tree Table as VOLCFNET.
+
+Therefore, let \(y_{i}\) be a plot-level measurement of wood volume in
+\(ft^3\) made at location \(\mathbf{s}_i\), in a yet-to-be-determined
+year.
+
+\subsubsection{Poststratified
+estimation}\label{poststratified-estimation}
+
+A poststratified estimator of the mean cycle-wide volume on forest land
+for a poststratum within a state of interest can be written as
+
+\begin{equation}\protect\phantomsection\label{eq-mu-hat-h}{\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h)}\end{equation}
+
+where \(w_m\) represent macropanel-specific weights, the summation
+
+\[\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},\]
+
+and where \(\text{I}(i \in H_h)\) is a binary \([0,1]\) poststratum
+membership indicator variable. In this study, and in practice in FIA,
+\(w_m = 1 \ \forall \ m\), though other weights could be considered.
+
+For poststratum mean estimation under the fast start and slow start
+scenarios described above, we substitute \(P_m*\) where \(P_m\) appears
+in Eq.~\ref{eq-mu-hat-h}. Under the extended and shortened cycle length
+scenarios we substitute \(P^\prime_m\) where \(P_m\) appears in
+Eq.~\ref{eq-mu-hat-h}. And finally
+
+\section{Results}\label{sec-results}
+
+\section{Discussion}\label{sec-discussion}
+
+\section{Conclusion}\label{sec-conclusion}
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\section{Supplementary Materials}\label{sec-supp-mat}
+
+\subsection{Appendix A: Examples}\label{appendix-a-examples}
+
+Below are some demonstrative examples of the use of the notation and
+functions described in the methods section.
+
+\subsubsection{Fast Start and Slow
+Start}\label{fast-start-and-slow-start}
+
+\paragraph{Slow Start}\label{slow-start-1}
+
+Consider a case where \(R = 70\) and \(M = 5\), which implies that
+\(k = \frac{R}{M} = 14\) micropanels per macropanel. Consider further
+that for \(m = \{1,2\}\), we shift the last four micropanels
+\(q_r \in P_m\) forward one macropanel. In the context of FIA, this
+might represent a budgetary or workforce shortfall in the first two
+years in an inventory cycle, necessitating a planned reduction of field
+visitation by \(\frac{2}{7}\) micropanels in the first two macropanels.
+
+Envision then that the for \(m = \{3,4\}\), we shift the first four
+micropanels \(q_r \in P_m\) backward one macropanel. This might
+represent a budgetary or workforce recovery in the following two years
+in the inventory cycle, enabling a planned increase of field visitation
+by \(\frac{2}{7}\) micropanels in those next two macropanels. Finally,
+assume that for the final macropanel, \(m = 5\) work capacity
+stabilizes, and the \(k = 14\) micropanels in \(P_5\) retain their
+original assignments.
+
+Under this ``slow start'' VAE regimen, the boundaries \(b_m\) in
+\(\mathbf{B}\) are explicitly assigned to be:
+
+\[\mathbf{B} = (0, 10, 20, 38, 56, 70)\]
+
+yielding the new macropanel assignments
+
+\begin{itemize}
+\tightlist
+\item
+  \(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 10 \} = \{q_1,\ldots,q_{10}\}\)
+\item
+  \(P_2* = \{ q_r \in \mathcal{Q} \mid 11 \leq r \leq 20 \}\)
+\item
+  \(P_3* = \{ q_r \in \mathcal{Q} \mid 21 \leq r \leq 38 \}\)
+\item
+  \(P_4* = \{ q_r \in \mathcal{Q} \mid 39 \leq r \leq 56 \}\)
+\item
+  \(P_5* = \{ q_r \in \mathcal{Q} \mid 57 \leq r \leq 70 \}.\)
+\end{itemize}
+
+\paragraph{Fast Start}\label{fast-start-1}
+
+Alternatively, consider a case where \(R = 70\) and \(M = 7\), which
+implies \(k = \frac{R}{M} = 10\) micropanels per macropanel, and that
+our VAE intentions are analogous to the slow start scenario described
+above, but the timing of the availability of resources of field work is
+reversed. That is, extra resources for field work enable two ``early''
+micropanels per macropanel for \(m = \{1,2,3\}\); annual sampling effort
+is then reduced by two micropanels per macropanel for \(m = \{4,5,6\}\)
+to\\
+get back on schedule; and the nominal \(k = 10\) is finally
+reestablished for \(m = 7\).
+
+Under this ``fast start'' VAE regimen, the boundaries \(b_m\) in
+\(\mathbf{B}\) are explicitly assigned to be:
+
+\[\mathbf{B} = (0, 12, 24, 36, 44, 52, 60, 70)\]
+
+yielding the new macropanel assignments
+
+\begin{itemize}
+\tightlist
+\item
+  \(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 12 \} = \{q_1,\ldots,q_{12}\}\)
+\item
+  \(P_2* = \{ q_r \in \mathcal{Q} \mid 13 \leq r \leq 24 \}\)
+\item
+  \(P_3* = \{ q_r \in \mathcal{Q} \mid 25 \leq r \leq 36 \}\)
+\item
+  \(P_4* = \{ q_r \in \mathcal{Q} \mid 37 \leq r \leq 44 \}\)
+\item
+  \(P_5* = \{ q_r \in \mathcal{Q} \mid 45 \leq r \leq 52 \}\)
+\item
+  \(P_6* = \{ q_r \in \mathcal{Q} \mid 53 \leq r \leq 60 \}\)
+\item
+  \(P_7* = \{ q_r \in \mathcal{Q} \mid 61 \leq r \leq 70 \}.\)
+\end{itemize}
+
+\paragraph{Illustration of the baseline and shifted boundary deviation
+vectors}\label{illustration-of-the-baseline-and-shifted-boundary-deviation-vectors}
+
+Continuing with the example above, the transformation from the uniform
+\(R = 70\), \(M = 5\), and \(k = 14\) boundary vector to the specific
+VAE regimen described can be obtained via:
+
+\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Inputs:} \(z = 2\) years, \(s = -1\) (slow start), and
+  \(\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4\)
+  micropanels per year.
+\item
+  \textbf{Resulting \(\delta_m\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(m = 0 \implies \delta_0 = 0\)
+  \item
+    \(m = 1 \implies \delta_1 = (-1)(1)(4) = -4\)
+  \item
+    \(m = 2 \implies \delta_2 = (-1)(2)(4) = -8\)
+  \item
+    \(m = 3 \implies \delta_3 = (-1)(4 - 3)(4) = -4\)
+  \item
+    \(m = 4 \implies \delta_4 = (-1)(4 - 4)(4) = 0\)
+  \item
+    \(m = 5 \implies \delta_5 = 0\)
+  \end{itemize}
+\end{itemize}
+
+This automatically produces
+\(\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\) without requiring the
+analyst to manually track cumulative sums. Changing \(s\) from \(-1\) to
+\(+1\) immediately generates the corresponding fast start vector
+\(\boldsymbol{\delta}_5 = (0, 4, 8, 4, 0, 0)\).
+
+\emph{(Note: If you prefer defining \(c\) directly as a rounded integer
+when \(\rho \cdot k\) is not an exact whole number for certain
+combinations of \(\rho\) and \(M\), you can write
+\(c = \lfloor \rho \cdot k \rceil\) or specify \(\rho\) as a rational
+fraction compatible with \(k\).)}
+
+\[\boldsymbol{\delta}_5 = (0, -4, -8, -4, 0, 0)\]
+
+Evaluating the vector addition:
+
+\[\mathbf{B}_5 = (0 + 0, 14 - 4, 28 - 8, 42 - 4, 56 + 0, 70 + 0) = (0, 10, 20, 38, 56, 70)\]
+
+\paragraph{Conditions to ensure validity of the boundary deviation
+vector}\label{conditions-to-ensure-validity-of-the-boundary-deviation-vector}
+
+To ensure that a boundary deviation vector yields a physically valid
+modified boundary sequence under proposed slow start and fast start VAE
+regimens (i.e., that it precludes overlapping or empty macropanels and
+that it covers all \(R\) micropanels), the elements of
+\(\boldsymbol{\delta}_M\) must satisfy the following three criteria.
+Firstly, the outer micropanel boundaries cannot shift; that is, the
+sequence \(\boldsymbol{\delta}\) must always start at 0 and end at R
+such that \(\delta_0 = 0\) and \(\quad \delta_M = 0\). Secondly, every
+deviation must be an integer to preserve whole micropanel blocks, i.e.,
+\(\delta_m \in \mathbb{Z} \quad \forall i \in \{0, 1, \dots, M\}\).
+Finally, to prevent empty macro panels or inverted boundaries, adjacent
+elements must maintain ordering such that
+\((u_m + \delta_m) > (u_{m-1} + \delta_{m-1}), \quad \forall m \in \{1, 2, \dots, M\}\).
+
+\paragraph{Example evaluation of the modified macropanel lookup function
+for fast/slow
+start}\label{example-evaluation-of-the-modified-macropanel-lookup-function-for-fastslow-start}
+
+To locate micropanel \(q_{25}\) using the upper bounds contained in
+\(\mathbf{B}\) for the \(M = 5\) slow start example described above
+(i.e., \(b_1=10, b_2=20, b_3=38, b_4=56, b_5 = 70)\):
+
+\[f_b(25) = 1 + [25 > 10] + [25 > 20] + [25 > 38] + [25 > 56]\]
+\[f_b(25) = 1 + 1 + 1 + 0 + 0 = 3.\]
+
+This correctly links micropanel \(q_{25}\) to modified macropanel
+\(P_3*\).
+
+\subsubsection{Extended and Shortened Cycle
+Lengths}\label{extended-and-shortened-cycle-lengths-1}
+
+\paragraph{\texorpdfstring{Subpanel Redistribution: From
+\(\mathcal{P}_{5}\) to
+\(\mathcal{P}_{7}\)}{Subpanel Redistribution: From \textbackslash mathcal\{P\}\_\{5\} to \textbackslash mathcal\{P\}\_\{7\}}}\label{subpanel-redistribution-from-mathcalp_5-to-mathcalp_7}
+
+The 70 micropanels are reallocated from 5 blocks of 14 into 7 blocks of
+10. This redistribution preserves a contiguous partitioning across the
+entire set of micropanels \(q_r \in Q\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{1. The Original Partition Structure
+(\(\mathcal{P}_{5}\))}{1. The Original Partition Structure (\textbackslash mathcal\{P\}\_\{5\})}}\label{the-original-partition-structure-mathcalp_5}
+
+When \(M = 5\) and \(k = 14\), the layout partition
+\(\mathcal{P}_5 = \{P_1, P_2, P_3, P_4, P_5\}\) groups the global
+indices contiguously as follows:
+
+\begin{itemize}
+\tightlist
+\item
+  \(P_1 = \{q_1, \dots, q_{14}\}\)
+\item
+  \(P_2 = \{q_{15}, \dots, q_{28}\}\)
+\item
+  \(P_3 = \{q_{29}, \dots, q_{42}\}\)
+\item
+  \(P_4 = \{q_{43}, \dots, q_{56}\}\)
+\item
+  \(P_5 = \{q_{57}, \dots, q_{70}\}\)
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{2. The New Extended Partition Structure
+(\(\mathcal{P}_{7}\))}{2. The New Extended Partition Structure (\textbackslash mathcal\{P\}\_\{7\})}}\label{the-new-extended-partition-structure-mathcalp_7}
+
+When the configuration expands to \(M^\prime = 7\) and
+\(k^\prime = 10\), the layout partition updates to
+\(\mathcal{P}^\prime_7 = \{P'_1, P'_2, P'_3, P'_4, P'_5, P'_6, P'_7\}\):
+
+\begin{itemize}
+\tightlist
+\item
+  \(P'_1 = \{q_1, \dots, q_{10}\}\)
+\item
+  \(P'_2 = \{q_{11}, \dots, q_{20}\}\)
+\item
+  \(P'_3 = \{q_{21}, \dots, q_{30}\}\)
+\item
+  \(P'_4 = \{q_{31}, \dots, q_{40}\}\)
+\item
+  \(P'_5 = \{q_{41}, \dots, q_{50}\}\)
+\item
+  \(P'_6 = \{q_{51}, \dots, q_{60}\}\)
+\item
+  \(P'_7 = \{q_{61}, \dots, q_{70}\}\)
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{3. Micropanel Lineage
+Mapping}\label{micropanel-lineage-mapping}
+
+To visualize exactly how the micropanel constituents of the original
+macropanels are redistributed to form the new macropanel configuration,
+the lineage maps as follows:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+New Macropanel (\(P'_i\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Composition from Original Macropanels (\(P_j\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Subpanel Range
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(P'_1\)} & Completely carved out of \(P_1\) &
+\(\{q_1, \dots, q_{10}\}\) \\
+\textbf{\(P'_2\)} & Composed of the remainder of \(P_1\) (4 subpanels) +
+the first part of \(P_2\) (6 subpanels) &
+\(\{q_{11}, \dots, q_{14}\} \cup \{q_{15}, \dots, q_{20}\}\) \\
+\textbf{\(P'_3\)} & Composed of the remainder of \(P_2\) (8 subpanels) +
+the first part of \(P_3\) (2 subpanels) &
+\(\{q_{21}, \dots, q_{28}\} \cup \{q_{29}, \dots, q_{30}\}\) \\
+\textbf{\(P'_4\)} & Completely carved out of the middle of \(P_3\) &
+\(\{q_{31}, \dots, q_{40}\}\) \\
+\textbf{\(P'_5\)} & Composed of the remainder of \(P_3\) (2 subpanels) +
+the first part of \(P_4\) (8 subpanels) &
+\(\{q_{41}, \dots, q_{42}\} \cup \{q_{43}, \dots, q_{50}\}\) \\
+\textbf{\(P'_6\)} & Composed of the remainder of \(P_4\) (6 subpanels) +
+the first part of \(P_5\) (4 subpanels) &
+\(\{q_{51}, \dots, q_{56}\} \cup \{q_{57}, \dots, q_{60}\}\) \\
+\textbf{\(P'_7\)} & Completely carved out of the remainder of \(P_5\) &
+\(\{q_{61}, \dots, q_{70}\}\) \\
+\end{longtable}
+}
+
+\paragraph{Example evaluation of the modified macropanel lookup function
+for extended/shortened cycle
+lengths}\label{example-evaluation-of-the-modified-macropanel-lookup-function-for-extendedshortened-cycle-lengths}
+
+\subparagraph{\texorpdfstring{Example cases for cycle length extension
+(\(M=5, k=14 \implies M^\prime=7, k^\prime=10\))}{Example cases for cycle length extension (M=5, k=14 \textbackslash implies M\^{}\textbackslash prime=7, k\^{}\textbackslash prime=10)}}\label{example-cases-for-cycle-length-extension-m5-k14-implies-mprime7-kprime10}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Boundary Case A: The absolute first micropanel}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 1\), \(l = 1\)
+  \item
+    Calculation:
+    \[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)14 + 1}{10} \right\rceil = \left\lceil \frac{1}{10} \right\rceil = 1\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_1\)} (Correct).
+  \end{itemize}
+\item
+  \textbf{Boundary Case B: An overlapping boundary micropanel}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 1\), \(l = 12\)
+  \item
+    Calculation:
+    \[\mathbf{f}(1, 12) = \left\lceil \frac{(1 - 1)14 + 12}{10} \right\rceil 
+    = \left\lceil \frac{12}{10} \right\rceil = \lceil 1.2 \rceil = 2\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_2\)} (Correct, as global
+    micropanel \(q_{12}\) shifts into the second macro panel).
+  \end{itemize}
+\item
+  \textbf{Boundary Case C: The absolute final micropanel}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 5\), \(l = 14\)
+  \item
+    Calculation:
+    \[\mathbf{f}(5, 14) = \left\lceil \frac{(5 - 1)14 + 14}{10} \right\rceil = \left\lceil \frac{56 + 14}{10} \right\rceil = \left\lceil \frac{70}{10} \right\rceil = 7\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_7\)} (Correct).
+  \end{itemize}
+\end{itemize}
+
+\subparagraph{\texorpdfstring{Example cases for cycle length shortening
+(\(M=14, k=5 \implies M^\prime=10, k^\prime=7\))}{Example cases for cycle length shortening (M=14, k=5 \textbackslash implies M\^{}\textbackslash prime=10, k\^{}\textbackslash prime=7)}}\label{example-cases-for-cycle-length-shortening-m14-k5-implies-mprime10-kprime7}
+
+The general mapping formula works for shortening cycle lengths as well.
+Because the formula tracks the unique sequential micropanel index \(r\),
+it remains valid whether the macropanel count \(M\) increases or
+decreases.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Test Case A: The absolute first micropanel (\(q_1\))}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 1, l = 1\)
+  \item
+    Calculation:
+    \[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)5 + 1}{7} \right\rceil = \left\lceil \frac{1}{7} \right\rceil = 1\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_1\)} (Correct).
+  \end{itemize}
+\item
+  \textbf{Test Case B: A mid-point boundary crossing micropanel
+  (\(q_8\))}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 2, l = 3\) (The 3rd micropanel of the 2nd original
+    macro panel)
+  \item
+    Calculation:
+    \[\mathbf{f}(2, 3) = \left\lceil \frac{(2 - 1)5 + 3}{7} \right\rceil = \left\lceil \frac{8}{7} \right\rceil = \lceil 1.14 \rceil = 2\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_2\)} (Correct, as global
+    micropanel \(q_8\) shifts into the second new macro panel).
+  \end{itemize}
+\item
+  \textbf{Test Case C: The absolute final micropanel (\(q_{70}\))}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Input: \(m = 14, l = 5\)
+  \item
+    Calculation:
+    \[\mathbf{f}(14, 5) = \left\lceil \frac{(14 - 1)5 + 5}{7} \right\rceil = \left\lceil \frac{65 + 5}{7} \right\rceil = \left\lceil \frac{70}{7} \right\rceil = 10\]
+  \item
+    \emph{Result:} Destination is \textbf{\(P'_{10}\)} (Correct).
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Dropped Micropanels}\label{dropped-micropanels-1}
+
+To represent the dropped micropanel scenario where the final micropanel
+in each macropanel in a cycle is dropped, we can modify the upper bound
+constraint of the index sets. Let \(\mathcal{D}_M \subset \mathcal{Q}\)
+be the set of dropped micropanels for cycle configuration
+\(\mathcal{P}_M\). Because the final micropanel in each macropanel has
+index \(r = mk\), the set of dropped micropanels can be generally
+expressed as
+
+\[\mathcal{D}_M = \{ q_r \in \mathcal{Q} \mid r = m \cdot k, \text{ for } m = 1, 2, \dots, M \}\]
+
+The modified cycle \(\mathcal{P}'_M\) preserves the original \(M\)
+distinct macropanels, but truncates the upper micropanel boundary within
+each macropanel at the value \(r = mk - 1\):
+
+\[\mathcal{P}'_M = \{P'_1, P'_2, \dots, P'_M\}\]
+
+Where each truncated macro panel \(P'_m\) (for \(m = 1, 2, \dots, M\))
+is explicitly defined by:
+
+\[P'_m = \{ q_r \in \mathcal{Q} \mid (m-1)k + 1 \leq r \leq mk - 1 \}\]
+
+\paragraph{Dropped micropanel
+examples:}\label{dropped-micropanel-examples}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{For \(M = 5\)} (\(k = 14\)):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Dropped Set:
+    \(\mathcal{D}_5 = \{q_{14}, q_{28}, q_{42}, q_{56}, q_{70}\}\)
+  \item
+    Macro Panel 1: \(P'_1 = \{q_1, q_2, \dots, q_{13}\}\)
+  \end{itemize}
+\item
+  \textbf{For \(M = 7\)} (\(k = 10\)):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Dropped Set:
+    \(\mathcal{D}_7 = \{q_{10}, q_{20}, q_{30}, q_{40}, q_{50}, q_{60}, q_{70}\}\)
+  \item
+    Macro Panel 1: \(P'_1 = \{q_1, q_2, \dots, q_{9}\}\)
+  \end{itemize}
+\item
+  \textbf{For \(M = 14\)} (\(k = 5\)):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Dropped Set: \(\mathcal{D}_{14} = \{q_5, q_{10}, \dots, q_{70}\}\)
+  \item
+    Macro Panel 1: \(P'_1 = \{q_1, q_2, q_3, q_4\}\)
+  \end{itemize}
+\end{itemize}
+
+\renewcommand{\bibsection}{}
+\bibliography{vae.bib}
+
+
+
+
+
+\end{document}

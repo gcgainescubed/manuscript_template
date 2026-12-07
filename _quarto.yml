@@ -1,4 +1,3 @@
-# In original forked .yml:
 project:
   type: manuscript
 
@@ -15,5 +14,9 @@ format:
       hypothesis: true
   docx: default
   jats: default
-  elsevier-pdf: default
-
+  elsevier-pdf:
+    include-in-header:
+      text: |
+        \usepackage{booktabs}
+        \usepackage{threeparttable}
+        \usepackage{graphicx}

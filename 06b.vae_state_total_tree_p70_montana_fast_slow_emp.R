@@ -52,16 +52,31 @@ for(i in 1:length(invyrs)){
 
 round(props_measured*100,2) # 9.74 / 10.21 / 10.19 / 9.87 / 10.11 / 9.58 / 10.15 / 9.98 / 10.17 / 9.99
 
+# Original:
+# slow$NEWINVYR <- 0
+# for(i in 1:nrow(slow)){
+#   if(slow$PANEL_70[i] > 0 & slow$PANEL_70[i] <= 5){slow$NEWINVYR[i] <- 2013} else # Slow: 5 P70's
+#     if(slow$PANEL_70[i] > 5 & slow$PANEL_70[i] <= 10){slow$NEWINVYR[i] <- 2014} else # Slow: 5 P70's
+#       if(slow$PANEL_70[i] > 10 & slow$PANEL_70[i] <= 16){slow$NEWINVYR[i] <- 2015} else # Slow: 5 P70's
+#         if(slow$PANEL_70[i] > 16 & slow$PANEL_70[i] <= 21){slow$NEWINVYR[i] <- 2016} else # Slow: 5 P70's
+#           if(slow$PANEL_70[i] > 21 & slow$PANEL_70[i] <= 29){slow$NEWINVYR[i] <- 2017} else # Fast: 9 P70's
+#             if(slow$PANEL_70[i] > 29 & slow$PANEL_70[i] <= 39){slow$NEWINVYR[i] <- 2018} else # Fast: 9 P70's
+#               if(slow$PANEL_70[i] > 39 & slow$PANEL_70[i] <= 48){slow$NEWINVYR[i] <- 2019} else # Fast: 8 P70's
+#                 if(slow$PANEL_70[i] > 48 & slow$PANEL_70[i] <= 56){slow$NEWINVYR[i] <- 2020} else # Fast: 8 P70's
+#                   if(slow$PANEL_70[i] > 56 & slow$PANEL_70[i] <= 63){slow$NEWINVYR[i] <- 2021} else # On time: 7 P70's
+#                     if(slow$PANEL_70[i] > 63 & slow$PANEL_70[i] <= 70){slow$NEWINVYR[i] <- 2022} # On time: 7 P70's
+# }
+
 slow$NEWINVYR <- 0
 for(i in 1:nrow(slow)){
   if(slow$PANEL_70[i] > 0 & slow$PANEL_70[i] <= 5){slow$NEWINVYR[i] <- 2013} else # Slow: 5 P70's
     if(slow$PANEL_70[i] > 5 & slow$PANEL_70[i] <= 10){slow$NEWINVYR[i] <- 2014} else # Slow: 5 P70's
-      if(slow$PANEL_70[i] > 10 & slow$PANEL_70[i] <= 16){slow$NEWINVYR[i] <- 2015} else # Slow: 5 P70's
-        if(slow$PANEL_70[i] > 16 & slow$PANEL_70[i] <= 21){slow$NEWINVYR[i] <- 2016} else # Slow: 5 P70's
-          if(slow$PANEL_70[i] > 21 & slow$PANEL_70[i] <= 29){slow$NEWINVYR[i] <- 2017} else # Fast: 9 P70's
-            if(slow$PANEL_70[i] > 29 & slow$PANEL_70[i] <= 39){slow$NEWINVYR[i] <- 2018} else # Fast: 9 P70's
-              if(slow$PANEL_70[i] > 39 & slow$PANEL_70[i] <= 48){slow$NEWINVYR[i] <- 2019} else # Fast: 8 P70's
-                if(slow$PANEL_70[i] > 48 & slow$PANEL_70[i] <= 56){slow$NEWINVYR[i] <- 2020} else # Fast: 8 P70's
+      if(slow$PANEL_70[i] > 10 & slow$PANEL_70[i] <= 15){slow$NEWINVYR[i] <- 2015} else # Slow: 5 P70's
+        if(slow$PANEL_70[i] > 15 & slow$PANEL_70[i] <= 20){slow$NEWINVYR[i] <- 2016} else # Slow: 5 P70's
+          if(slow$PANEL_70[i] > 20 & slow$PANEL_70[i] <= 29){slow$NEWINVYR[i] <- 2017} else # Fast: 9 P70's
+            if(slow$PANEL_70[i] > 29 & slow$PANEL_70[i] <= 38){slow$NEWINVYR[i] <- 2018} else # Fast: 9 P70's
+              if(slow$PANEL_70[i] > 38 & slow$PANEL_70[i] <= 47){slow$NEWINVYR[i] <- 2019} else # Fast: 9 P70's
+                if(slow$PANEL_70[i] > 47 & slow$PANEL_70[i] <= 56){slow$NEWINVYR[i] <- 2020} else # Fast: 9 P70's
                   if(slow$PANEL_70[i] > 56 & slow$PANEL_70[i] <= 63){slow$NEWINVYR[i] <- 2021} else # On time: 7 P70's
                     if(slow$PANEL_70[i] > 63 & slow$PANEL_70[i] <= 70){slow$NEWINVYR[i] <- 2022} # On time: 7 P70's
 }
@@ -207,16 +222,31 @@ table(fast$INVYR,fast$PANEL_70)
 # and this number gets added to the original volume, which would then actually apply positive backward growth?
 # Given what we know about growth and mortality is this realistic enough?
 
+# Original:
+# fast$NEWINVYR <- 0
+# for(i in 1:nrow(fast)){
+#   if(fast$PANEL_70[i] > 0 & fast$PANEL_70[i] <= 9){fast$NEWINVYR[i] <- 2013} else # Fast: 9 P70's
+#     if(fast$PANEL_70[i] > 9 & fast$PANEL_70[i] <= 19){fast$NEWINVYR[i] <- 2014} else # Fast: 10 P70's
+#       if(fast$PANEL_70[i] > 19 & fast$PANEL_70[i] <= 28){fast$NEWINVYR[i] <- 2015} else # Fast: 9 P70's
+#         if(fast$PANEL_70[i] > 28 & fast$PANEL_70[i] <= 35){fast$NEWINVYR[i] <- 2016} else # On time: 7 P70's
+#           if(fast$PANEL_70[i] > 35 & fast$PANEL_70[i] <= 40){fast$NEWINVYR[i] <- 2017} else # Slow: 5 P70's
+#             if(fast$PANEL_70[i] > 40 & fast$PANEL_70[i] <= 45){fast$NEWINVYR[i] <- 2018} else # Slow: 5 P70's
+#               if(fast$PANEL_70[i] > 45 & fast$PANEL_70[i] <= 50){fast$NEWINVYR[i] <- 2019} else # Slow: 5 P70's
+#                 if(fast$PANEL_70[i] > 50 & fast$PANEL_70[i] <= 56){fast$NEWINVYR[i] <- 2020} else # Slow: 6 P70's
+#                   if(fast$PANEL_70[i] > 56 & fast$PANEL_70[i] <= 63){fast$NEWINVYR[i] <- 2021} else # On time: 7 P70's
+#                     if(fast$PANEL_70[i] > 63 & fast$PANEL_70[i] <= 70){fast$NEWINVYR[i] <- 2022} # On time: 7 P70's
+# }
+
 fast$NEWINVYR <- 0
 for(i in 1:nrow(fast)){
   if(fast$PANEL_70[i] > 0 & fast$PANEL_70[i] <= 9){fast$NEWINVYR[i] <- 2013} else # Fast: 9 P70's
-    if(fast$PANEL_70[i] > 9 & fast$PANEL_70[i] <= 19){fast$NEWINVYR[i] <- 2014} else # Fast: 10 P70's
-      if(fast$PANEL_70[i] > 19 & fast$PANEL_70[i] <= 28){fast$NEWINVYR[i] <- 2015} else # Fast: 9 P70's
-        if(fast$PANEL_70[i] > 28 & fast$PANEL_70[i] <= 35){fast$NEWINVYR[i] <- 2016} else # On time: 7 P70's
-          if(fast$PANEL_70[i] > 35 & fast$PANEL_70[i] <= 40){fast$NEWINVYR[i] <- 2017} else # Slow: 5 P70's
-            if(fast$PANEL_70[i] > 40 & fast$PANEL_70[i] <= 45){fast$NEWINVYR[i] <- 2018} else # Slow: 5 P70's
-              if(fast$PANEL_70[i] > 45 & fast$PANEL_70[i] <= 50){fast$NEWINVYR[i] <- 2019} else # Slow: 5 P70's
-                if(fast$PANEL_70[i] > 50 & fast$PANEL_70[i] <= 56){fast$NEWINVYR[i] <- 2020} else # Slow: 6 P70's
+    if(fast$PANEL_70[i] > 9 & fast$PANEL_70[i] <= 18){fast$NEWINVYR[i] <- 2014} else # Fast: 9 P70's
+      if(fast$PANEL_70[i] > 18 & fast$PANEL_70[i] <= 27){fast$NEWINVYR[i] <- 2015} else # Fast: 9 P70's
+        if(fast$PANEL_70[i] > 27 & fast$PANEL_70[i] <= 36){fast$NEWINVYR[i] <- 2016} else # Fast: 9 P70's
+          if(fast$PANEL_70[i] > 36 & fast$PANEL_70[i] <= 41){fast$NEWINVYR[i] <- 2017} else # Slow: 5 P70's
+            if(fast$PANEL_70[i] > 41 & fast$PANEL_70[i] <= 46){fast$NEWINVYR[i] <- 2018} else # Slow: 5 P70's
+              if(fast$PANEL_70[i] > 46 & fast$PANEL_70[i] <= 51){fast$NEWINVYR[i] <- 2019} else # Slow: 5 P70's
+                if(fast$PANEL_70[i] > 51 & fast$PANEL_70[i] <= 56){fast$NEWINVYR[i] <- 2020} else # Slow: 5 P70's
                   if(fast$PANEL_70[i] > 56 & fast$PANEL_70[i] <= 63){fast$NEWINVYR[i] <- 2021} else # On time: 7 P70's
                     if(fast$PANEL_70[i] > 63 & fast$PANEL_70[i] <= 70){fast$NEWINVYR[i] <- 2022} # On time: 7 P70's
 }
@@ -229,58 +259,6 @@ for(i in 1:length(invyrs)){
 }
 
 round(props_measured*100,2) # 12.67 / 14.51 / 12.83 / 10.11 / 6.80 / 7.17 / 7.13 / 8.61 / 10.17 / 9.99
-
-# Fast 2: 3283 plots measured 1 year early, 11287 plots measured on time, 665 plots measured 1 year late
-# This one moderates that behavior by a "less fast" start, and by not slowing down as much mid-late cycle,
-# and by having 1 more speed-up in penultimate INVYR;
-# But, it still slows down enough to push some plots forward from their original INVYRS (INVDIFF==1):
-# fast$NEWINVYR <- 0
-# for(i in 1:nrow(fast)){
-#   if(fast$PANEL_70[i] > 0 & fast$PANEL_70[i] <= 9){fast$NEWINVYR[i] <- 2013} else # Fast: 9 P70's
-#     if(fast$PANEL_70[i] > 9 & fast$PANEL_70[i] <= 17){fast$NEWINVYR[i] <- 2014} else # Fast: 8 P70's
-#       if(fast$PANEL_70[i] > 17 & fast$PANEL_70[i] <= 25){fast$NEWINVYR[i] <- 2015} else # Fast: 8 P70's
-#         if(fast$PANEL_70[i] > 25 & fast$PANEL_70[i] <= 32){fast$NEWINVYR[i] <- 2016} else # On time: 7 P70's
-#           if(fast$PANEL_70[i] > 32 & fast$PANEL_70[i] <= 37){fast$NEWINVYR[i] <- 2017} else # Slow: 5 P70's
-#             if(fast$PANEL_70[i] > 37 & fast$PANEL_70[i] <= 42){fast$NEWINVYR[i] <- 2018} else # Slow: 5 P70's
-#               if(fast$PANEL_70[i] > 42 & fast$PANEL_70[i] <= 48){fast$NEWINVYR[i] <- 2019} else # Slow: 6 P70's
-#                 if(fast$PANEL_70[i] > 48 & fast$PANEL_70[i] <= 54){fast$NEWINVYR[i] <- 2020} else # Slow: 6 P70's
-#                   if(fast$PANEL_70[i] > 54 & fast$PANEL_70[i] <= 63){fast$NEWINVYR[i] <- 2021} else # Fast: 9 P70's
-#                     if(fast$PANEL_70[i] > 63 & fast$PANEL_70[i] <= 70){fast$NEWINVYR[i] <- 2022} # On time: 7 P70's
-# }
-
-# Under this VAE regimen, what prop/pct of plots are measured in each INVYR?
-# invyrs <- unique(sort(fast$NEWINVYR))
-# props_measured <- vector(mode = "numeric", length = length(invyrs))
-# for(i in 1:length(invyrs)){
-#   props_measured[i] <- nrow(fast[fast$NEWINVYR==invyrs[i],])/nrow(fast)
-# }
-
-#round(props_measured*100,2) # 12.67 / 11.66 / 11.47 / 10.03 / 7.02 / 6.85 / 8.71 / 8.51 / 13.09 / 9.99
-
-# # Fast 3: 5433 plots measured 1 year late, 9802 measured on time 
-# # This one...
-# fast$NEWINVYR <- 0
-# for(i in 1:nrow(fast)){
-#   if(fast$PANEL_70[i] > 0 & fast$PANEL_70[i] <= 9){fast$NEWINVYR[i] <- 2013} else # Fast: 9 P70's
-#     if(fast$PANEL_70[i] > 9 & fast$PANEL_70[i] <= 17){fast$NEWINVYR[i] <- 2014} else # Fast: 8 P70's
-#       if(fast$PANEL_70[i] > 17 & fast$PANEL_70[i] <= 26){fast$NEWINVYR[i] <- 2015} else # Fast: 9 P70's
-#         if(fast$PANEL_70[i] > 26 & fast$PANEL_70[i] <= 33){fast$NEWINVYR[i] <- 2016} else # On time: 7 P70's
-#           if(fast$PANEL_70[i] > 33 & fast$PANEL_70[i] <= 39){fast$NEWINVYR[i] <- 2017} else # Slow: 6 P70's
-#             if(fast$PANEL_70[i] > 39 & fast$PANEL_70[i] <= 45){fast$NEWINVYR[i] <- 2018} else # Slow: 6 P70's
-#               if(fast$PANEL_70[i] > 45 & fast$PANEL_70[i] <= 51){fast$NEWINVYR[i] <- 2019} else # Slow: 6 P70's
-#                 if(fast$PANEL_70[i] > 51 & fast$PANEL_70[i] <= 57){fast$NEWINVYR[i] <- 2020} else # Slow: 6 P70's
-#                   if(fast$PANEL_70[i] > 57 & fast$PANEL_70[i] <= 63){fast$NEWINVYR[i] <- 2021} else # slow: 6 P70's
-#                     if(fast$PANEL_70[i] > 63 & fast$PANEL_70[i] <= 70){fast$NEWINVYR[i] <- 2022} # On time: 7 P70's
-# }
-# 
-# # Under this VAE regimen, what prop/pct of plots are measured in each INVYR?
-# invyrs <- unique(sort(fast$NEWINVYR))
-# props_measured <- vector(mode = "numeric", length = length(invyrs))
-# for(i in 1:length(invyrs)){
-#   props_measured[i] <- nrow(fast[fast$NEWINVYR==invyrs[i],])/nrow(fast)
-# }
-# 
-# round(props_measured*100,2) # 12.67 / 11.66 / 12.85 / 10.04 / 8.32 / 8.55 / 8.57 / 8.65 / 8.70 / 9.99
 
 # For plots getting shifted forward, compute difference in years between original INVYR and new INVYR
 #fast$INVDIFF <- fast$NEWINVYR - fast$INVYR_0
@@ -389,9 +367,6 @@ for(i in 1:nsim){
 }
 
 head(fast_results)
-range(fast_results$total)
-range(slow_results$total)
-range(fast_results$se_pct)
 
 total_var <- sum(pop_estn_unit_total$var_vol*pop_estn_unit_total$AREA_USED^2)
 se_pct <- sqrt(total_var) / ESTIMATED_TOTAL * 100

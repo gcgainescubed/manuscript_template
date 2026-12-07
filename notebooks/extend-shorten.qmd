@@ -1,7 +1,6 @@
 <!-- ---
 title: "extend-shorten" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
-
 #### Extended and Shortened Cycle Lengths
 
 Under the slow and fast start VAE scenarios described above, the number of 
@@ -12,28 +11,43 @@ as are held backward (for early field visitation) in others.
 
 Another way VAE might be applied, for particular values of $R$ and $M$, is to evenly
 redistribute micropanels into a modified total number of macropanels, say 
-$M^{\prime} \in \{5,7,10,14\}, \quad M^{\prime} \neq M$, where $M^{\prime}$ is still 
-a factor of $R$. If $M^{\prime} > M$ the cycle length is
-extended, and the macropanel sampling intensity $k$ (i.e., the annual effort) is
-reduced. Conversely, if $M^{\prime} < M$ the cycle length is shortened and the 
-annual effort in each newly configured macropanel $P^\prime_m$ in 
-in the modified cycle $\mathcal{P}^\prime_M$ is increased.
-
-[I would prefer for the modified macropanels and cycles to be respectively 
-symbolized as $P_{m^\prime}$ and $\mathcal{P}_{M^\prime}$ to align with 
-the respective assignments of $m^\prime$ and $M^\prime$ as modified 
-macropanel index and cycle length. However, as an example, for $m = 1$
-and $M = 1$, it makes more sense to write $P^\prime_1$ and $\mathcal{P}^\prime_1$
-than $P_{1^\prime}$ and $\mathcal{P}_{1^\prime}$...right?]{style="color: red;"}
+$M^{\prime} \in \{5,7,10,14\}, \ M^{\prime} \neq M$, where $M^{\prime}$ is still 
+a factor of $R$, and the modified macropanel sampling intensity is $k^\prime = \frac{R}{M^\prime}$. 
+If $M^{\prime} > M$ the cycle length is extended, and the annual effort $k^\prime$ is
+reduced ($k^\prime < k$). Conversely, if $M^{\prime} < M$ the cycle length is shortened, and the 
+annual effort in each newly configured macropanel $P^\prime_{m^\prime}$ (in 
+the modified cycle $\mathcal{P}^\prime_{M^\prime}$) is increased ($k^\prime > k$).
 
 ##### A modified macropanel lookup function for extended and shortened cycle lengths
+
+Analogous to the baseline lookup function $f(r)$, the new macropanel assignment 
+$m^\prime \in \{1, \dots, M^\prime\}$ of any micropanel $r \in \{1, \dots, R\}$ under a 
+shortened or extended cycle length is given by
+
+$$f^\prime(r) = \left\lceil \frac{r}{k^\prime} \right\rceil = \left\lceil \frac{r \cdot M^\prime}{R} \right\rceil$$
+
+where the ceiling function $\lceil x \rceil$ returns the smallest integer not less than $x$, 
+and $f^\prime(r) = m^\prime$ outputs the index of the newly assigned macropanel. 
+
+In operational settings where a micropanel is indexed by its baseline macropanel 
+$m \in \{1, \dots, M\}$ and its within-macropanel position $l \in \{1, \dots, k\}$ 
+rather than its global index $r$, this mapping can equivalently be evaluated via 
+$r = (m - 1)k + l$, yielding $f^\prime((m - 1)k + l)$.
+
+Table @tbl-cycle-length-scenarios describes the extended and shortened cycle lengths
+investigated for each state and nominally prescribed cycle length.
+
+{{< include /notebooks/_ext_short_table.qmd >}}
+
+<!--##### A modified macropanel lookup function for extended and shortened cycle lengths
 
 To map any micropanel from its originally prescribed macropanel $P_m$ to its 
 new macropanel $P^\prime_m$ under a shortened or extended cycle length, 
 we define a function that uses both the original macropanel index $m$ 
 and the local micropanel offset $l$ within that macropanel.
 
-Let $M^\prime$ and $k^\prime$ be parameters of the reconfigured cycle $\mathcal{P}^\prime_M$
+Let $M^\prime$ and $\(k^\prime = \frac{R}{M^\prime}\)$ be 
+parameters of the reconfigured cycle $\mathcal{P}^\prime_M$
 under a shortened or extended cycle length, analogous to their originally prescribed
 values $M$ and $k$. Further, let $l$ be the local index of the micropanel 
 within $P_m$, where $l \in \{1, 2, \dots, k\}$.
@@ -59,5 +73,5 @@ $$\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil$$
 
 Where $\mathbf{f}(m,l) = m^\prime$ represents the index of the modified macropanel 
 ($m^\prime \in \{1, 2, \dots, M^\prime\}$) to which micropanel $r$ is newly assigned 
-and $\lceil \cdot \rceil$ represents the ceiling function described above. 
+and $\lceil \cdot \rceil$ represents the ceiling function described above. -->
 

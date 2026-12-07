@@ -5,11 +5,12 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 
 Apart from some conceptual linkages to inventory cycles and annual periods,
 the Data and Methods section has focused exclusively on the development of notation
-for describing the micropanels and macropanels prescribed by the annual FIA sample 
-design, and versions of them modified to represent 3 VAE scenarios. However, of course,
+for representing the micropanels and macropanels prescribed by the annual FIA sample 
+design, and versions of them modified to represent 3 VAE scenarios. However,
 the purpose in FIA of the micropanel and macropanel structures is to schedule, in
 particular field season years, measurements 
-of forest (and, in some cases, nonforest) attributes at the locations they contain. 
+of forest (and, in some cases, nonforest) attributes at the 
+physical, time-invariant sample locations that comprise them. 
 
 #### Measurement Data
 
@@ -21,17 +22,26 @@ on plot-level observations of net cubic foot volume, for large trees (diameter a
 breast height $\geq 5$ inches) of timber (i.e., non-woodland) species, stored in
 the FIA Tree Table as VOLCFNET.
 
-Therefore, let $y_{i}$ be a plot-level measurement of wood volume in $ft^3$
-made at location $\mathbf{s}_i$, in a yet-to-be-determined year.
+Therefore, let $y(i,t)$ be a plot-level measurement of wood volume in $ft^3$
+made at location $\mathbf{s}_i$ in year $t$. Here, $t$ indexes a year in a 
+chronological vector of years of interest, where $t = 1,\ldots,T$, and $T = M$.
+The equivalence of $T$ and $M$ makes explicit that the number of years over which 
+the measurements of interest are made is equivalent to the number of macropanels
+in an inventory cycle. Plot level observations are compiled according to 
+Eq. 16 in @gb2.
 
 #### Poststratified estimation
 
-A poststratified estimator of the mean cycle-wide volume on forest land for a 
-poststratum within a state of interest can be written as
+FIA uses poststratified estimation for variance reduction and to moderate the 
+introduction of nonresponse bias (see, e.g., @freeman2024post).
+Using the notation developed above, a poststratified estimator of the mean 
+cycle-wide volume on forest land for a 
+poststratum within a state of interest can be written (equivalently to Eq. 1 in 
+@gb2, with no domain, or with state as the domain) as
 
-$$\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h)$${#eq-mu-hat-h} 
+$$\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y(i,t) \times \text{I}(i \in H_h)$${#eq-mu-hat-h} 
 
-where $w_m$ represent macropanel-specific weights, the summation 
+where $n_h$ is the stratum sample size, the $w_m$ represent macropanel-specific weights, the summation 
 
 $$\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},$$ 
 
@@ -39,7 +49,52 @@ and where $\text{I}(i \in H_h)$ is
 a binary $[0,1]$ poststratum membership indicator variable. In this study, and in 
 practice in FIA, $w_m = 1 \ \forall \ m$, though other weights could be considered.
 
-For poststratum mean estimation under the fast start and slow start scenarios described above, 
+The state-level mean can then be estimated by 
+$$\hat{\mu} = \sum\limits_{h=1}^H W_h \ \hat{\mu}_h $${#eq-mu-hat}
+
+where the $W_h$ represent stratum weights, or the areal proportion of the population 
+within stratum $h$ in the focal state. The variance of @eq-mu-hat can be estimated by
+
+$$\hat{v}(\hat{\mu}) = \frac{1}{n} \left[\sum\limits_{h=1}^H W_h \ n_h \ \hat{v}(\hat{\mu}_h) \ + \ 
+\sum\limits_{h=1}^H (1 - W_h) \ n_h \ n^{-1} \hat{v}(\hat{\mu}_h) \right] $${#eq-var-mu-hat}
+
+where $n$ is the full state-scale sample size and 
+
+$$\hat{v}(\hat{\mu}_h) = \frac{\sum\limits_{i=1}^{n_h} (y(i,t) - \hat{\mu}_h)^2}{n_h(n_h - 1)}$${#eq-var-mu-hat-h} 
+
+Finally, the poststratified estimate of the cycle and state-scale volume total 
+can be estimated by
+
+$$\hat{\tau} = A_T \ \hat{\mu}$${#eq-tau-hat} 
+
+with estimated variance
+
+$$\hat{v}(\hat{\tau}) = A^2_T \ \hat{v}(\hat{\mu})$${#eq-var-tau-hat}
+where $A_T$ is the known total area of the population in the focal state.
+
+In this study, we focus on poststratified estimation of the cycle-wide (i.e., 
+"temporally indifferent"), state-scale volume total, and its variance, 
+for ME, AL, and MT. Therefore, as the basis for comparison with our simulated VAE
+scenarios, we computed the realized estimates represented by
+@eq-tau-hat and @eq-var-tau-hat using tabular data from the most recent 
+complete inventory cycle for each state, which we'll denote as $\mathcal{P}_{M_1}$.
+These estimates are equivalent to those one would obtain from EVALIDATOR for
+the attribute, state, and time period of interest. We report total 
+estimates in $ft^3$, variance estimates
+as coefficients of variation (CV); that is, the estimated standard error expressed as a 
+percentage of the estimated total:
+
+$$\widehat{SE} \% = 100 \ \times \ \frac{\sqrt{\hat{v}(\hat{\tau})}}{\hat{\tau}}$${#eq-se-pct} 
+
+#### Simulation
+To simulate the influence of our VAE strategies on estimated volume totals and their
+CV's, we devised a simple mechanism to apply annualized plot-level volume adjustments
+to measurements artificially held back or pushed forward under our VAE scenarios.
+We compiled $\mathcal{P}_{M_0}$, i.e., tabular data for the complete inventory 
+cycle preceding $\mathcal{P}_{M_1}$...
+
+In this study, for poststratum mean estimation under the fast start and slow start scenarios described above, 
 we substitute $P_m*$ where $P_m$ appears in @eq-mu-hat-h. Under the extended and shortened 
 cycle length scenarios we substitute $P^\prime_m$ where $P_m$ appears in @eq-mu-hat-h.
-And finally 
+And finally, under the dropped micropanel scenarios, we substitute $\tilde{P}_m$
+where $P_m$ appears in @eq-mu-hat-h.

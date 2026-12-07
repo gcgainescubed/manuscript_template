@@ -205,7 +205,6 @@ head(slow_results)
 
 ### FAST START THEN SLOW
 fast <- plots_p70
-fast$NEWINVYR <- 0
 
 table(fast$INVYR) # Original INVYR distribution
 table(ceiling(fast$PANEL_70/14)) # How many P70's per panel in 5 year cycle?
@@ -214,13 +213,14 @@ table(fast$INVYR,fast$PANEL_70)
 
 # Need to account for weird Alabama staggering of P70 off of inventory years in 7-year cycle
 
+fast$NEWINVYR <- 0
 for(i in 1:nrow(fast)){
   if(fast$PANEL_70[i] > 2 & fast$PANEL_70[i] <= 14){fast$NEWINVYR[i] <- 2013} else # fast: 12 P70's
     if(fast$PANEL_70[i] > 14 & fast$PANEL_70[i] <= 26){fast$NEWINVYR[i] <- 2014} else # fast: 12 P70's
       if(fast$PANEL_70[i] > 26 & fast$PANEL_70[i] <= 38){fast$NEWINVYR[i] <- 2015} else # fast: 12 P70's
         if(fast$PANEL_70[i] > 0 & fast$PANEL_70[i] <= 2){fast$NEWINVYR[i] <- 2016} else # slow: 2 + 6 = 8 P70s
           if(fast$PANEL_70[i] > 38 & fast$PANEL_70[i] <= 44){fast$NEWINVYR[i] <- 2016} else # 
-            if(fast$PANEL_70[i] > 44 & fast$PANEL_70[i] <= 52){fast$NEWINVYR[i] <- 2017} # slow: 8 P70's
+            if(fast$PANEL_70[i] > 44 & fast$PANEL_70[i] <= 52){fast$NEWINVYR[i] <- 2017} else # slow: 8 P70's
               if(fast$PANEL_70[i] > 52 & fast$PANEL_70[i] <= 60){fast$NEWINVYR[i] <- 2018} else # slow: 8 P70's
                 if(fast$PANEL_70[i] > 60 & fast$PANEL_70[i] <= 70){fast$NEWINVYR[i] <- 2019}  # (mostly) on time: 10 P70's
 }

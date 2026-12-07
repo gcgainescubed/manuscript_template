@@ -1,0 +1,145 @@
+
+```{r}
+#| label: tbl-vae-scenarios
+#| tbl-cap: 'Parameterizations, baseline uniform boundary vectors ($\mathbf{U}_M$), boundary deviation vectors ($\boldsymbol{\delta}_M$), shifted boundary vectors ($\mathbf{B}_M$), and resulting macropanel allocations across $R = 70$ micropanels for slow-start ($s = -1$) and fast-start ($s = 1$) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.'
+#| echo: false
+#| message: false
+#| warning: false
+
+library(knitr)
+library(kableExtra)
+
+vae_tbl <- data.frame(
+  State = c(
+    "Maine", "", "",
+    "Alabama", "", "",
+    "Montana", "", ""
+  ),
+  M = c(
+    "5", "", "",
+    "7", "", "",
+    "10", "", ""
+  ),
+  k = c(
+    "14", "", "",
+    "10", "", "",
+    "7", "", ""
+  ),
+  z = c(
+    "2", "", "",
+    "3", "", "",
+    "4", "", ""
+  ),
+  rho = c(
+    "2/7", "", "",
+    "1/5", "", "",
+    "2/7", "", ""
+  ),
+  c_val = c(
+    "4", "", "",
+    "2", "", "",
+    "2", "", ""
+  ),
+  Scenario = c(
+    "Baseline ($s = 0$)", "Slow start ($s = -1$)", "Fast start ($s = +1$)",
+    "Baseline ($s = 0$)", "Slow start ($s = -1$)", "Fast start ($s = +1$)",
+    "Baseline ($s = 0$)", "Slow start ($s = -1$)", "Fast start ($s = +1$)"
+  ),
+  Delta = c(
+    "$(0, 0, 0, 0, 0, 0)$",
+    "$(0, -4, -8, -4, 0, 0)$",
+    "$(0, 4, 8, 4, 0, 0)$",
+    "$(0, 0, 0, 0, 0, 0, 0, 0)$",
+    "$(0, -2, -4, -6, -4, -2, 0, 0)$",
+    "$(0, 2, 4, 6, 4, 2, 0, 0)$",
+    "$(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)$",
+    "$(0, -2, -4, -6, -8, -6, -4, -2, 0, 0, 0)$",
+    "$(0, 2, 4, 6, 8, 6, 4, 2, 0, 0, 0)$"
+  ),
+  Boundary = c(
+    "$\\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)$",
+    "$\\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)$",
+    "$\\mathbf{B}_5 = (0, 18, 36, 46, 56, 70)$",
+    "$\\mathbf{U}_7 = (0, 10, 20, 30, 40, 50, 60, 70)$",
+    "$\\mathbf{B}_7 = (0, 8, 16, 24, 36, 48, 60, 70)$",
+    "$\\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)$",
+    "$\\mathbf{U}_{10} = (0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70)$",
+    "$\\mathbf{B}_{10} = (0, 5, 10, 15, 20, 29, 38, 47, 56, 63, 70)$",
+    "$\\mathbf{B}_{10} = (0, 9, 18, 27, 36, 41, 46, 51, 56, 63, 70)$"
+  ),
+  Counts = c(
+    "14, 14, 14, 14, 14",
+    "10, 10, 18, 18, 14",
+    "18, 18, 10, 10, 14",
+    "10, 10, 10, 10, 10, 10, 10",
+    "8, 8, 8, 12, 12, 12, 10",
+    "12, 12, 12, 8, 8, 8, 10",
+    "7, 7, 7, 7, 7, 7, 7, 7, 7, 7",
+    "5, 5, 5, 5, 9, 9, 9, 9, 7, 7",
+    "9, 9, 9, 9, 5, 5, 5, 5, 7, 7"
+  )
+)
+
+col_headers <- c(
+  "State",
+  "$M$",
+  "$k$",
+  "$z$",
+  "$\\rho$",
+  "$c$",
+  "Scenario",
+  "Deviation vector ($\\boldsymbol{\\delta}_M$)",
+  "Boundary vector ($\\mathbf{U}_M$ or $\\mathbf{B}_M$)",
+  "Micropanels per macropanel"
+)
+
+is_latex <- knitr::is_latex_output()
+is_html  <- knitr::is_html_output()
+
+note_text <- "Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $z$ is the duration (years) of the initial shift and recovery phases; $\\rho$ is the proportion of micropanels shifted per year during those phases; and $c = \\rho k$ is the integer shift in micropanels per macropanel. Baseline rows ($s = 0$) reflect the unshifted uniform design where $\\boldsymbol{\\delta}_M = \\mathbf{0}$ and $\\mathbf{B}_M = \\mathbf{U}_M$."
+
+# Helper function to convert $...$ to \(...\) for HTML MathJax compatibility
+fix_math <- function(x) {
+  if (is_html) {
+    gsub("\\$([^$]+)\\$", "\\\\(\\1\\\\)", x)
+  } else {
+    x
+  }
+}
+
+vae_tbl_fmt <- as.data.frame(lapply(vae_tbl, fix_math))
+col_headers_fmt <- fix_math(col_headers)
+note_text_fmt <- fix_math(note_text)
+
+if (is_latex || is_html) {
+  kbl(
+    vae_tbl_fmt,
+    format = if (is_latex) "latex" else "html",
+    booktabs = TRUE,
+    escape = FALSE,
+    table.attr = if (is_html) 'data-quarto-disable-processing="true"' else NULL,
+    align = c("l", "c", "c", "c", "c", "c", "l", "l", "l", "l"),
+    col.names = col_headers_fmt,
+    linesep = if (is_latex) c("", "", "\\addlinespace", "", "", "\\addlinespace", "", "", "") else ""
+  ) |>
+    kable_styling(
+      latex_options = c("scale_down"),
+      bootstrap_options = c("striped", "condensed"),
+      font_size = if (is_latex) 8.5 else 12
+    ) |>
+    footnote(
+      general = note_text_fmt,
+      general_title = "",
+      threeparttable = is_latex,
+      footnote_as_chunk = TRUE,
+      escape = FALSE
+    )
+} else {
+  knitr::kable(
+    vae_tbl,
+    format = "pipe",
+    align = c("l", "c", "c", "c", "c", "c", "l", "l", "l", "l"),
+    col.names = col_headers
+  )
+}
+```

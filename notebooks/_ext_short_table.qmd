@@ -1,0 +1,91 @@
+
+```{r}
+#| label: tbl-cycle-length-scenarios
+#| tbl-cap: 'Baseline ($M, k$) and modified ($M^{\prime} \in \{5, 7, 10, 14\}$, $k^{\prime} = R/M^{\prime}$) cycle lengths and macropanel sampling intensities across $R = 70$ micropanels for shortened ($M^{\prime} < M$) and extended ($M^{\prime} > M$) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.'
+#| echo: false
+#| message: false
+#| warning: false
+
+library(knitr)
+library(kableExtra)
+
+cycle_tbl <- data.frame(
+  State = c(
+    "Maine", "", "", "",
+    "Alabama", "", "", "",
+    "Montana", "", "", ""
+  ),
+  M = c(
+    "5", "", "", "",
+    "", "7", "", "",
+    "", "", "10", ""
+  ),
+  k = c(
+    "14", "", "", "",
+    "", "10", "", "",
+    "", "", "7", ""
+  ),
+  Scenario = c(
+    "Baseline", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))",
+    "Shortened (\\(M^{\\prime} < M\\))", "Baseline", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))",
+    "Shortened (\\(M^{\\prime} < M\\))", "Shortened (\\(M^{\\prime} < M\\))", "Baseline", "Extended (\\(M^{\\prime} > M\\))"
+  ),
+  M_prime = c(
+    "", "7", "10", "14",
+    "5", "", "10", "14",
+    "5", "7", "", "14"
+  ),
+  k_prime = c(
+    "", "10", "7", "5",
+    "14", "", "7", "5",
+    "14", "10", "", "5"
+  )
+)
+
+col_headers <- c(
+  "State",
+  "\\(M\\)",
+  "\\(k\\)",
+  "Scenario",
+  "\\(M^{\\prime}\\)",
+  "\\(k^{\\prime}\\)"
+)
+
+is_latex <- knitr::is_latex_output()
+is_html  <- knitr::is_html_output()
+
+note_text <- "Note: \\(R = 70\\) total micropanels across all states; \\(M\\) is the nominal inventory cycle length (years); \\(k = R/M\\) is the baseline number of micropanels per macropanel; \\(M^{\\prime}\\) is the modified inventory cycle length (years); and \\(k^{\\prime} = R/M^{\\prime}\\) is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which \\(M^{\\prime}\\) and \\(k^{\\prime}\\) are left blank."
+
+if (is_latex || is_html) {
+  kbl(
+    cycle_tbl,
+    format = if (is_latex) "latex" else "html",
+    booktabs = TRUE,
+    escape = FALSE,
+    table.attr = if (is_html) 'data-quarto-disable-processing="true"' else NULL,
+    align = c("l", "c", "c", "l", "c", "c"),
+    col.names = col_headers,
+    linesep = if (is_latex) c("", "", "", "\\addlinespace", "", "", "", "\\addlinespace", "", "", "", "") else ""
+  ) |>
+    kable_styling(
+      latex_options = if (is_latex) c("hold_position") else NULL,
+      bootstrap_options = c("striped", "condensed"),
+      full_width = FALSE,
+      font_size = if (is_latex) 8.5 else 12
+    ) |>
+    footnote(
+      general = note_text,
+      general_title = "",
+      threeparttable = is_latex,
+      footnote_as_chunk = TRUE,
+      escape = FALSE
+    )
+} else {
+  knitr::kable(
+    cycle_tbl,
+    format = "pipe",
+    align = c("l", "c", "c", "l", "c", "c"),
+    col.names = col_headers
+  )
+}
+```
