@@ -33,21 +33,29 @@ Eq. 16 in @gb2.
 #### Poststratified estimation
 
 FIA uses poststratified estimation for variance reduction and to moderate the 
-introduction of nonresponse bias (see, e.g., @freeman2024post).
+introduction of nonresponse bias [see, e.g., @sarndal_model, chap. 7.6; and @freeman2024post].
 Using the notation developed above, a poststratified estimator of the mean 
-cycle-wide volume on forest land for a 
-poststratum within a state of interest can be written (equivalently to Eq. 1 in 
+cycle-wide volume on forest land for a single
+poststratum $h$ within a state of interest can be written (equivalently to Eq. 1 in 
 @gb2, with no domain, or with state as the domain) as
 
 $$\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y(i,t) \times \text{I}(i \in H_h)$${#eq-mu-hat-h} 
 
-where $n_h$ is the stratum sample size, the $w_m$ represent macropanel-specific weights, the summation 
+where $n_h = \sum\limits_{i \in \mathcal{P}_m} \ \text{I}(i \in H_h)$ is the 
+stratum sample size, the $w_m$ represent macropanel-specific weights, the summation 
+$\sum\limits_{i \in \mathcal{P}_M}$ can be interpreted as
+
+$$\sum\limits_{m=1}^M \sum\limits_{i \in P_M},$$ 
+
+the summation $\sum\limits_{i \in P_m}$ can be interpreted as
 
 $$\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},$$ 
 
 and where $\text{I}(i \in H_h)$ is 
 a binary $[0,1]$ poststratum membership indicator variable. In this study, and in 
-practice in FIA, $w_m = 1 \ \forall \ m$, though other weights could be considered.
+practice in FIA, $w_m = 1 \ \forall \ m$, though other weights could be considered
+to govern variable contributions of macropanels observed at different times to
+estimates specific to a particular time period.
 
 The state-level mean can then be estimated by 
 $$\hat{\mu} = \sum\limits_{h=1}^H W_h \ \hat{\mu}_h $${#eq-mu-hat}
@@ -58,9 +66,17 @@ within stratum $h$ in the focal state. The variance of @eq-mu-hat can be estimat
 $$\hat{v}(\hat{\mu}) = \frac{1}{n} \left[\sum\limits_{h=1}^H W_h \ n_h \ \hat{v}(\hat{\mu}_h) \ + \ 
 \sum\limits_{h=1}^H (1 - W_h) \ n_h \ n^{-1} \hat{v}(\hat{\mu}_h) \right] $${#eq-var-mu-hat}
 
-where $n$ is the full state-scale sample size and 
+where $n = \sum\limits_{h=1}^H n_h$ is the full, state-scale sample size and 
 
-$$\hat{v}(\hat{\mu}_h) = \frac{\sum\limits_{i=1}^{n_h} (y(i,t) - \hat{\mu}_h)^2}{n_h(n_h - 1)}$${#eq-var-mu-hat-h} 
+$$
+\begin{align}
+\hat{v}(\hat{\mu}_h) &= \frac{\sum\limits_{i=1}^{n_h} (y(i,t) - \bar{y}_h)^2}{n_h(n_h - 1)} \\
+&= \frac{\sum\limits_{i \in \mathcal{P}_M} \left(\left[y(i,t) - \bar{y}_h \right]^2 \times \text{I}(i \in H_h)\right)}{n_h(n_h - 1)}
+\end{align}
+$${#eq-var-mu-hat-h} 
+
+where $\bar{y}_h$ is the mean of $y(i,t)$ for $i \in \mathcal{P}_M \cap h$,
+i.e., $\hat\mu_h$ with equal weights $w_m$.
 
 Finally, the poststratified estimate of the cycle and state-scale volume total 
 can be estimated by
@@ -72,15 +88,15 @@ with estimated variance
 $$\hat{v}(\hat{\tau}) = A^2_T \ \hat{v}(\hat{\mu})$${#eq-var-tau-hat}
 where $A_T$ is the known total area of the population in the focal state.
 
-In this study, we focus on poststratified estimation of the cycle-wide (i.e., 
+The focus of this study is the influence of VAE on poststratified estimation of the cycle-wide (i.e., 
 "temporally indifferent"), state-scale volume total, and its variance, 
 for ME, AL, and MT. Therefore, as the basis for comparison with our simulated VAE
 scenarios, we computed the realized estimates represented by
-@eq-tau-hat and @eq-var-tau-hat using tabular data from the most recent 
+@eq-tau-hat and @eq-var-tau-hat using the tabular data $y(i,t)$ from the most recent 
 complete inventory cycle for each state, which we'll denote as $\mathcal{P}_{M_1}$.
-These estimates are equivalent to those one would obtain from EVALIDATOR for
-the attribute, state, and time period of interest. We report total 
-estimates in $ft^3$, variance estimates
+These estimates are equivalent to those one would obtain from the FIA estimation tool EVALIDATOR for
+the forest land attribute, state, and time period of interest. We report total 
+estimates in $ft^3$, and variance estimates
 as coefficients of variation (CV); that is, the estimated standard error expressed as a 
 percentage of the estimated total:
 
@@ -88,13 +104,94 @@ $$\widehat{SE} \% = 100 \ \times \ \frac{\sqrt{\hat{v}(\hat{\tau})}}{\hat{\tau}}
 
 #### Simulation
 To simulate the influence of our VAE strategies on estimated volume totals and their
-CV's, we devised a simple mechanism to apply annualized plot-level volume adjustments
-to measurements artificially held back or pushed forward under our VAE scenarios.
-We compiled $\mathcal{P}_{M_0}$, i.e., tabular data for the complete inventory 
-cycle preceding $\mathcal{P}_{M_1}$...
+CV's, we devised a simple mechanism to apply plot-level volume adjustments
+to those measurements artificially held back or pushed forward under our VAE scenarios.
+Firstly, in addition to $y(i,t)$ for forested $i \ \in \mathcal{P}_{M_1}$, we 
+compiled plot level observations $y(i,t-M)$ from $\mathcal{P}_{M_0}$, 
+i.e., tabular data for the complete inventory cycle immediately preceding $\mathcal{P}_{M_1}$.
+Then, for all observed, forested $i \ \in (\mathcal{P}_{M_0} \cap \mathcal{P}_{M_1})$,
+we computed the annualized differences 
 
-In this study, for poststratum mean estimation under the fast start and slow start scenarios described above, 
+$$g_i = [y(i,t) - y(i,t-M)] / M$$
+i.e., the volume growth (or removal, if $g_i < 0$) accrued over the remeasurement interval,
+divided by the remeasurement period (we note that we divided by the actual 
+remeasurement period, i.e., REMPER in the FIADB, which can vary from $M$ when 
+the measurement at time $t-M$, $t$, or both was made off schedule by one or more 
+years. These observations
+$g_i$ together yield the annualized empirical cumulative distribution function (ECDF) 
+$\hat{G}_n$.
+
+Each slow/fast start and extended/shortened cycle length regimen described
+in @tbl-vae-scenarios and @tbl-cycle-length-scenarios yields fixed sets and numbers 
+of shifted micropanels, and therefore sample locations and associated 
+volume observations (either forward into future
+macropanels, i.e. late, or backward into past macropanels, i.e., early). We denote the 
+set of shifted micropanels by $s_{VAE}$ and the number of locations contained therein by $n_{VAE}$.
+For each state, VAE scenario, and regimen, we selected 1000
+$n_{VAE}$-length vectors using simple random sampling with replacement of empirical 
+annualized growth values from $\hat{G}_n$, and for $i \in s_{VAE}$, those
+values were either added to (if $m^*, \ m^\prime > m$) or subtracted 
+from (if $m^*, \ m^\prime < m$) the current-cycle measurement $y(i,t)$ to obtain artificially modified 
+current plot-level volume observation values $y(i,t)_{\hat{G}}$.
+Note that, because $g_i$ can be negative, this can lead to the addition of volume 
+to plots simulated as early, and the removal of volume from plots simulated as late.
+
+For each of the 1000 trials for each of the three states, two scenarios, and 
+all associated regimens,
+this procedure yielded a new set of current-cycle volume observations
+$\mathcal{P}^*_{M_1}$ or $\mathcal{P}^\prime_{M_1}$ partially modified to 
+represent stochastic volume growth (or removal) for $i \ \in q_r$ pushed 
+forward or backward. New estimates of $\mu_h$ were then obtained as  
+
+$$
+\begin{aligned}
+\hat{\mu}_{h,VAE} &= \left[\frac{1}{n_h - n_{h,VAE}} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m \setminus P_m \cdot} y(i,t) \times \text{I}(i \in H_h)\right] + \left[\frac{1}{n_{h,VAE}} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m \cdot \setminus P_m} y(i,t)_{\hat{G}} \times \text{I}(i \in H_h)\right]\\
+&= \frac{1}{n_h}\sum\limits_{m=1}^M w_m\left(\left[ \sum\limits_{i \in P_m \setminus P_m \cdot} y(i,t) \times \text{I}(i \in H_h)\right] + \left[\sum\limits_{i \in P_m \cdot \setminus P_m} y(i,t)_{\hat{G}} \times \text{I}(i \in H_h)\right]\right)
+\end{aligned}
+$${#eq-mu-hat-h-vae}
+
+where $P_m \cdot = P_m^*$ for slow and fast start scenarios, and $P_m \cdot = P_m^\prime$
+for extended and shortened cycle length scenarios. Analogous artificially modified versions of the state-level
+mean $\hat{\mu}_{VAE}$ and its estimated variance $\hat{v}(\hat{\mu}_{VAE})$ were then obtained 
+by substituting $\hat{\mu}_{h,VAE}$ for $\hat{\mu}_{h}$ in @eq-mu-hat and @eq-var-mu-hat,
+where now,
+
+$$\hat{v}(\hat{\mu}_{h,VAE}) = \frac{\left(\left[\sum\limits_{i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot} y(i,t) - \bar{y}\right]^2 + \left[\sum\limits_{i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M} y(i,t)_{\hat{G}} - \bar{y}_{\hat{G}}\right]^2 \text{I}(i \in H_h) \right)}{n_h(n_h - 1)}$$
+where $\bar{y}$ is the average of $y(i,t)$ for $i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot \cap \ h$
+and $\bar{y}_{\hat{G}}$ is the average of $y(i,t)_{\hat{G}}$ for  
+$i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M \cap \ h$.
+
+Finally, simulated total estimates $\hat\tau_{VAE}$ and variance estimates $\hat{v}(\hat\tau_{VAE})$ were obtained
+by substituting $\hat{\mu}_{VAE}$ for $\hat{\mu}$ in @eq-tau-hat and @eq-var-tau-hat, 
+and simulated CV's were obtained by substituting $\hat{v}(\hat\tau_{VAE})$ for
+$\hat{v}(\hat\tau)$ in @eq-se-pct for each of the 1000 trials in each simulation.
+The 1000 simulated estimated totals and CV's for each state, scenario and regimen
+were then visually compared with the singular realized estimates obtained 
+using @eq-tau-hat and @eq-var-tau-hat to evaluate trends in deviation of simulated
+VAE scenarios from the historic operational status quo.
+
+The procedure described above represents a conceptually and computationally simple 
+way to apply additional annual volume growth to plot observations we want to simulate as measured 
+late under VAE, or to remove annual growth from plot observations we want to simulate as measured 
+early under VAE, over 1000 alternative realizations of random plot-level growth processes. 
+We then use these artificially modified datasets to compute 
+We compared end results obtained by sampling directly from the empirical distribution $\hat{G}$
+with end results obtained by selecting $n_{VAE}$ random vectors from 2-parameter Weibull distributions fit to the 
+empirical $\hat{G}$ in each state. Though the results were fairly similar,
+we chose the ECDF-based approach to assuage concerns about poor visual correspondence 
+between fitted Weibull density plots and and observed empirical density plots of $\hat{G}$. 
+
+Finally, under the dropped micropanel scenarios, no plots are simulated to be 
+measured early or late; rather, they are simply skipped altogether, and so there is
+no opportunity to simulate random volume change as was done for the other two scenarios.
+Instead, for each fixed value of $d$ in each state, we randomized which $d$ 
+micropanels per macropanel were selected to be dropped. We then computed 
+estimated totals and CVs using @eq-tau-hat and @eq-se-pct, but substituting 
+$\tilde{\mathcal{P}}_M$ and $\tilde{P}_m$ into the appropriate summation supports
+in the preceding equations.
+
+<!--In this study, for poststratum mean estimation under the fast start and slow start scenarios described above, 
 we substitute $P_m*$ where $P_m$ appears in @eq-mu-hat-h. Under the extended and shortened 
 cycle length scenarios we substitute $P^\prime_m$ where $P_m$ appears in @eq-mu-hat-h.
 And finally, under the dropped micropanel scenarios, we substitute $\tilde{P}_m$
-where $P_m$ appears in @eq-mu-hat-h.
+where $P_m$ appears in @eq-mu-hat-h.-->

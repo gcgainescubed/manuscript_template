@@ -1,0 +1,127 @@
+<!-- ---
+title: "results" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+--- -->
+### Maybe some stuff here
+
+Do I need some initial summary stuff of some kind up front? A table 
+with numbers of forested/nonforested plots and so forth perhaps?
+Figures of $\hat{g}$?
+
+Figures of measurement year sample means and mixed annual estimates
+over the two cycles of interest in each state, to support the simulation
+results?
+
+### Slow and Fast Start
+
+@fig-slow-fast plots the percent deviation of simulated total estimates from the single realized 
+total estimate in each of the three states on the $x$-axis, against CV\% on the $y$-axis.
+The individual state panels are ordered increasing by their three different prescribed 
+cycle lengths, seen in parentheses next to each state abbreviation. 1000 simulations 
+each of a fast start scenario, in blue, and a slow start scenario, in gold, are
+shown. The red dots represent the actual realized total net merchantable volume 
+estimates one would obtain from operational databases and estimators, 
+(i.e., from FIADB using equations 5 and 8 in @gb2 and from EVALIDATOR), 
+for the most recent complete cycle in each state.
+
+![Percent deviation of simulated total estimates from the single realized operational 
+total estimate (red dots) for slow start (blue dots) and fast start (gold points) scenarios in 
+ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized 
+next to each state abbreviation.](/images/fast_slow_three_states_manuscript.png){#fig-slow-fast}
+
+Under the fast start scenario in Maine, some plots were simulated to have less 
+time to accumulate volume, so estimates of the total declined in simulation; 
+that is, they generally shifted to the left of the realized total estimate, 
+with variation attributable to the random backward growth artificially applied
+to the "early" plot measurements. CV's increase slightly, owing to the smaller 
+estimated total in the denominator of @eq-se-pct. The opposite happens under 
+the slow start scenario represented by the gold cloud of dots in the first panel: 
+late plots were simulated to have more time to accumulate volume, and therefore 
+larger total estimates, and therefore slightly smaller CV’s, owing to the larger 
+estimated totals in the denominators. 
+
+In Alabama, the directions of the behavior are about the same, though the magnitudes are 
+a bit greater, attributable to faster southeastern forest growth rates.
+[Is this defenisible? Do I need to compare $\hat{G}$ for Maine and 
+Alabama to support this statement?]{style="color: red;"}
+
+In Montana, however, the directions of the relationships essentially invert; 
+we obtain smaller simualted totals and larger CVs under the slow start scenario, 
+and larger estimated totals and commensurate or slightly smaller CVs under the 
+fast start scenaro. This is likely attributable to high rates of disturbance in 
+western forests. As noted in the Methods section, $g_i$ can be negative,
+reflecting observed plot-level volume loss in the intervening period between the previous and
+most recent measurement. This happens more often in MT than in ME and AL, leading to 
+a higher likelihood of a negative random draw from $\hat{G}$, and therefore higher
+frequencies of simulated volume loss. 
+In this case, late measurements appear to lead to longer exposure to chronic or 
+episodic disturbance potential, and therefore more time to lose volume on average. 
+This effect, when sampling from the empirical distribution of observed volume changes  
+since the last complete cycle to simulate growth, appears to outweigh the positive 
+growth in our simulations, and so total estimates are actually larger under slow start 
+and smaller under fast start in Montana.
+
+
+### Shortened and Extended Cycle Length
+
+@fig-ext-cycle is analogous to @fig-slow-fast, but for shortened and extended cycle length 
+scenarios. In Maine, with its 5-year prescribed inventory cycle length, the cycle can
+only be extended to 7, 10, or 14 years. Therefore in every case, plots are simulated 
+to be measured later than they actually were. Total estimates therefore increase as a function 
+of the magnitude of the cycle length extension, and the overall increasing but 
+also increasingly diffuse CV’s result from higher within-sample variability among 
+the 1000 simulations arising from the increased incorporation of the random growth 
+mechanism as more measurements are shifted and "grown forward" under the longer 
+simulated lengths.
+
+In Alabama, we observe lower simulated totals than the realized total under the 
+nominal 7-year cycle length when we shorten to a 5-year cycle 
+(the blue points in the middle panel). We then observe higher totals when we 
+extend to 10 and 14 years—though again at greater magnitudes than in Maine, 
+owing to faster rates of volume accumulation.
+
+![Percent deviation of simulated total estimates from the single realized operational 
+total estimate (red dots) for shortened and extended cycle length scenarios
+(of 5, 7, 10 and/or 14 years, differentiated 
+by other colors)
+relative to nominally prescribed cycle length in 
+ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized 
+next to each state abbreviation.](/images/ext_cycle_three_states_manuscript.png){#fig-ext-cycle}
+
+Finally in Montana, the relationship between scenario and simulated volume deviation
+is once again essentially inverted: when we extend the cycle length from 10 to 14 years, 
+average simulated total estimates decline, because our simulation method suggests 
+that plots artificially shifted forward had more time to lose volume to disturbance. 
+When we shorten maximally from the 10-year cycle to a 5-year cycle, we observe  
+fairly large gains in simulated estimated total volume from the relatively many plots 
+artificially spared from disturbance. When we shorten to the lesser extent of 7 years, 
+we also gain simulated total volume, but less.
+
+### Dropped Micropanels
+
+@fig-dropped plots the percent deviation of simulated total estimates from the single realized 
+total estimate in each of the three states on the $x$-axis, against CV\% on the $y$-axis
+as a function of $d$, or the number of micropanels dropped per micropanel under
+simulation. As described in the Methods section, because plot measurements are only
+simulated to be dropped or retained here, and not measured early or late, we 
+randomized which sets of micropanels were dropped over the thousand simulations
+for each state and regimen to obtain some since of the variation one might expect.
+
+![Percent deviation of simulated total estimates from the single realized operational 
+total estimate (red dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel
+(blue, gold, and purple points, respectively) in
+ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized 
+next to each state abbreviation.](/images/incomplete_three_states_manuscript.png){#fig-dropped}
+
+The most obvious outcome is that in every state, estimated standard errors 
+increase with the number of micropanels dropped owing to increasing declines in 
+sample size, with random variation in the total itself attributable to which 
+specific micropanels, and mesaurements contained therein, were dropped in any particular 
+trial. The effect is greatest in the state with the longest prescribed inventory cycle, 
+i.e., MT (10-year cycle length), where dropping 1 micropanel per macropanel 
+amounts to dropping \frac{1}{7} of each panel, and the effect is least in the 
+state with the shortest inventory cycle length, i.e., ME (5-year cycle length), 
+where dropping one micropanel per macropanel only amounts to dropping \frac{1}{14} 
+of each macropanel.
+
+
+

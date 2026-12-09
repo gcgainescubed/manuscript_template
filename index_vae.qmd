@@ -197,9 +197,15 @@ an inventory cycle.
 
 ## Results {#sec-results}
 
+{{< include notebooks/results.qmd >}}
+
 ## Discussion {#sec-discussion}
 
+{{< include notebooks/discussion.qmd >}}
+
 ## Conclusion {#sec-conclusion}
+
+{{< include notebooks/conclusion.qmd >}}
 
 ## References {.unnumbered}
 

@@ -1,6 +1,7 @@
 # Initialize
 library(ggplot2)
 source("00.initialize.R")
+source("fig_function.R")
 # Load fast/slow simulation results for Maine, Montana, and Alabama
 load(file.path("data","fast_slow_me.Rdata"))
 load(file.path("data","fast_slow_mt.Rdata"))
@@ -176,89 +177,88 @@ head(al_long)
 ggplot(al_long, aes(x = total, y = se, color = group)) +
   geom_point()
 
-all_states <- rbind(me_long,mt_long,al_long)
+all_states <- rbind(me_long, mt_long, al_long)
 
-# Make state an ordered factor so they plot in order of cycle length (5 , 7, 10)?
-state_order <- c("ME","AL","MT")
-all_states$state_fac <- factor(all_states$state, levels = state_order)
+# Standardize column name to se_pct to match the other scripts
+names(all_states)[names(all_states) == "se"] <- "se_pct"
 
-# Now do some random ass ai internet code
-library(tibble)
-library(patchwork)
-
-# Create a named vector mapping state codes to your baseline R objects
-state_baselines <- c(
-  "ME" = ESTIMATED_TOTAL_me, 
-  "MT" = ESTIMATED_TOTAL_mt, 
-  "AL" = ESTIMATED_TOTAL_al
-)
-
-# Compute percent change: ((Current - Baseline) / Baseline) * 100
+# Compute percent deviation from baseline
+state_baselines <- c("ME" = ESTIMATED_TOTAL_me, "AL" = ESTIMATED_TOTAL_al, "MT" = ESTIMATED_TOTAL_mt)
 all_states$pct_change <- ((all_states$total - state_baselines[all_states$state]) / state_baselines[all_states$state]) * 100
 
+# Set factor orders for panels and legend
+state_order <- c("ME", "AL", "MT")
+all_states$state_fac <- factor(all_states$state, levels = state_order)
+all_states$group_fac <- factor(all_states$group, levels = c("slow", "fast"))
+
+# Create baseline red dots data frame
 all_states_baseline_dots <- data.frame(
-  state_fac = c("ME", "AL", "MT"),
-  pct_change = c(0, 0, 0), 
+  state_fac = factor(c("ME", "AL", "MT"), levels = state_order),
+  pct_change = c(0, 0, 0),
   se_pct = c(se_pct_me, se_pct_al, se_pct_mt)
 )
 
-all_states_baseline_dots$state_fac <- factor(all_states_baseline_dots$state, levels = state_order)
-
-state_labels <- c(
-  "ME" = "ME (5)",
-  "AL" = "AL (7)",
-  "MT" = "MT (10)"
+# Generate PNG
+plot_manuscript_fig(
+  all_states = all_states,
+  baseline_dots = all_states_baseline_dots,
+  panel_colors = c("slow" = "#ffb703", "fast" = "#00b4d8"),
+  legend_title = "Scenario",
+  legend_labels = c("slow" = "Slow Start", "fast" = "Fast Start"),
+  out_file = "fast_slow_three_states_manuscript.png"
 )
 
-#Define a modern color palette
-# Build the modified modern 3-panel plot ---
-panel_colors <- c("fast" = "#00b4d8", "slow" = "#ffb703")
+# THIS WAS FOR SCISYM 2026
+# #Define a modern color palette
+# # Build the modified modern 3-panel plot ---
+# panel_colors <- c("fast" = "#00b4d8", "slow" = "#ffb703")
+# 
+# resol <- 640
+# png(file.path("images","fast_slow_three_states_ggplot.png"),width=11,height=5, res=resol,units="in")
+# 
+# ggplot(all_states, aes(x = pct_change, y = se)) +
+#   # Main data layers (grouped color/fill mapped locally here)
+#   #geom_smooth(aes(color = group, fill = group), method = "lm", formula = y ~ x, alpha = 0.1, size = 1.2, se = TRUE) +
+#   geom_point(aes(color = group), alpha = 0.6, size = 2.5, stroke = 0) +
+#   
+#   # NEW: Modern red dot layer overlaying the baseline point per facet panel
+#   geom_point(
+#     data = all_states_baseline_dots, 
+#     aes(x = pct_change, y = se_pct), 
+#     color = "#e63946",       # Vibrant modern red
+#     size = 2,                # Made slightly larger to stand out
+#     shape = 16,              # Solid circle
+#     inherit.aes = FALSE      # Ignores main color/fill groupings
+#   ) +
+#   
+#   facet_wrap(~ state_fac, nrow = 1, labeller = as_labeller(state_labels)) +
+#   labs(
+#     title = "Simulated Fast Start / Slow Start Scenarios",
+#     subtitle = "Percent change in simulated net total cubic-foot volume estimates relative to actual estimate",
+#     x = "Percentage Change in Total (%)", 
+#     y = "Standard Error (% of total)",
+#     color = "Scenario",
+#     fill = "Scenario"
+#   ) +
+#   theme_minimal(base_size = 13, base_family = "sans") +
+#   theme(
+#     panel.grid.minor = element_blank(),
+#     panel.grid.major = element_line(color = "#f0f0f0", size = 0.5),
+#     strip.background = element_rect(fill = "#f8f9fa", color = NA),
+#     strip.text = element_text(face = "bold", size = 12, color = "#212529", margin = margin(8, 8, 8, 8)),
+#     panel.spacing = unit(1.5, "lines"),
+#     plot.title = element_text(face = "bold", size = 16, color = "#212529", margin = margin(b = 6)),
+#     plot.subtitle = element_text(color = "#6c757d", size = 11, margin = margin(b = 20)),
+#     axis.title.x = element_text(margin = margin(t = 12), color = "#495057", face = "bold", size = 10),
+#     axis.title.y = element_text(margin = margin(r = 12), color = "#495057", face = "bold", size = 10),
+#     axis.text = element_text(color = "#6c757d", size = 9),
+#     legend.position = "top",
+#     legend.justification = "left",
+#     legend.title = element_text(face = "bold", size = 10, color = "#495057"),
+#     legend.text = element_text(size = 10, color = "#495057")
+#   ) +
+#   scale_color_manual(values = panel_colors) +
+#   scale_fill_manual(values = panel_colors)
+# 
+# dev.off()
 
-resol <- 640
-png(file.path("images","fast_slow_three_states_ggplot.png"),width=11,height=5, res=resol,units="in")
-
-ggplot(all_states, aes(x = pct_change, y = se)) +
-  # Main data layers (grouped color/fill mapped locally here)
-  #geom_smooth(aes(color = group, fill = group), method = "lm", formula = y ~ x, alpha = 0.1, size = 1.2, se = TRUE) +
-  geom_point(aes(color = group), alpha = 0.6, size = 2.5, stroke = 0) +
-  
-  # NEW: Modern red dot layer overlaying the baseline point per facet panel
-  geom_point(
-    data = all_states_baseline_dots, 
-    aes(x = pct_change, y = se_pct), 
-    color = "#e63946",       # Vibrant modern red
-    size = 2,                # Made slightly larger to stand out
-    shape = 16,              # Solid circle
-    inherit.aes = FALSE      # Ignores main color/fill groupings
-  ) +
-  
-  facet_wrap(~ state_fac, nrow = 1, labeller = as_labeller(state_labels)) +
-  labs(
-    title = "Simulated Fast Start / Slow Start Scenarios",
-    subtitle = "Percent change in simulated net total cubic-foot volume estimates relative to actual estimate",
-    x = "Percentage Change in Total (%)", 
-    y = "Standard Error (% of total)",
-    color = "Scenario",
-    fill = "Scenario"
-  ) +
-  theme_minimal(base_size = 13, base_family = "sans") +
-  theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_line(color = "#f0f0f0", size = 0.5),
-    strip.background = element_rect(fill = "#f8f9fa", color = NA),
-    strip.text = element_text(face = "bold", size = 12, color = "#212529", margin = margin(8, 8, 8, 8)),
-    panel.spacing = unit(1.5, "lines"),
-    plot.title = element_text(face = "bold", size = 16, color = "#212529", margin = margin(b = 6)),
-    plot.subtitle = element_text(color = "#6c757d", size = 11, margin = margin(b = 20)),
-    axis.title.x = element_text(margin = margin(t = 12), color = "#495057", face = "bold", size = 10),
-    axis.title.y = element_text(margin = margin(r = 12), color = "#495057", face = "bold", size = 10),
-    axis.text = element_text(color = "#6c757d", size = 9),
-    legend.position = "top",
-    legend.justification = "left",
-    legend.title = element_text(face = "bold", size = 10, color = "#495057"),
-    legend.text = element_text(size = 10, color = "#495057")
-  ) +
-  scale_color_manual(values = panel_colors) +
-  scale_fill_manual(values = panel_colors)
-
-dev.off()
