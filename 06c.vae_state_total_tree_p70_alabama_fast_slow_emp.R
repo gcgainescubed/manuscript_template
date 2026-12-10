@@ -184,7 +184,7 @@ for(i in 1:nsim){
     part2_2 <- sum(with(strata_in_unit,(1-W_h)*P2POINTCNT*VOLCFNET_eu_strat_se_2)/n)
     # stick the result on the  copied list of estimation units
     pop_estn_unit_total_new$var_vol_new_1[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_1 + part2_1)/n
-    pop_estn_unit_total_new$var_vol_new_2[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_1 + part2_1)/n
+    pop_estn_unit_total_new$var_vol_new_2[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_2 + part2_2)/n
   }
   
   # combine the estimation unit level variances together, using the area variable
@@ -329,7 +329,7 @@ for(i in 1:nsim){
     part2_2 <- sum(with(strata_in_unit,(1-W_h)*P2POINTCNT*VOLCFNET_eu_strat_se_2)/n)
     # stick the result on the  copied list of estimation units
     pop_estn_unit_total_new$var_vol_new_1[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_1 + part2_1)/n
-    pop_estn_unit_total_new$var_vol_new_2[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_1 + part2_1)/n
+    pop_estn_unit_total_new$var_vol_new_2[pop_estn_unit_total_new$ESTN_UNIT==eu] <- (part1_2 + part2_2)/n
   }
   
   # combine the estimation unit level variances together, using the area variable

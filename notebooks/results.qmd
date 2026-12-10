@@ -18,13 +18,13 @@ total estimate in each of the three states on the $x$-axis, against CV\% on the 
 The individual state panels are ordered increasing by their three different prescribed 
 cycle lengths, seen in parentheses next to each state abbreviation. 1000 simulations 
 each of a fast start scenario, in blue, and a slow start scenario, in gold, are
-shown. The red dots represent the actual realized total net merchantable volume 
+shown. The black dots represent the actual realized total net merchantable volume 
 estimates one would obtain from operational databases and estimators, 
 (i.e., from FIADB using equations 5 and 8 in @gb2 and from EVALIDATOR), 
 for the most recent complete cycle in each state.
 
 ![Percent deviation of simulated total estimates from the single realized operational 
-total estimate (red dots) for slow start (blue dots) and fast start (gold points) scenarios in 
+total estimate (black dots) for slow start (gold dots) and fast start (blue points) scenarios in 
 ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized 
 next to each state abbreviation.](/images/fast_slow_three_states_manuscript.png){#fig-slow-fast}
 
@@ -45,14 +45,15 @@ a bit greater, attributable to faster southeastern forest growth rates.
 Alabama to support this statement?]{style="color: red;"}
 
 In Montana, however, the directions of the relationships essentially invert; 
-we obtain smaller simualted totals and larger CVs under the slow start scenario, 
+we obtain smaller simulated totals and larger CVs under the slow start scenario, 
 and larger estimated totals and commensurate or slightly smaller CVs under the 
-fast start scenaro. This is likely attributable to high rates of disturbance in 
+fast start scenario. This is likely attributable to high rates of disturbance in 
 western forests. As noted in the Methods section, $g_i$ can be negative,
 reflecting observed plot-level volume loss in the intervening period between the previous and
 most recent measurement. This happens more often in MT than in ME and AL, leading to 
 a higher likelihood of a negative random draw from $\hat{G}$, and therefore higher
 frequencies of simulated volume loss. 
+
 In this case, late measurements appear to lead to longer exposure to chronic or 
 episodic disturbance potential, and therefore more time to lose volume on average. 
 This effect, when sampling from the empirical distribution of observed volume changes  
@@ -80,7 +81,7 @@ extend to 10 and 14 years—though again at greater magnitudes than in Maine,
 owing to faster rates of volume accumulation.
 
 ![Percent deviation of simulated total estimates from the single realized operational 
-total estimate (red dots) for shortened and extended cycle length scenarios
+total estimate (black dots) for shortened and extended cycle length scenarios
 (of 5, 7, 10 and/or 14 years, differentiated 
 by other colors)
 relative to nominally prescribed cycle length in 
@@ -94,7 +95,9 @@ that plots artificially shifted forward had more time to lose volume to disturba
 When we shorten maximally from the 10-year cycle to a 5-year cycle, we observe  
 fairly large gains in simulated estimated total volume from the relatively many plots 
 artificially spared from disturbance. When we shorten to the lesser extent of 7 years, 
-we also gain simulated total volume, but less.
+we also gain simulated total volume, but less. However, the magnitudes of this 
+effect in both directions are compressed toward the realized 
+estimate in comparison with the other two states.
 
 ### Dropped Micropanels
 
@@ -107,7 +110,7 @@ randomized which sets of micropanels were dropped over the thousand simulations
 for each state and regimen to obtain some since of the variation one might expect.
 
 ![Percent deviation of simulated total estimates from the single realized operational 
-total estimate (red dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel
+total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel
 (blue, gold, and purple points, respectively) in
 ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized 
 next to each state abbreviation.](/images/incomplete_three_states_manuscript.png){#fig-dropped}
@@ -115,13 +118,17 @@ next to each state abbreviation.](/images/incomplete_three_states_manuscript.png
 The most obvious outcome is that in every state, estimated standard errors 
 increase with the number of micropanels dropped owing to increasing declines in 
 sample size, with random variation in the total itself attributable to which 
-specific micropanels, and mesaurements contained therein, were dropped in any particular 
+specific micropanels, and measurements contained therein, were dropped in any particular 
 trial. The effect is greatest in the state with the longest prescribed inventory cycle, 
 i.e., MT (10-year cycle length), where dropping 1 micropanel per macropanel 
-amounts to dropping \frac{1}{7} of each panel, and the effect is least in the 
+amounts to dropping $\frac{1}{7}$ of each panel, and the effect is least in the 
 state with the shortest inventory cycle length, i.e., ME (5-year cycle length), 
-where dropping one micropanel per macropanel only amounts to dropping \frac{1}{14} 
+where dropping one micropanel per macropanel only amounts to dropping $\frac{1}{14}$ 
 of each macropanel.
 
-
-
+In Montana under the most severe reduction ($d = 3$, representing a 42.9\% reduction 
+in sampling intensity relative to the prescribed intensity), 
+standard errors could not be computed in 16 of the 1,000 simulations because 
+random micropanel exclusions reduced at least one estimation-unit poststratum to 
+fewer than two sample locations $(n_h < 2)$), rendering the within-stratum 
+variance estimator (@eq-var-mu-hat-h) undefined.

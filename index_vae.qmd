@@ -116,7 +116,7 @@ logistical or administrative challenges in remote regions [@affleck2026inventory
 persistent workforce and budgetary constraints [@conroy_thesis]) 
 or can result from discrete events (e.g., the COVID19 pandemic [@covid]). 
 Late measurements of temporally dynamic variables can induce a "time lag" bias
-in point estimates when the time component of the estimand is not adjusted accordkingly.
+in point estimates when the time component of the estimand is not adjusted accordingly.
 Further, survey nonresponse can introduce nonresponse bias to estimates
 of population parameters when response propensity is correlated with the attribute 
 of interest. 
@@ -173,7 +173,7 @@ The Northern Research Station (NRS) FIA state of ME is under an operational 5-ye
 inventory cycle. The Southern Research Station (SRS) FIA state of AL is under an 
 operational 7-year inventory cycle. The Rocky Mountain Research Station (RMRS) FIA
 state of MT is on an operational 10-year inventory cycle. 
-[Add some stuff about ecoprovinces in each state?]{style="color:red;"}
+[Add some stuff about ecoprovinces in each state? Other stuff?]{style="color:red;"}
 
 {{< include notebooks/initial-notation.qmd >}}
 

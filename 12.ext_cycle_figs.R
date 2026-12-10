@@ -149,6 +149,8 @@ head(mt_long)
 ggplot(mt_long, aes(x = total, y = se_pct, color = group)) + # 16 missing values? 16 sims where there were too few obs in a stratum to compute \hat(v)?
   geom_point()
 
+sum(is.na(mt_long$se_pct))
+
 # AL
 head(ext_cycle_results_al)
 

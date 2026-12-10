@@ -1,5 +1,5 @@
 <!-- ---
-title: "discussion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+title: "conclusion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 ### What should the conclusion contain?
 

@@ -7,14 +7,14 @@ plot_manuscript_fig <- function(all_states, baseline_dots, panel_colors, legend_
   )
   
   # Place "Realized Total Estimate" LAST in the color palette and legend
-  full_colors <- c(panel_colors, "Realized Total Estimate" = "#e63946")
+  full_colors <- c(panel_colors, "Realized Total Estimate" = "#000000")
   full_labels <- if (is.null(legend_labels)) {
     names(full_colors)
   } else {
     c(legend_labels, "Realized Total Estimate" = "Realized Total Estimate")
   }
   
-  # Keep simulation points semi-transparent (0.6) and the red dot at the end solid (1)
+  # Keep simulation points semi-transparent (0.6) and the baseline dot solid (1)
   alpha_vals <- c(rep(0.6, length(panel_colors)), 1)
   
   p <- ggplot(all_states, aes(x = pct_change, y = se_pct)) +
@@ -22,8 +22,10 @@ plot_manuscript_fig <- function(all_states, baseline_dots, panel_colors, legend_
     geom_point(
       data = baseline_dots, 
       aes(x = pct_change, y = se_pct, color = "Realized Total Estimate"), 
-      size = 2.5,
-      shape = 16,
+      fill = "#000000",
+      size = 3,
+      shape = 21,
+      stroke = 0.8,
       inherit.aes = FALSE
     ) +
     facet_wrap(~ state_fac, nrow = 1, labeller = as_labeller(state_labels)) +
@@ -37,7 +39,12 @@ plot_manuscript_fig <- function(all_states, baseline_dots, panel_colors, legend_
       breaks = names(full_colors),
       labels = full_labels
     ) +
-    guides(color = guide_legend(override.aes = list(alpha = alpha_vals, size = 2.5))) +
+    guides(color = guide_legend(override.aes = list(
+      alpha = alpha_vals,
+      size = c(rep(2.5, length(panel_colors)), 3),
+      shape = c(rep(16, length(panel_colors)), 21),
+      fill = c(rep(NA, length(panel_colors)), "#000000")
+    ))) +
     theme_minimal(base_size = 12, base_family = "sans") +
     theme(
       panel.grid.minor = element_blank(),

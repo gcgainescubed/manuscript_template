@@ -41,11 +41,11 @@ poststratum $h$ within a state of interest can be written (equivalently to Eq. 1
 
 $$\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y(i,t) \times \text{I}(i \in H_h)$${#eq-mu-hat-h} 
 
-where $n_h = \sum\limits_{i \in \mathcal{P}_m} \ \text{I}(i \in H_h)$ is the 
+where $n_h = \sum\limits_{i \in \mathcal{P}_M} \ \text{I}(i \in H_h)$ is the 
 stratum sample size, the $w_m$ represent macropanel-specific weights, the summation 
 $\sum\limits_{i \in \mathcal{P}_M}$ can be interpreted as
 
-$$\sum\limits_{m=1}^M \sum\limits_{i \in P_M},$$ 
+$$\sum\limits_{m=1}^M \sum\limits_{i \in P_m},$$ 
 
 the summation $\sum\limits_{i \in P_m}$ can be interpreted as
 
@@ -125,16 +125,24 @@ Each slow/fast start and extended/shortened cycle length regimen described
 in @tbl-vae-scenarios and @tbl-cycle-length-scenarios yields fixed sets and numbers 
 of shifted micropanels, and therefore sample locations and associated 
 volume observations (either forward into future
-macropanels, i.e. late, or backward into past macropanels, i.e., early). We denote the 
+macropanels, i.e., late, or backward into past macropanels, i.e., early). We denote the 
 set of shifted micropanels by $s_{VAE}$ and the number of locations contained therein by $n_{VAE}$.
 For each state, VAE scenario, and regimen, we selected 1000
 $n_{VAE}$-length vectors using simple random sampling with replacement of empirical 
-annualized growth values from $\hat{G}_n$, and for $i \in s_{VAE}$, those
-values were either added to (if $m^*, \ m^\prime > m$) or subtracted 
-from (if $m^*, \ m^\prime < m$) the current-cycle measurement $y(i,t)$ to obtain artificially modified 
-current plot-level volume observation values $y(i,t)_{\hat{G}}$.
-Note that, because $g_i$ can be negative, this can lead to the addition of volume 
-to plots simulated as early, and the removal of volume from plots simulated as late.
+annualized growth values from $\hat{G}_n$. For each shifted forested plot $i \in s_{VAE}$, 
+the sampled annualized value $g_i$ was scaled by the signed number of shifted years 
+$\Delta m = m^* - m$ (under slow and fast start scenarios) or $\Delta m = m^\prime - m$ 
+(under extended and shortened cycle length scenarios) and added to the current-cycle 
+measurement $y(i,t)$ to obtain the artificially modified volume observation:
+
+$$y(i,t)_{\hat{G}_n} = \max\big(0,\; y(i,t) + \Delta m \cdot g_i\big)$$
+
+where negative resulting volumes are truncated at zero. Note that when $\Delta m > 0$ 
+(delayed remeasurement), positive draws of $g_i$ increase plot volume, whereas when 
+$\Delta m < 0$ (expedited remeasurement), positive draws of $g_i$ reduce plot volume; 
+conversely, because $g_i$ can be negative following disturbance or harvest, negative 
+draws can result in the addition of volume to plots simulated as early and the removal 
+of volume from plots simulated as late.
 
 For each of the 1000 trials for each of the three states, two scenarios, and 
 all associated regimens,
@@ -156,10 +164,17 @@ mean $\hat{\mu}_{VAE}$ and its estimated variance $\hat{v}(\hat{\mu}_{VAE})$ wer
 by substituting $\hat{\mu}_{h,VAE}$ for $\hat{\mu}_{h}$ in @eq-mu-hat and @eq-var-mu-hat,
 where now,
 
+<!-- AS OF NOW:
+
 $$\hat{v}(\hat{\mu}_{h,VAE}) = \frac{\left(\left[\sum\limits_{i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot} y(i,t) - \bar{y}\right]^2 + \left[\sum\limits_{i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M} y(i,t)_{\hat{G}} - \bar{y}_{\hat{G}}\right]^2 \text{I}(i \in H_h) \right)}{n_h(n_h - 1)}$$
+
 where $\bar{y}$ is the average of $y(i,t)$ for $i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot \cap \ h$
 and $\bar{y}_{\hat{G}}$ is the average of $y(i,t)_{\hat{G}}$ for  
 $i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M \cap \ h$.
+-->
+
+$$\hat{v}(\hat{\mu}_{h,VAE}) = \frac{\sum\limits_{m=1}^M \left(\sum\limits_{i \in P_m \setminus P_m \cdot} \left[y(i,t) - \hat{\mu}_{h,VAE}\right]^2 \text{I}(i \in H_h) + \sum\limits_{i \in P_m \cdot \setminus P_m} \left[y(i,t)_{\hat{G}} - \hat{\mu}_{h,VAE}\right]^2 \text{I}(i \in H_h) \right)}{n_h(n_h - 1)}$$
+where $\hat{\mu}_{h,VAE}$ is the pooled poststratum mean defined in @eq-mu-hat-h-vae.
 
 Finally, simulated total estimates $\hat\tau_{VAE}$ and variance estimates $\hat{v}(\hat\tau_{VAE})$ were obtained
 by substituting $\hat{\mu}_{VAE}$ for $\hat{\mu}$ in @eq-tau-hat and @eq-var-tau-hat, 
@@ -174,7 +189,11 @@ The procedure described above represents a conceptually and computationally simp
 way to apply additional annual volume growth to plot observations we want to simulate as measured 
 late under VAE, or to remove annual growth from plot observations we want to simulate as measured 
 early under VAE, over 1000 alternative realizations of random plot-level growth processes. 
-We then use these artificially modified datasets to compute 
+We then use these artificially modified datasets to compute simulated total and
+CV estimates to compare visually against the single realized operational database
+estimate for each state as indication of anticipated statistical consequences of 
+operational VAE.
+
 We compared end results obtained by sampling directly from the empirical distribution $\hat{G}$
 with end results obtained by selecting $n_{VAE}$ random vectors from 2-parameter Weibull distributions fit to the 
 empirical $\hat{G}$ in each state. Though the results were fairly similar,

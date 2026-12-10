@@ -203,7 +203,8 @@ for(i in 1:nsim){
   # Set the seed to get same random draws in future simulations
   set.seed(i)
   # draw vector of random annual volume growth values
-  growths <- rweibull(n=nrow(ext_cycle), shape = fit[1]$estimate[1], scale = fit[1]$estimate[2]) - shift
+  #growths <- rweibull(n=nrow(ext_cycle), shape = fit[1]$estimate[1], scale = fit[1]$estimate[2]) - shift
+  growths <- sample(changes, size = nrow(ext_cycle), replace = TRUE)
   
   # initiate new volume variables for the 3 different extended cycle lengths
   ext_cycle$NEWVOL_5 <- ext_cycle$NEWVOL_10 <- ext_cycle$NEWVOL_14 <- 0
