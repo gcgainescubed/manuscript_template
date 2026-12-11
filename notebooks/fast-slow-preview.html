@@ -25,6 +25,41 @@
         margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
         vertical-align: middle;
       }
+      /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+        }
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
       @media print {
         html {
           color-scheme: light only;
@@ -165,7 +200,8 @@
   window.document.addEventListener("DOMContentLoaded", function (_event) {
     document.body.classList.add('hypothesis-enabled');
   });
-</script>   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
+</script>  <script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
       </head>
 
   <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -191,7 +227,7 @@ title: "fast-slow" (commenting out title to keep it from replacing main title wh
 <section id="slow-start" class="level5">
 <h5 class="anchored" data-anchor-id="slow-start">Slow Start</h5>
 <p>In the context of FIA, the “slow start” scenarios we simulated are intended to represent a budgetary or workforce shortfall in the first <span class="math inline">\(z\)</span> years early in an inventory cycle, necessitating a planned reduction of field visitation by a fixed proportion of micropanels per macropanel in the first <span class="math inline">\(z\)</span> macropanels in <span class="math inline">\(\mathcal{P}_M\)</span>.</p>
-<p>Then, a budgetary and/or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in one or more of the final macropanels <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., the inventory cycle is “back on schedule”).</p>
+<p>Then, a budgetary and/or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in zero, one, or more of the final macropanels <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., the inventory cycle is “back on schedule”).</p>
 </section>
 <section id="fast-start" class="level5">
 <h5 class="anchored" data-anchor-id="fast-start">Fast Start</h5>
@@ -200,34 +236,311 @@ title: "fast-slow" (commenting out title to keep it from replacing main title wh
 </section>
 <section id="generalizing-shifted-macropanel-boundaries" class="level5">
 <h5 class="anchored" data-anchor-id="generalizing-shifted-macropanel-boundaries">Generalizing Shifted Macropanel Boundaries</h5>
-<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for slow and fast start VAE purposes, the micropanels will no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent a newly constituted cycle <span class="math inline">\(\mathcal{P}_{M^*}\)</span> following repositioning of micropanels (i.e., to represent a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
+<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for slow and fast start VAE purposes, the micropanels will no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent a newly constituted cycle <span class="math inline">\(\mathcal{P}^*_M\)</span> following repositioning of micropanels (i.e., to represent a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
 <p>Let <span class="math inline">\(\mathbf{U}_M\)</span> be the baseline uniform boundary sequence vector of length <span class="math inline">\(M+1\)</span>, where the elements are determined by the constant step-size <span class="math inline">\(k = \frac{R}{M}\)</span>:</p>
-<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\]</span> where <span class="math inline">\(u_0\)</span> represents an initial boundary index and the subsequent <span class="math inline">\(M\)</span> values <span class="math inline">\(u_m = m \cdot k\)</span> represent the upper micropanel boundaries <span class="math inline">\(r\)</span> of each macropanel under the original annualized FIA sample design.</p>
+<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\]</span> where <span class="math inline">\(u_0 = 0\)</span> represents an initial boundary index and the subsequent <span class="math inline">\(M\)</span> values <span class="math inline">\(u_m = m \cdot k\)</span> represent the upper micropanel boundaries <span class="math inline">\(r\)</span> of each macropanel under the original annualized FIA sample design.</p>
 <p>To then specify a slow or fast start regimen that can be applied arbitrarily for any value of <span class="math inline">\(M\)</span>, we further define the cumulative boundary deviation vector <span class="math inline">\(\boldsymbol{\delta}_M\)</span> of length <span class="math inline">\(M+1\)</span> as:</p>
-<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span> In practice, it’s convenient to prescribe a slow or fast start scenario with respect to the extent of the sampling intensity modification in each macropanel, so let <span class="math inline">\(\rho \in (0, 1)\)</span> be the proportion of micropanels per macropanel shifted during the disruption and recovery phases, such that the integer number of shifted micropanels per macropanel is <span class="math inline">\(c = \rho \cdot k\)</span>, where the constraint <span class="math inline">\(c \leq k - 1\)</span><br>
+<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span> In practice, it’s convenient to prescribe a slow or fast start scenario with respect to the magnitude of the sampling intensity modification in each macropanel, so let <span class="math inline">\(\rho \in (0, 1)\)</span> be the proportion of micropanels per macropanel shifted during the disruption and recovery phases, such that the integer number of shifted micropanels per macropanel is <span class="math inline">\(c = \rho \cdot k\)</span>, where the constraint <span class="math inline">\(c \leq k - 1\)</span><br>
 ensures every macropanel retains at least one micropanel.</p>
-<p>As described above, let <span class="math inline">\(z \in \{1, \dots, \lfloor M/2 \rfloor\}\)</span> be the number of macropanels to which both the initial shift associated with a sampling intensity reduction (or increase, under fast start) and the subsequent shift associated with a sampling intensity increase (or reduction, under fast start) will apply. Finally, define <span class="math inline">\(s \in \{-1, 1\}\)</span> to be a scenario direction indicator, where <span class="math inline">\(s = -1\)</span> denotes a slow start (sampling intensity reduced in the first <span class="math inline">\(z\)</span> macropanels) and <span class="math inline">\(s = 1\)</span> denotes a fast start (sampling intensity increased in the first <span class="math inline">\(z\)</span> macropanels).</p>
-<p>In principle, under more complex slow and fast start scenarios, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(z\)</span>, and <span class="math inline">\(c\)</span> could all vary within a particular regimen, and <span class="math inline">\(s\)</span> could toggle from positive to negative more than once (indicating finer undulations in field resource availability over the macropanels in the cycle). In the present study, however, we only consider fixed values of these variables for each state, and further require that <span class="math inline">\(2z \leq M\)</span> so that each cycle finishes on schedule.</p>
-<p>Each element of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> can now be written directly as a function of <span class="math inline">\(m\)</span>, <span class="math inline">\(z\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(s\)</span>:</p>
+<p>As described above, let <span class="math inline">\(z \in \{1, \dots, \lfloor M/2 \rfloor\}\)</span> be the number of macropanels to which both the initial shift associated with a sampling intensity reduction (or increase, under fast start) and the subsequent shift associated with a sampling intensity increase (or reduction, under fast start) will apply. The floor function <span class="math inline">\(\lfloor x \rfloor\)</span> returns the greatest integer less than or equal to <span class="math inline">\(x\)</span>, and effectively caps the extent of both shift periods at half the cycle length. Finally, define <span class="math inline">\(s \in \{-1, 1\}\)</span> to be a scenario direction indicator, where <span class="math inline">\(s = -1\)</span> denotes a slow start (sampling intensity reduced in the first <span class="math inline">\(z\)</span> macropanels) and <span class="math inline">\(s = 1\)</span> denotes a fast start (sampling intensity increased in the first <span class="math inline">\(z\)</span> macropanels).</p>
+<p>In principle, under more complex slow and fast start scenarios, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(z\)</span> could all vary within a particular regimen, and <span class="math inline">\(s\)</span> could toggle from positive to negative more than once (indicating finer undulations in field resource availability over the macropanels in the cycle). In the present study, however, we only consider fixed values of these variables for each state, and further require that <span class="math inline">\(2z \leq M\)</span> so that each cycle finishes on schedule.</p>
+<p>Each element of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> can now be obtained as a function of <span class="math inline">\(m\)</span>, <span class="math inline">\(z\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(s\)</span>:</p>
 <p><span class="math display">\[\delta_m = \begin{cases} 0, &amp; m = 0 \\ s \cdot m \cdot c, &amp; 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, &amp; z &lt; m \leq 2z \\ 0, &amp; 2z &lt; m \leq M \end{cases}\]</span></p>
 <p>The shifted boundary sequence vector <span class="math inline">\(\mathbf{B}_M\)</span> can then be obtained by summing the baseline boundary vector and the boundary deviation vector:</p>
 <p><span class="math display">\[\mathbf{B}_M = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).\]</span> <span class="math inline">\(\mathbf{B}_M\)</span> ultimately takes the form</p>
 <p><span class="math display">\[\mathbf{B}_M = (b_0, b_1, \ldots,b_M),\]</span></p>
-<p>where the <span class="math inline">\(M+1\)</span> elements therein represent an intitial index <span class="math inline">\(b_0\)</span> followed by the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last micropanel in each of the newly reconstituted macropanels.</p>
+<p>where the <span class="math inline">\(M+1\)</span> elements therein represent an initial index <span class="math inline">\(b_0 = 0\)</span> followed by the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last micropanel in each of the newly reconstituted macropanels.</p>
 <p>If the originally prescribed boundaries are unshifted, <span class="math inline">\(\boldsymbol{\delta}_M\)</span> is an <span class="math inline">\(M + 1\)</span> vector of <span class="math inline">\(0\)</span>’s, and <span class="math inline">\(\mathbf{B}_M\)</span> is therefore simply the baseline boundary vector <span class="math inline">\(\mathbf{U}_M\)</span> under the originally prescribed distribution of micropanels across macropanels.</p>
-<p>Each modified macropanel <span class="math inline">\(P_{m^*} \in \mathcal{P}_{M^*}\)</span> for <span class="math inline">\(m^* = 1,\ldots, M\)</span> can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}_M\)</span> via</p>
-<p><span class="math display">\[P_{m^*} = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
+<p>Each modified macropanel <span class="math inline">\(P^*_m \in \mathcal{P}^*_M\)</span> for <span class="math inline">\(m = 1,\ldots, M\)</span> can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}_M\)</span> via</p>
+<p><span class="math display">\[P^*_m = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
 </section>
 <section id="modified-macropanel-lookup-function" class="level5">
 <h5 class="anchored" data-anchor-id="modified-macropanel-lookup-function">Modified Macropanel Lookup Function</h5>
-<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine the new macropanel assignment <span class="math inline">\(m^*\)</span> of a micropanel <span class="math inline">\(r\)</span>.</p>
+<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine the new macropanel assignment <span class="math inline">\(m\)</span> of a micropanel <span class="math inline">\(r\)</span>.</p>
 <p>However, such a function is still useful to describe and implement the slow start and fast start VAE scenarios. We can define a modified macropanel lookup function <span class="math inline">\(f_*(r)\)</span> that counts the number of upper bounds <span class="math inline">\(b_m\)</span> from the sequence <span class="math inline">\(\mathbf{B}_M\)</span> that are strictly less than <span class="math inline">\(r\)</span>, and then offsets the result by 1. Using bracket notation (where the brackets evaluate to <span class="math inline">\(1\)</span> if the enclosed condition is true, and <span class="math inline">\(0\)</span> if false):</p>
 <p><span class="math display">\[f_*(r) = 1 + \sum_{m=1}^{M-1} [r &gt; b_m]\]</span></p>
-<p>The baseline vectors <span class="math inline">\(U_M\)</span> for <span class="math inline">\(M = 5, 7\)</span> and <span class="math inline">\(10\)</span> in ME, AL, and MT are, respectively,</p>
-<p><span class="math display">\[U_5 = (0,14,28,42,56,70)\]</span> <span class="math display">\[U_7 = (0,10,20,30,40,50,60,70)\]</span> and</p>
-<p><span class="math display">\[U_{10} = (0,7,14,21,28,35,42,49,56,63,70).\]</span></p>
+<div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'kableExtra' was built under R version 4.5.3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>vae_tbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">State =</span> <span class="fu">c</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Maine"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Alabama"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Montana"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">M =</span> <span class="fu">c</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">c</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">z =</span> <span class="fu">c</span>(</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"4"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">rho =</span> <span class="fu">c</span>(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2/7"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1/5"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2/7"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">c_val =</span> <span class="fu">c</span>(</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"4"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2"</span>, <span class="st">""</span>, <span class="st">""</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Scenario =</span> <span class="fu">c</span>(</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline ($s = 0$)"</span>, <span class="st">"Slow start ($s = -1$)"</span>, <span class="st">"Fast start ($s = +1$)"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline ($s = 0$)"</span>, <span class="st">"Slow start ($s = -1$)"</span>, <span class="st">"Fast start ($s = +1$)"</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline ($s = 0$)"</span>, <span class="st">"Slow start ($s = -1$)"</span>, <span class="st">"Fast start ($s = +1$)"</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">Delta =</span> <span class="fu">c</span>(</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 0, 0, 0, 0, 0)$"</span>,</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, -4, -8, -4, 0, 0)$"</span>,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 4, 8, 4, 0, 0)$"</span>,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 0, 0, 0, 0, 0, 0, 0)$"</span>,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, -2, -4, -6, -4, -2, 0, 0)$"</span>,</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 2, 4, 6, 4, 2, 0, 0)$"</span>,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)$"</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, -2, -4, -6, -8, -6, -4, -2, 0, 0, 0)$"</span>,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$(0, 2, 4, 6, 8, 6, 4, 2, 0, 0, 0)$"</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">Boundary =</span> <span class="fu">c</span>(</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{U}_5 = (0, 14, 28, 42, 56, 70)$"</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_5 = (0, 10, 20, 38, 56, 70)$"</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_5 = (0, 18, 36, 46, 56, 70)$"</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{U}_7 = (0, 10, 20, 30, 40, 50, 60, 70)$"</span>,</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_7 = (0, 8, 16, 24, 36, 48, 60, 70)$"</span>,</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)$"</span>,</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{U}_{10} = (0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70)$"</span>,</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_{10} = (0, 5, 10, 15, 20, 29, 38, 47, 56, 63, 70)$"</span>,</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">"$</span><span class="sc">\\</span><span class="st">mathbf{B}_{10} = (0, 9, 18, 27, 36, 41, 46, 51, 56, 63, 70)$"</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">Counts =</span> <span class="fu">c</span>(</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14, 14, 14, 14, 14"</span>,</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="st">"10, 10, 18, 18, 14"</span>,</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="st">"18, 18, 10, 10, 14"</span>,</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="st">"10, 10, 10, 10, 10, 10, 10"</span>,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"8, 8, 8, 12, 12, 12, 10"</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="st">"12, 12, 12, 8, 8, 8, 10"</span>,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    <span class="st">"7, 7, 7, 7, 7, 7, 7, 7, 7, 7"</span>,</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5, 5, 5, 5, 9, 9, 9, 9, 7, 7"</span>,</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    <span class="st">"9, 9, 9, 9, 5, 5, 5, 5, 7, 7"</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>col_headers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  <span class="st">"State"</span>,</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$M$"</span>,</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$k$"</span>,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$z$"</span>,</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">rho$"</span>,</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$c$"</span>,</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Scenario"</span>,</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Deviation vector ($</span><span class="sc">\\</span><span class="st">boldsymbol{</span><span class="sc">\\</span><span class="st">delta}_M$)"</span>,</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Boundary vector ($</span><span class="sc">\\</span><span class="st">mathbf{U}_M$ or $</span><span class="sc">\\</span><span class="st">mathbf{B}_M$)"</span>,</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Micropanels per macropanel"</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>is_latex <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>is_html  <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_html_output</span>()</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>note_text <span class="ot">&lt;-</span> <span class="st">"Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $z$ is the duration (years) of the initial shift and recovery phases; $</span><span class="sc">\\</span><span class="st">rho$ is the proportion of micropanels shifted per year during those phases; and $c = </span><span class="sc">\\</span><span class="st">rho k$ is the integer shift in micropanels per macropanel. Baseline rows ($s = 0$) reflect the unshifted uniform design where $</span><span class="sc">\\</span><span class="st">boldsymbol{</span><span class="sc">\\</span><span class="st">delta}_M = </span><span class="sc">\\</span><span class="st">mathbf{0}$ and $</span><span class="sc">\\</span><span class="st">mathbf{B}_M = </span><span class="sc">\\</span><span class="st">mathbf{U}_M$."</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper function to convert $...$ to \(...\) for HTML MathJax compatibility</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>fix_math <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (is_html) {</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">$([^$]+)</span><span class="sc">\\</span><span class="st">$"</span>, <span class="st">"</span><span class="sc">\\\\</span><span class="st">(</span><span class="sc">\\</span><span class="st">1</span><span class="sc">\\\\</span><span class="st">)"</span>, x)</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    x</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>vae_tbl_fmt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">lapply</span>(vae_tbl, fix_math))</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>col_headers_fmt <span class="ot">&lt;-</span> <span class="fu">fix_math</span>(col_headers)</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>note_text_fmt <span class="ot">&lt;-</span> <span class="fu">fix_math</span>(note_text)</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (is_latex <span class="sc">||</span> is_html) {</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>(</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>    vae_tbl_fmt,</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="cf">if</span> (is_latex) <span class="st">"latex"</span> <span class="cf">else</span> <span class="st">"html"</span>,</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">table.attr =</span> <span class="cf">if</span> (is_html) <span class="st">'data-quarto-disable-processing="true"'</span> <span class="cf">else</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>),</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers_fmt,</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">linesep =</span> <span class="cf">if</span> (is_latex) <span class="fu">c</span>(<span class="st">""</span>, <span class="st">""</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">addlinespace"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">addlinespace"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>) <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>      <span class="at">latex_options =</span> <span class="fu">c</span>(<span class="st">"scale_down"</span>),</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>      <span class="at">font_size =</span> <span class="cf">if</span> (is_latex) <span class="fl">8.5</span> <span class="cf">else</span> <span class="dv">12</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>    <span class="fu">footnote</span>(</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>      <span class="at">general =</span> note_text_fmt,</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>      <span class="at">general_title =</span> <span class="st">""</span>,</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>      <span class="at">threeparttable =</span> is_latex,</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>      <span class="at">footnote_as_chunk =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>      <span class="at">escape =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>    vae_tbl,</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"l"</span>),</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [2]:</pre></div><div id="tbl-vae-scenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vae-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Parameterizations, baseline uniform boundary vectors (<span class="math inline">\(\mathbf{U}_M\)</span>), boundary deviation vectors (<span class="math inline">\(\boldsymbol{\delta}_M\)</span>), shifted boundary vectors (<span class="math inline">\(\mathbf{B}_M\)</span>), and resulting macropanel allocations across <span class="math inline">\(R = 70\)</span> micropanels for slow-start (<span class="math inline">\(s = -1\)</span>) and fast-start (<span class="math inline">\(s = 1\)</span>) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-vae-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table data-quarto-disable-processing="true" class="table table-striped table-condensed" style="font-size: 12px; margin-left: auto; margin-right: auto;border-bottom: 0;">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> State </th>
+   <th style="text-align:center;"> \(M\) </th>
+   <th style="text-align:center;"> \(k\) </th>
+   <th style="text-align:center;"> \(z\) </th>
+   <th style="text-align:center;"> \(\rho\) </th>
+   <th style="text-align:center;"> \(c\) </th>
+   <th style="text-align:left;"> Scenario </th>
+   <th style="text-align:left;"> Deviation vector (\(\boldsymbol{\delta}_M\)) </th>
+   <th style="text-align:left;"> Boundary vector (\(\mathbf{U}_M\) or \(\mathbf{B}_M\)) </th>
+   <th style="text-align:left;"> Micropanels per macropanel </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> Maine </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:center;"> 2/7 </td>
+   <td style="text-align:center;"> 4 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\) </td>
+   <td style="text-align:left;"> 14, 14, 14, 14, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -4, -8, -4, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)\) </td>
+   <td style="text-align:left;"> 10, 10, 18, 18, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 4, 8, 4, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_5 = (0, 18, 36, 46, 56, 70)\) </td>
+   <td style="text-align:left;"> 18, 18, 10, 10, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Alabama </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 3 </td>
+   <td style="text-align:center;"> 1/5 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_7 = (0, 10, 20, 30, 40, 50, 60, 70)\) </td>
+   <td style="text-align:left;"> 10, 10, 10, 10, 10, 10, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -2, -4, -6, -4, -2, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_7 = (0, 8, 16, 24, 36, 48, 60, 70)\) </td>
+   <td style="text-align:left;"> 8, 8, 8, 12, 12, 12, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 2, 4, 6, 4, 2, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)\) </td>
+   <td style="text-align:left;"> 12, 12, 12, 8, 8, 8, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Montana </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 4 </td>
+   <td style="text-align:center;"> 2/7 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_{10} = (0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 7, 7, 7, 7, 7, 7, 7, 7, 7, 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -2, -4, -6, -8, -6, -4, -2, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_{10} = (0, 5, 10, 15, 20, 29, 38, 47, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 5, 5, 5, 5, 9, 9, 9, 9, 7, 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 2, 4, 6, 8, 6, 4, 2, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_{10} = (0, 9, 18, 27, 36, 41, 46, 51, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 9, 9, 9, 9, 5, 5, 5, 5, 7, 7 </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Note: \(R = 70\) total micropanels across all states; \(M\) is the nominal inventory cycle length (years); \(k = R/M\) is the baseline number of micropanels per macropanel; \(z\) is the duration (years) of the initial shift and recovery phases; \(\rho\) is the proportion of micropanels shifted per year during those phases; and \(c = \rho k\) is the integer shift in micropanels per macropanel. Baseline rows (\(s = 0\)) reflect the unshifted uniform design where \(\boldsymbol{\delta}_M = \mathbf{0}\) and \(\mathbf{B}_M = \mathbf{U}_M\).</td></tr></tfoot>
+</table>
+</div>
+</div>
+</figure>
+</div></div>
+</div></div>
 <p>Demonstrative examples of the construction of <span class="math inline">\(\mathbf{U}_M\)</span>, <span class="math inline">\(\boldsymbol{\delta}_M\)</span>, <span class="math inline">\(\mathbf{B}_M\)</span>, and the use of <span class="math inline">\(f_*(r)\)</span> can be found in <span class="citation" data-cites="sec-supp-mat">@sec-supp-mat</span>.</p>
-<p><span style="color: red;">I think the idea of a baseline vector and a deviation vector is useful for generalization, but the way this is written doesn’t give the analyst any useful instructions for application. Should the deviation vector maybe be expressed in terms of proportions of micropanels to hold back or push forward?</span></p>
 </section>
 </section>
      </main>

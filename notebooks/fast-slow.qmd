@@ -15,7 +15,7 @@ in the first $z$ macropanels in $\mathcal{P}_M$.
 Then, a budgetary and/or workforce recovery occurs, enabling a planned 
 increase of field visitation by the same fixed proportion of micropanels per macropanel 
 in the subsequent $z$ macropanels. Finally, work capacity stabilizes, 
-and the $k$ micropanels in one or more of the final macropanels $P_M$ in $\mathcal{P}_M$ 
+and the $k$ micropanels in zero, one, or more of the final macropanels $P_M$ in $\mathcal{P}_M$ 
 retain their original assignments (i.e., the inventory cycle is "back on schedule"). 
 
 ##### Fast Start
@@ -39,7 +39,7 @@ micropanels for slow and fast start VAE purposes,
 the micropanels will no longer evenly partition the macropanels
 throughout $\mathcal{P}_M$. Therefore, it is
 convenient to extend our notation to represent a newly constituted cycle
-$\mathcal{P}_{M^*}$ following repositioning of micropanels (i.e., to represent 
+$\mathcal{P}^*_M$ following repositioning of micropanels (i.e., to represent 
 a particular slow or fast start VAE regimen across 
 any value of $M \in \{5, 7, 10, 14\}$).
 
@@ -47,7 +47,7 @@ Let $\mathbf{U}_M$ be the baseline uniform boundary sequence vector of length $M
 where the elements are determined by the constant step-size $k = \frac{R}{M}$:
 
 $$\mathbf{U}_M = (u_0, u_1, \dots, u_M)$$
-where $u_0$ represents an initial boundary index and the subsequent $M$ 
+where $u_0 = 0$ represents an initial boundary index and the subsequent $M$ 
 values $u_m = m \cdot k$ represent the upper
 micropanel boundaries $r$ of each macropanel under the original annualized FIA sample design. 
 
@@ -57,7 +57,7 @@ $\boldsymbol{\delta}_M$ of length $M+1$ as:
 
 $$\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)$$
 In practice, it's convenient to prescribe a slow or fast start scenario with respect to 
-the extent of the sampling intensity modification in each macropanel, so 
+the magnitude of the sampling intensity modification in each macropanel, so 
 let $\rho \in (0, 1)$ be the proportion of micropanels per macropanel shifted 
 during the disruption and recovery phases, such that the integer number of shifted 
 micropanels per macropanel is $c = \rho \cdot k$, where the constraint $c \leq k - 1$  
@@ -66,20 +66,22 @@ ensures every macropanel retains at least one micropanel.
 As described above, let $z \in \{1, \dots, \lfloor M/2 \rfloor\}$ be the number of macropanels to which 
 both the initial shift associated with a sampling intensity reduction (or increase, under
 fast start) and the subsequent shift associated with a sampling intensity increase
-(or reduction, under fast start) will apply. Finally, define $s \in \{-1, 1\}$ to 
+(or reduction, under fast start) will apply. The floor function $\lfloor x \rfloor$ 
+returns the greatest integer less than or equal to $x$, and effectively caps the extent
+of both shift periods at half the cycle length. Finally, define $s \in \{-1, 1\}$ to 
 be a scenario direction indicator, where $s = -1$ denotes a 
 slow start (sampling intensity reduced in the first $z$ macropanels) and 
 $s = 1$ denotes a fast start (sampling intensity increased in the first $z$ macropanels).
 
-In principle, under more complex slow and fast start scenarios, $\rho$, $z$, 
-and $c$ could all vary within a particular regimen, and $s$ could toggle from positive 
+In principle, under more complex slow and fast start scenarios, $\rho$, $c$, 
+and $z$ could all vary within a particular regimen, and $s$ could toggle from positive 
 to negative more than once (indicating finer undulations in field resource 
 availability over the macropanels in the cycle).
 In the present study, however, we only consider fixed values of these variables for each state,
 and further require that $2z \leq M$ so that each cycle finishes on schedule.
 
 Each element of $\boldsymbol{\delta}_M$ can now be 
-written directly as a function of $m$, $z$, $c$, and $s$:
+obtained as a function of $m$, $z$, $c$, and $s$:
 
 $$\delta_m = \begin{cases} 0, & m = 0 \\ s \cdot m \cdot c, & 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, & z < m \leq 2z \\ 0, & 2z < m \leq M \end{cases}$$
 
@@ -91,7 +93,7 @@ $\mathbf{B}_M$ ultimately takes the form
 
 $$\mathbf{B}_M = (b_0, b_1, \ldots,b_M),$$
 
-where the $M+1$ elements therein represent an intitial index $b_0$ followed by the $M$ new upper 
+where the $M+1$ elements therein represent an initial index $b_0 = 0$ followed by the $M$ new upper 
 micropanel boundaries; i.e., the values of $r$ associated with the last micropanel 
 in each of the newly reconstituted macropanels.
 
@@ -100,16 +102,16 @@ an $M + 1$ vector of $0$'s, and
 $\mathbf{B}_M$ is therefore simply the baseline boundary vector $\mathbf{U}_M$ 
 under the originally prescribed distribution of micropanels across macropanels.
 
-Each modified macropanel $P_{m^*} \in \mathcal{P}_{M^*}$ for $m^* = 1,\ldots, M$ 
+Each modified macropanel $P^*_m \in \mathcal{P}^*_M$ for $m = 1,\ldots, M$ 
 can then be constructed by obtaining indices for micropanels from between adjacent 
 elements of $\mathbf{B}_M$ via
 
-$$P_{m^*} = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.$$
+$$P^*_m = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.$$
 
 ##### Modified Macropanel Lookup Function
 Because the distributions of micropanels across macropanels are no longer uniform
 under these shifted configurations, the scalar ceiling function cannot be used to 
-determine the new macropanel assignment $m^*$ of a micropanel $r$.  
+determine the new macropanel assignment $m$ of a micropanel $r$.  
 
 However, such a function is still useful to describe and implement the slow start 
 and fast start VAE scenarios. We can define a modified macropanel lookup function 
@@ -120,19 +122,7 @@ $1$ if the enclosed condition is true, and $0$ if false):
 
 $$f_*(r) = 1 + \sum_{m=1}^{M-1} [r > b_m]$$
 
-The baseline vectors $U_M$ for $M = 5, 7$ and $10$ in ME, AL, and MT are, 
-respectively, 
-
-$$U_5 = (0,14,28,42,56,70)$$ 
-$$U_7 = (0,10,20,30,40,50,60,70)$$ 
-and 
-
-$$U_{10} = (0,7,14,21,28,35,42,49,56,63,70).$$
+{{< include /notebooks/_slow_fast_table.qmd >}}
 
 Demonstrative examples of the construction of $\mathbf{U}_M$, $\boldsymbol{\delta}_M$,
 $\mathbf{B}_M$, and the use of $f_*(r)$ can be found in @sec-supp-mat.
-
-[I think the idea of a baseline vector and a deviation vector is useful for 
-generalization, but the way this is written doesn't give the analyst any 
-useful instructions for application. Should the deviation vector maybe
-be expressed in terms of proportions of micropanels to hold back or push forward?]{style="color: red;"}

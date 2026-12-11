@@ -81,12 +81,17 @@ div.csl-indent {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -126,10 +131,10 @@ window.Quarto = {
 <meta name="citation_author" content="Bryce Frank">
 <meta name="citation_author" content="KaDonna Randolph">
 <meta name="citation_author" content="Jim Westfall">
-<meta name="citation_publication_date" content="2026-11-30">
-<meta name="citation_cover_date" content="2026-11-30">
+<meta name="citation_publication_date" content="2026-12-11">
+<meta name="citation_cover_date" content="2026-12-11">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-11-30">
+<meta name="citation_online_date" content="2026-12-11">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="Forest Ecology and Management">
 <meta name="citation_reference" content="citation_title=A spatial and temporal assessment of nonresponse in the national forest inventory of the US; citation_author=James A Westfall; citation_author=Todd A Schroeder; citation_author=Joseph M McCollum; citation_author=Paul L Patterson; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_issue=8; citation_volume=194; citation_firstpage=530; citation_journal_title=Environmental Monitoring and Assessment; citation_publisher=Springer;">
@@ -138,9 +143,11 @@ window.Quarto = {
 <meta name="citation_reference" content="citation_title=Inventory measurement rates lag in wilderness areas across the western USA; citation_author=David LR Affleck; citation_author=George C Gaines III; citation_author=Cici Conroy; citation_author=Gianna Santino; citation_author=Andrew J Larson; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_issue=1; citation_volume=72; citation_firstpage=95; citation_lastpage=102; citation_journal_title=Forest Science; citation_publisher=Springer;">
 <meta name="citation_reference" content="citation_title=The enhanced forest inventory and analysis program–national sampling design and estimation procedures; citation_author=William A Bechtold; citation_author=Paul L Patterson; citation_publication_date=2005; citation_cover_date=2005; citation_year=2005;">
 <meta name="citation_reference" content="citation_title=Sampling and estimation documentation for the enhanced forest inventory and analysis program: 2022; citation_author=James A Westfall; citation_author=John W Coulston; citation_author=Gretchen G Moisen; citation_author=H-E Andersen; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_volume=207; citation_firstpage=1; citation_lastpage=129; citation_journal_title=Gen. Tech. Rep. NRS-GTR-207. Madison, WI: US Department of Agriculture, Forest Service, Northern Research Station. 129 p.;">
+<meta name="citation_reference" content="citation_title=Model assisted survey sampling; citation_author=Carl-Erik Särndal; citation_author=Bengt Swensson; citation_author=Jan Wretman; citation_publication_date=2003; citation_cover_date=2003; citation_year=2003;">
 <meta name="citation_reference" content="citation_title=Estimation in surveys with nonresponse; citation_author=Carl-Erik Särndal; citation_author=Sixten Lundström; citation_publication_date=2005; citation_cover_date=2005; citation_year=2005;">
 <meta name="citation_reference" content="citation_title=Elevated FIA nonresponse rates in wilderness: Investigating barriers and potential solutions; citation_author=Cici Conroy; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_publisher=University of Montana;">
 <meta name="citation_reference" content="citation_title=Corona virus pandemic: Implication on biodiversity conservation; citation_author=Oluseun A Akinsorotan; citation_author=Oluwatobi E Olaniyi; citation_author=Ayomide A Adeyemi; citation_author=Adeola H Olasunkanmi; citation_publication_date=2021; citation_cover_date=2021; citation_year=2021; citation_volume=3; citation_firstpage=635529; citation_journal_title=Frontiers in Water; citation_publisher=Frontiers Media SA;">
+<meta name="citation_reference" content="citation_title=Poststratification for increasing precision in forest inventory and analysis estimates in the rocky mountain states; citation_author=Elizabeth Freeman; citation_author=Jennifer Bakken; citation_author=Gretchen Moisen; citation_author=Chris Toney; citation_author=Mark DD Nelson; citation_author=Paul L Patterson; citation_publication_date=2024; citation_cover_date=2024; citation_year=2024; citation_volume=102; citation_journal_title=Res. Note RMRS-RN-102. Fort Collins, CO: US Department of Agriculture, Forest Service, Rocky Mountain Research Station. 121 p. https://doi. org/10.2737/RMRS-RN-102.;">
 </head>
 
 <body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -237,18 +244,31 @@ window.Quarto = {
   <li><a href="#study-area" id="toc-study-area" class="nav-link" data-scroll-target="#study-area"><span class="header-section-number">2.1</span> Study Area</a></li>
   <li><a href="#sample-locations-micropanels-and-macropanels" id="toc-sample-locations-micropanels-and-macropanels" class="nav-link" data-scroll-target="#sample-locations-micropanels-and-macropanels"><span class="header-section-number">2.2</span> Sample locations, micropanels, and macropanels</a></li>
   <li><a href="#vae-scenarios" id="toc-vae-scenarios" class="nav-link" data-scroll-target="#vae-scenarios"><span class="header-section-number">2.3</span> VAE Scenarios</a></li>
-  <li><a href="#fia-data" id="toc-fia-data" class="nav-link" data-scroll-target="#fia-data"><span class="header-section-number">2.4</span> FIA Data</a></li>
+  <li><a href="#dropped-micropanels" id="toc-dropped-micropanels" class="nav-link" data-scroll-target="#dropped-micropanels"><span class="header-section-number">2.4</span> Dropped Micropanels</a></li>
+  <li><a href="#fia-data" id="toc-fia-data" class="nav-link" data-scroll-target="#fia-data"><span class="header-section-number">2.5</span> FIA Data</a></li>
   </ul></li>
-  <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">3</span> Results</a></li>
-  <li><a href="#sec-discussion" id="toc-sec-discussion" class="nav-link" data-scroll-target="#sec-discussion"><span class="header-section-number">4</span> Discussion</a></li>
-  <li><a href="#sec-conclusion" id="toc-sec-conclusion" class="nav-link" data-scroll-target="#sec-conclusion"><span class="header-section-number">5</span> Conclusion</a></li>
+  <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">3</span> Results</a>
+  <ul class="collapse">
+  <li><a href="#maybe-some-stuff-here" id="toc-maybe-some-stuff-here" class="nav-link" data-scroll-target="#maybe-some-stuff-here"><span class="header-section-number">3.1</span> Maybe some stuff here</a></li>
+  <li><a href="#slow-and-fast-start" id="toc-slow-and-fast-start" class="nav-link" data-scroll-target="#slow-and-fast-start"><span class="header-section-number">3.2</span> Slow and Fast Start</a></li>
+  <li><a href="#shortened-and-extended-cycle-length" id="toc-shortened-and-extended-cycle-length" class="nav-link" data-scroll-target="#shortened-and-extended-cycle-length"><span class="header-section-number">3.3</span> Shortened and Extended Cycle Length</a></li>
+  <li><a href="#dropped-micropanels-1" id="toc-dropped-micropanels-1" class="nav-link" data-scroll-target="#dropped-micropanels-1"><span class="header-section-number">3.4</span> Dropped Micropanels</a></li>
+  </ul></li>
+  <li><a href="#sec-discussion" id="toc-sec-discussion" class="nav-link" data-scroll-target="#sec-discussion"><span class="header-section-number">4</span> Discussion</a>
+  <ul class="collapse">
+  <li><a href="#what-should-the-discussion-contain" id="toc-what-should-the-discussion-contain" class="nav-link" data-scroll-target="#what-should-the-discussion-contain"><span class="header-section-number">4.1</span> What should the discussion contain?</a></li>
+  </ul></li>
+  <li><a href="#sec-conclusion" id="toc-sec-conclusion" class="nav-link" data-scroll-target="#sec-conclusion"><span class="header-section-number">5</span> Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#what-should-the-conclusion-contain" id="toc-what-should-the-conclusion-contain" class="nav-link" data-scroll-target="#what-should-the-conclusion-contain"><span class="header-section-number">5.1</span> What should the conclusion contain?</a></li>
+  </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#sec-supp-mat" id="toc-sec-supp-mat" class="nav-link" data-scroll-target="#sec-supp-mat"><span class="header-section-number">6</span> Supplementary Materials</a>
   <ul class="collapse">
   <li><a href="#appendix-a-examples" id="toc-appendix-a-examples" class="nav-link" data-scroll-target="#appendix-a-examples"><span class="header-section-number">6.1</span> Appendix A: Examples</a></li>
   </ul></li>
   </ul>
-<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="notebooks/supplementary_materials-preview.html"><i class="bi bi-journal-code"></i>Appendix A: Examples</a></li><li><a href="notebooks/dropped-p70s-preview.html"><i class="bi bi-journal-code"></i>Dropped Micropanels</a></li><li><a href="notebooks/extend-shorten-preview.html"><i class="bi bi-journal-code"></i>Extended and Shortened Cycle Lengths</a></li><li><a href="notebooks/measurements_and_growth-preview.html"><i class="bi bi-journal-code"></i>FIA Data</a></li><li><a href="notebooks/initial-notation-preview.html"><i class="bi bi-journal-code"></i>Sample locations, micropanels, and macropanels</a></li><li><a href="notebooks/fast-slow-preview.html"><i class="bi bi-journal-code"></i>Slow Start and Fast Start Scenarios</a></li></ul></div></nav>
+<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="notebooks/supplementary_materials_old-preview.html"><i class="bi bi-journal-code"></i>Appendix A: Examples</a></li><li><a href="notebooks/supplementary_materials-preview.html"><i class="bi bi-journal-code"></i>Appendix A: Examples</a></li><li><a href="notebooks/dropped-p70s-preview.html"><i class="bi bi-journal-code"></i>Dropped Micropanels</a></li><li><a href="notebooks/extend-shorten-preview.html"><i class="bi bi-journal-code"></i>Extended and Shortened Cycle Lengths</a></li><li><a href="notebooks/measurements_and_growth-preview.html"><i class="bi bi-journal-code"></i>FIA Data</a></li><li><a href="notebooks/results-preview.html"><i class="bi bi-journal-code"></i>Maybe some stuff here</a></li><li><a href="notebooks/initial-notation-preview.html"><i class="bi bi-journal-code"></i>Sample locations, micropanels, and macropanels</a></li><li><a href="notebooks/fast-slow-preview.html"><i class="bi bi-journal-code"></i>Slow Start and Fast Start Scenarios</a></li><li><a href="notebooks/conclusion-preview.html"><i class="bi bi-journal-code"></i>What should the conclusion contain?</a></li><li><a href="notebooks/discussion-preview.html"><i class="bi bi-journal-code"></i>What should the discussion contain?</a></li></ul></div></nav>
 </div>
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
@@ -266,7 +286,7 @@ window.Quarto = {
 <p>The USFS Forest Inventory and Analysis (FIA) Program surveys and analyzes the forests of the United States through a nationwide network of permanent sample locations. These plot locations are distributed across all lands with a spatial sampling intensity of about 1 location per 2400 ha according to an unaligned, quasi-systematic equal probability sample design. This design is spatially dispersed with deviation from a regular grid to avoid alignment of sample locations with periodic population features. Statistical inference on forest population status and change parameters is enabled by measurements of forest vegetation traits made at these locations by field crews.</p>
 <p>Historically, FIA sample locations in each state were visited periodically as time, budgets, and workforce capacity allowed. This approach offered logistical flexibility but complicated analysis and reporting timelines. In the early 2000’s the program shifted from periodic to annual inventory protocols calling for approximately equal numbers of plot measurements each year on schedules intended to be fixed and consistent within states. Under this annual inventory, each plot location in a state is assigned to one of a set of panels, and all plot locations assigned to a panel are designated for measurement in the same year. The panels in a state together comprise an inventory cycle, and inventory cycles range in length from 5 or 7 years in the eastern US to 10 years in the west. Once the final panel in an inventory cycle is complete, remeasurements at sample locations in the first panel begin the following year. For more information regarding the FIA sample design see <span class="citation" data-cites="gb1 gb2">(<a href="#ref-gb1" role="doc-biblioref">Bechtold and Patterson 2005</a>; <a href="#ref-gb2" role="doc-biblioref">Westfall, Coulston, et al. 2022, chap. 2</a>)</span>.</p>
 <p>In general, FIA requires that a panel be complete before the associated tabular data are pushed to its public-facing databases, which the program endeavors to do within 1 year of panel completion. Similarly, FIA requires a complete inventory cycle within a state to publish official state-scale estimates of forest parameters in fulfillment of Congressional reporting obligations. In practice, however, adherence to the annual design described above has proven very challenging or impossible for the FIA Program. Instead, delayed and skipped field measurements cause unintentional lengthening of inventory cycles and/or survey nonresponse <span class="citation" data-cites="sarndal_nonresponse">(see, e.g., <a href="#ref-sarndal_nonresponse" role="doc-biblioref">Särndal and Lundström 2005</a>)</span>, at rates that vary regionally and over time.</p>
-<p>The underlying causes of delayed and skipped field measurements are varied, and can be chronic (e.g., denied access to private lands <span class="citation" data-cites="westfall2022spatial">(<a href="#ref-westfall2022spatial" role="doc-biblioref">Westfall, Schroeder, et al. 2022</a>)</span>, logistical or administrative challenges in remote regions <span class="citation" data-cites="affleck2026inventory">(<a href="#ref-affleck2026inventory" role="doc-biblioref">Affleck et al. 2026</a>)</span>, persistent workforce and budgetary constraints <span class="citation" data-cites="conroy_thesis">(<a href="#ref-conroy_thesis" role="doc-biblioref">Conroy 2026</a>)</span>) or can result from discrete events (e.g., the COVID19 pandemic <span class="citation" data-cites="covid">(<a href="#ref-covid" role="doc-biblioref">Akinsorotan et al. 2021</a>)</span>). Late measurements of temporally dynamic variables can induce a “time lag” bias in point estimates when the time component of the estimand is not adjusted accordkingly. Further, survey nonresponse can introduce nonresponse bias to estimates of population parameters when response propensity is correlated with the attribute of interest. Better understanding of patterns in late and skipped measurements <span class="citation" data-cites="conroy_thesis">(<a href="#ref-conroy_thesis" role="doc-biblioref">Conroy 2026</a>)</span>, and the investigation of new sampling and estimation techniques to ameliorate the statistical consequences of nonresponse <span class="citation" data-cites="westfall2022estimation westfall2026double">(<a href="#ref-westfall2022estimation" role="doc-biblioref">Westfall 2022</a>; <a href="#ref-westfall2026double" role="doc-biblioref">Westfall and Patterson 2026</a>)</span> are active research topics, but beyond the scope of the present study.</p>
+<p>The underlying causes of delayed and skipped field measurements are varied, and can be chronic (e.g., denied access to private lands <span class="citation" data-cites="westfall2022spatial">(<a href="#ref-westfall2022spatial" role="doc-biblioref">Westfall, Schroeder, et al. 2022</a>)</span>, logistical or administrative challenges in remote regions <span class="citation" data-cites="affleck2026inventory">(<a href="#ref-affleck2026inventory" role="doc-biblioref">Affleck et al. 2026</a>)</span>, persistent workforce and budgetary constraints <span class="citation" data-cites="conroy_thesis">(<a href="#ref-conroy_thesis" role="doc-biblioref">Conroy 2026</a>)</span>) or can result from discrete events (e.g., the COVID19 pandemic <span class="citation" data-cites="covid">(<a href="#ref-covid" role="doc-biblioref">Akinsorotan et al. 2021</a>)</span>). Late measurements of temporally dynamic variables can induce a “time lag” bias in point estimates when the time component of the estimand is not adjusted accordingly. Further, survey nonresponse can introduce nonresponse bias to estimates of population parameters when response propensity is correlated with the attribute of interest. Better understanding of patterns in late and skipped measurements <span class="citation" data-cites="conroy_thesis">(<a href="#ref-conroy_thesis" role="doc-biblioref">Conroy 2026</a>)</span>, and the investigation of new sampling and estimation techniques to ameliorate the statistical consequences of nonresponse <span class="citation" data-cites="westfall2022estimation westfall2026double">(<a href="#ref-westfall2022estimation" role="doc-biblioref">Westfall 2022</a>; <a href="#ref-westfall2026double" role="doc-biblioref">Westfall and Patterson 2026</a>)</span> are active research topics, but beyond the scope of the present study.</p>
 <p>Of immediate practical concern for FIA and its external partners are the strain on field staff and delays to tabular data publication that result from delayed field measurements. Methods have been proposed to control the measurement delay process by disaggregating FIA’s annual panel structure into subpanels while still preserving the spatial dispersion of the FIA sample network within field season years. Disaggregation of panels into subpanels enables intentional alignment of workloads with anticipated data acquisition workforce capacity in each field season year through the application of variable annual field sampling effort within individual states.</p>
 <p>Though the logistical advantages of variable annual effort (VAE) are profound (i.e., it can help ensure the long-term viability of the inventory in the context of funding and staffing volatility), the statistical consequences of the redistribution of partial panels within inventory cycles, and of extended and variable inventory cycle lengths, are unknown across states and epochs. In particular, a need exists to understand and communicate to stakeholders how adoption of VAE protocols may influence the statistical properties of forest parameter estimates published by FIA in fulfillment of Congressional reporting imperatives.</p>
 <p>Therefore, our research objectives in this study are to:</p>
@@ -281,7 +301,7 @@ window.Quarto = {
 <section id="study-area" class="level3" data-number="2.1">
 <h3 data-number="2.1" class="anchored" data-anchor-id="study-area"><span class="header-section-number">2.1</span> Study Area</h3>
 <p>To achieve an adequately comprehensive assessment of the anticipated statistical consequences of our simulated VAE scenarios, we focused this study on three US states (Maine, Alabama, and Montana) distinct with respect to i) the national FIA Program’s underlying regional structure; ii) their nominally prescribed FIA inventory cycle lengths; and iii) the extant range of forest types and conditions, levels of primary productivity, and ecological disturbance regimes across CONUS.</p>
-<p>The Northern Research Station (NRS) FIA state of ME is under an operational 5-year inventory cycle. The Southern Research Station (SRS) FIA state of AL is under an operational 7-year inventory cycle. The Rocky Mountain Research Station (RMRS) FIA state of MT is on an operational 10-year inventory cycle. <span style="color:red;">Add some stuff about ecoprovinces in each state?</span></p>
+<p>The Northern Research Station (NRS) FIA state of ME is under an operational 5-year inventory cycle. The Southern Research Station (SRS) FIA state of AL is under an operational 7-year inventory cycle. The Rocky Mountain Research Station (RMRS) FIA state of MT is on an operational 10-year inventory cycle. <span style="color:red;">Add some stuff about ecoprovinces in each state? Other stuff?</span></p>
 <!-- ---
 title: "initial-notation" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
@@ -345,7 +365,7 @@ title: "fast-slow" (commenting out title to keep it from replacing main title wh
 <section id="slow-start" class="level5" data-number="2.3.1.1">
 <h5 data-number="2.3.1.1" class="anchored" data-anchor-id="slow-start"><span class="header-section-number">2.3.1.1</span> Slow Start</h5>
 <p>In the context of FIA, the “slow start” scenarios we simulated are intended to represent a budgetary or workforce shortfall in the first <span class="math inline">\(z\)</span> years early in an inventory cycle, necessitating a planned reduction of field visitation by a fixed proportion of micropanels per macropanel in the first <span class="math inline">\(z\)</span> macropanels in <span class="math inline">\(\mathcal{P}_M\)</span>.</p>
-<p>Then, a budgetary and/or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in one or more of the final macropanels <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., the inventory cycle is “back on schedule”).</p>
+<p>Then, a budgetary and/or workforce recovery occurs, enabling a planned increase of field visitation by the same fixed proportion of micropanels per macropanel in the subsequent <span class="math inline">\(z\)</span> macropanels. Finally, work capacity stabilizes, and the <span class="math inline">\(k\)</span> micropanels in zero, one, or more of the final macropanels <span class="math inline">\(P_M\)</span> in <span class="math inline">\(\mathcal{P}_M\)</span> retain their original assignments (i.e., the inventory cycle is “back on schedule”).</p>
 </section>
 <section id="fast-start" class="level5" data-number="2.3.1.2">
 <h5 data-number="2.3.1.2" class="anchored" data-anchor-id="fast-start"><span class="header-section-number">2.3.1.2</span> Fast Start</h5>
@@ -354,34 +374,171 @@ title: "fast-slow" (commenting out title to keep it from replacing main title wh
 </section>
 <section id="generalizing-shifted-macropanel-boundaries" class="level5" data-number="2.3.1.3">
 <h5 data-number="2.3.1.3" class="anchored" data-anchor-id="generalizing-shifted-macropanel-boundaries"><span class="header-section-number">2.3.1.3</span> Generalizing Shifted Macropanel Boundaries</h5>
-<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for slow and fast start VAE purposes, the micropanels will no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent a newly constituted cycle <span class="math inline">\(\mathcal{P}_{M^*}\)</span> following repositioning of micropanels (i.e., to represent a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
+<p>If we preserve <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, but modify the original macropanel assignments of some micropanels for slow and fast start VAE purposes, the micropanels will no longer evenly partition the macropanels throughout <span class="math inline">\(\mathcal{P}_M\)</span>. Therefore, it is convenient to extend our notation to represent a newly constituted cycle <span class="math inline">\(\mathcal{P}^*_M\)</span> following repositioning of micropanels (i.e., to represent a particular slow or fast start VAE regimen across any value of <span class="math inline">\(M \in \{5, 7, 10, 14\}\)</span>).</p>
 <p>Let <span class="math inline">\(\mathbf{U}_M\)</span> be the baseline uniform boundary sequence vector of length <span class="math inline">\(M+1\)</span>, where the elements are determined by the constant step-size <span class="math inline">\(k = \frac{R}{M}\)</span>:</p>
-<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\]</span> where <span class="math inline">\(u_0\)</span> represents an initial boundary index and the subsequent <span class="math inline">\(M\)</span> values <span class="math inline">\(u_m = m \cdot k\)</span> represent the upper micropanel boundaries <span class="math inline">\(r\)</span> of each macropanel under the original annualized FIA sample design.</p>
+<p><span class="math display">\[\mathbf{U}_M = (u_0, u_1, \dots, u_M)\]</span> where <span class="math inline">\(u_0 = 0\)</span> represents an initial boundary index and the subsequent <span class="math inline">\(M\)</span> values <span class="math inline">\(u_m = m \cdot k\)</span> represent the upper micropanel boundaries <span class="math inline">\(r\)</span> of each macropanel under the original annualized FIA sample design.</p>
 <p>To then specify a slow or fast start regimen that can be applied arbitrarily for any value of <span class="math inline">\(M\)</span>, we further define the cumulative boundary deviation vector <span class="math inline">\(\boldsymbol{\delta}_M\)</span> of length <span class="math inline">\(M+1\)</span> as:</p>
-<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span> In practice, it’s convenient to prescribe a slow or fast start scenario with respect to the extent of the sampling intensity modification in each macropanel, so let <span class="math inline">\(\rho \in (0, 1)\)</span> be the proportion of micropanels per macropanel shifted during the disruption and recovery phases, such that the integer number of shifted micropanels per macropanel is <span class="math inline">\(c = \rho \cdot k\)</span>, where the constraint <span class="math inline">\(c \leq k - 1\)</span><br>
+<p><span class="math display">\[\boldsymbol{\delta}_M = (\delta_0, \delta_1, \ldots, \delta_M)\]</span> In practice, it’s convenient to prescribe a slow or fast start scenario with respect to the magnitude of the sampling intensity modification in each macropanel, so let <span class="math inline">\(\rho \in (0, 1)\)</span> be the proportion of micropanels per macropanel shifted during the disruption and recovery phases, such that the integer number of shifted micropanels per macropanel is <span class="math inline">\(c = \rho \cdot k\)</span>, where the constraint <span class="math inline">\(c \leq k - 1\)</span><br>
 ensures every macropanel retains at least one micropanel.</p>
-<p>As described above, let <span class="math inline">\(z \in \{1, \dots, \lfloor M/2 \rfloor\}\)</span> be the number of macropanels to which both the initial shift associated with a sampling intensity reduction (or increase, under fast start) and the subsequent shift associated with a sampling intensity increase (or reduction, under fast start) will apply. Finally, define <span class="math inline">\(s \in \{-1, 1\}\)</span> to be a scenario direction indicator, where <span class="math inline">\(s = -1\)</span> denotes a slow start (sampling intensity reduced in the first <span class="math inline">\(z\)</span> macropanels) and <span class="math inline">\(s = 1\)</span> denotes a fast start (sampling intensity increased in the first <span class="math inline">\(z\)</span> macropanels).</p>
-<p>In principle, under more complex slow and fast start scenarios, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(z\)</span>, and <span class="math inline">\(c\)</span> could all vary within a particular regimen, and <span class="math inline">\(s\)</span> could toggle from positive to negative more than once (indicating finer undulations in field resource availability over the macropanels in the cycle). In the present study, however, we only consider fixed values of these variables for each state, and further require that <span class="math inline">\(2z \leq M\)</span> so that each cycle finishes on schedule.</p>
-<p>Each element of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> can now be written directly as a function of <span class="math inline">\(m\)</span>, <span class="math inline">\(z\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(s\)</span>:</p>
+<p>As described above, let <span class="math inline">\(z \in \{1, \dots, \lfloor M/2 \rfloor\}\)</span> be the number of macropanels to which both the initial shift associated with a sampling intensity reduction (or increase, under fast start) and the subsequent shift associated with a sampling intensity increase (or reduction, under fast start) will apply. The floor function <span class="math inline">\(\lfloor x \rfloor\)</span> returns the greatest integer less than or equal to <span class="math inline">\(x\)</span>, and effectively caps the extent of both shift periods at half the cycle length. Finally, define <span class="math inline">\(s \in \{-1, 1\}\)</span> to be a scenario direction indicator, where <span class="math inline">\(s = -1\)</span> denotes a slow start (sampling intensity reduced in the first <span class="math inline">\(z\)</span> macropanels) and <span class="math inline">\(s = 1\)</span> denotes a fast start (sampling intensity increased in the first <span class="math inline">\(z\)</span> macropanels).</p>
+<p>In principle, under more complex slow and fast start scenarios, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(z\)</span> could all vary within a particular regimen, and <span class="math inline">\(s\)</span> could toggle from positive to negative more than once (indicating finer undulations in field resource availability over the macropanels in the cycle). In the present study, however, we only consider fixed values of these variables for each state, and further require that <span class="math inline">\(2z \leq M\)</span> so that each cycle finishes on schedule.</p>
+<p>Each element of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> can now be obtained as a function of <span class="math inline">\(m\)</span>, <span class="math inline">\(z\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(s\)</span>:</p>
 <p><span class="math display">\[\delta_m = \begin{cases} 0, &amp; m = 0 \\ s \cdot m \cdot c, &amp; 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, &amp; z &lt; m \leq 2z \\ 0, &amp; 2z &lt; m \leq M \end{cases}\]</span></p>
 <p>The shifted boundary sequence vector <span class="math inline">\(\mathbf{B}_M\)</span> can then be obtained by summing the baseline boundary vector and the boundary deviation vector:</p>
 <p><span class="math display">\[\mathbf{B}_M = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).\]</span> <span class="math inline">\(\mathbf{B}_M\)</span> ultimately takes the form</p>
 <p><span class="math display">\[\mathbf{B}_M = (b_0, b_1, \ldots,b_M),\]</span></p>
-<p>where the <span class="math inline">\(M+1\)</span> elements therein represent an intitial index <span class="math inline">\(b_0\)</span> followed by the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last micropanel in each of the newly reconstituted macropanels.</p>
+<p>where the <span class="math inline">\(M+1\)</span> elements therein represent an initial index <span class="math inline">\(b_0 = 0\)</span> followed by the <span class="math inline">\(M\)</span> new upper micropanel boundaries; i.e., the values of <span class="math inline">\(r\)</span> associated with the last micropanel in each of the newly reconstituted macropanels.</p>
 <p>If the originally prescribed boundaries are unshifted, <span class="math inline">\(\boldsymbol{\delta}_M\)</span> is an <span class="math inline">\(M + 1\)</span> vector of <span class="math inline">\(0\)</span>’s, and <span class="math inline">\(\mathbf{B}_M\)</span> is therefore simply the baseline boundary vector <span class="math inline">\(\mathbf{U}_M\)</span> under the originally prescribed distribution of micropanels across macropanels.</p>
-<p>Each modified macropanel <span class="math inline">\(P_{m^*} \in \mathcal{P}_{M^*}\)</span> for <span class="math inline">\(m^* = 1,\ldots, M\)</span> can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}_M\)</span> via</p>
-<p><span class="math display">\[P_{m^*} = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
+<p>Each modified macropanel <span class="math inline">\(P^*_m \in \mathcal{P}^*_M\)</span> for <span class="math inline">\(m = 1,\ldots, M\)</span> can then be constructed by obtaining indices for micropanels from between adjacent elements of <span class="math inline">\(\mathbf{B}_M\)</span> via</p>
+<p><span class="math display">\[P^*_m = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.\]</span></p>
 </section>
 <section id="modified-macropanel-lookup-function" class="level5" data-number="2.3.1.4">
 <h5 data-number="2.3.1.4" class="anchored" data-anchor-id="modified-macropanel-lookup-function"><span class="header-section-number">2.3.1.4</span> Modified Macropanel Lookup Function</h5>
-<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine the new macropanel assignment <span class="math inline">\(m^*\)</span> of a micropanel <span class="math inline">\(r\)</span>.</p>
+<p>Because the distributions of micropanels across macropanels are no longer uniform under these shifted configurations, the scalar ceiling function cannot be used to determine the new macropanel assignment <span class="math inline">\(m\)</span> of a micropanel <span class="math inline">\(r\)</span>.</p>
 <p>However, such a function is still useful to describe and implement the slow start and fast start VAE scenarios. We can define a modified macropanel lookup function <span class="math inline">\(f_*(r)\)</span> that counts the number of upper bounds <span class="math inline">\(b_m\)</span> from the sequence <span class="math inline">\(\mathbf{B}_M\)</span> that are strictly less than <span class="math inline">\(r\)</span>, and then offsets the result by 1. Using bracket notation (where the brackets evaluate to <span class="math inline">\(1\)</span> if the enclosed condition is true, and <span class="math inline">\(0\)</span> if false):</p>
 <p><span class="math display">\[f_*(r) = 1 + \sum_{m=1}^{M-1} [r &gt; b_m]\]</span></p>
-<p>The baseline vectors <span class="math inline">\(U_M\)</span> for <span class="math inline">\(M = 5, 7\)</span> and <span class="math inline">\(10\)</span> in ME, AL, and MT are, respectively,</p>
-<p><span class="math display">\[U_5 = (0,14,28,42,56,70)\]</span> <span class="math display">\[U_7 = (0,10,20,30,40,50,60,70)\]</span> and</p>
-<p><span class="math display">\[U_{10} = (0,7,14,21,28,35,42,49,56,63,70).\]</span></p>
+<div class="cell">
+<div id="tbl-vae-scenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vae-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Parameterizations, baseline uniform boundary vectors (<span class="math inline">\(\mathbf{U}_M\)</span>), boundary deviation vectors (<span class="math inline">\(\boldsymbol{\delta}_M\)</span>), shifted boundary vectors (<span class="math inline">\(\mathbf{B}_M\)</span>), and resulting macropanel allocations across <span class="math inline">\(R = 70\)</span> micropanels for slow-start (<span class="math inline">\(s = -1\)</span>) and fast-start (<span class="math inline">\(s = 1\)</span>) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-vae-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table data-quarto-disable-processing="true" class="table table-striped table-condensed" style="font-size: 12px; margin-left: auto; margin-right: auto;border-bottom: 0;">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> State </th>
+   <th style="text-align:center;"> \(M\) </th>
+   <th style="text-align:center;"> \(k\) </th>
+   <th style="text-align:center;"> \(z\) </th>
+   <th style="text-align:center;"> \(\rho\) </th>
+   <th style="text-align:center;"> \(c\) </th>
+   <th style="text-align:left;"> Scenario </th>
+   <th style="text-align:left;"> Deviation vector (\(\boldsymbol{\delta}_M\)) </th>
+   <th style="text-align:left;"> Boundary vector (\(\mathbf{U}_M\) or \(\mathbf{B}_M\)) </th>
+   <th style="text-align:left;"> Micropanels per macropanel </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> Maine </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:center;"> 2/7 </td>
+   <td style="text-align:center;"> 4 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\) </td>
+   <td style="text-align:left;"> 14, 14, 14, 14, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -4, -8, -4, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)\) </td>
+   <td style="text-align:left;"> 10, 10, 18, 18, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 4, 8, 4, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_5 = (0, 18, 36, 46, 56, 70)\) </td>
+   <td style="text-align:left;"> 18, 18, 10, 10, 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Alabama </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 3 </td>
+   <td style="text-align:center;"> 1/5 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_7 = (0, 10, 20, 30, 40, 50, 60, 70)\) </td>
+   <td style="text-align:left;"> 10, 10, 10, 10, 10, 10, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -2, -4, -6, -4, -2, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_7 = (0, 8, 16, 24, 36, 48, 60, 70)\) </td>
+   <td style="text-align:left;"> 8, 8, 8, 12, 12, 12, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 2, 4, 6, 4, 2, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)\) </td>
+   <td style="text-align:left;"> 12, 12, 12, 8, 8, 8, 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Montana </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 4 </td>
+   <td style="text-align:center;"> 2/7 </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:left;"> Baseline (\(s = 0\)) </td>
+   <td style="text-align:left;"> \((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{U}_{10} = (0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 7, 7, 7, 7, 7, 7, 7, 7, 7, 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Slow start (\(s = -1\)) </td>
+   <td style="text-align:left;"> \((0, -2, -4, -6, -8, -6, -4, -2, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_{10} = (0, 5, 10, 15, 20, 29, 38, 47, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 5, 5, 5, 5, 9, 9, 9, 9, 7, 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Fast start (\(s = +1\)) </td>
+   <td style="text-align:left;"> \((0, 2, 4, 6, 8, 6, 4, 2, 0, 0, 0)\) </td>
+   <td style="text-align:left;"> \(\mathbf{B}_{10} = (0, 9, 18, 27, 36, 41, 46, 51, 56, 63, 70)\) </td>
+   <td style="text-align:left;"> 9, 9, 9, 9, 5, 5, 5, 5, 7, 7 </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Note: \(R = 70\) total micropanels across all states; \(M\) is the nominal inventory cycle length (years); \(k = R/M\) is the baseline number of micropanels per macropanel; \(z\) is the duration (years) of the initial shift and recovery phases; \(\rho\) is the proportion of micropanels shifted per year during those phases; and \(c = \rho k\) is the integer shift in micropanels per macropanel. Baseline rows (\(s = 0\)) reflect the unshifted uniform design where \(\boldsymbol{\delta}_M = \mathbf{0}\) and \(\mathbf{B}_M = \mathbf{U}_M\).</td></tr></tfoot>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
 <p>Demonstrative examples of the construction of <span class="math inline">\(\mathbf{U}_M\)</span>, <span class="math inline">\(\boldsymbol{\delta}_M\)</span>, <span class="math inline">\(\mathbf{B}_M\)</span>, and the use of <span class="math inline">\(f_*(r)\)</span> can be found in <a href="#sec-supp-mat" class="quarto-xref">Section&nbsp;6</a>.</p>
-<p><span style="color: red;">I think the idea of a baseline vector and a deviation vector is useful for generalization, but the way this is written doesn’t give the analyst any useful instructions for application. Should the deviation vector maybe be expressed in terms of proportions of micropanels to hold back or push forward?</span></p>
 <!-- ---
 title: "extend-shorten" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
@@ -390,72 +547,521 @@ title: "extend-shorten" (commenting out title to keep it from replacing main tit
 <section id="extended-and-shortened-cycle-lengths" class="level4" data-number="2.3.2">
 <h4 data-number="2.3.2" class="anchored" data-anchor-id="extended-and-shortened-cycle-lengths"><span class="header-section-number">2.3.2</span> Extended and Shortened Cycle Lengths</h4>
 <p>Under the slow and fast start VAE scenarios described above, the number of macropanels in the cycle <span class="math inline">\(\mathcal{P}_M\)</span> (i.e., <span class="math inline">\(M\)</span>, which we can think of as corresponding to “inventory cycle length” in the context of FIA) is preserved by shifting an equivalent number of micropanels forward (for delayed field visitation) in some macropanels as are held backward (for early field visitation) in others.</p>
-<p>Another way VAE might be applied, for particular values of <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, is to evenly redistribute micropanels into a modified total number of macropanels, say <span class="math inline">\(M^{\prime} \in \{5,7,10,14\}, \quad M^{\prime} \neq M\)</span>, where <span class="math inline">\(M^{\prime}\)</span> is still a factor of <span class="math inline">\(R\)</span>. If <span class="math inline">\(M^{\prime} &gt; M\)</span> the cycle length is extended, and the macropanel sampling intensity <span class="math inline">\(k\)</span> (i.e., the annual effort) is reduced. Conversely, if <span class="math inline">\(M^{\prime} &lt; M\)</span> the cycle length is shortened and the annual effort in each newly configured macropanel <span class="math inline">\(P^\prime_m\)</span> in in the modified cycle <span class="math inline">\(\mathcal{P}^\prime_M\)</span> is increased.</p>
-<p><span style="color: red;">I would prefer for the modified macropanels and cycles to be respectively symbolized as <span class="math inline">\(P_{m^\prime}\)</span> and <span class="math inline">\(\mathcal{P}_{M^\prime}\)</span> to align with the respective assignments of <span class="math inline">\(m^\prime\)</span> and <span class="math inline">\(M^\prime\)</span> as modified macropanel index and cycle length. However, as an example, for <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(M = 1\)</span>, it makes more sense to write <span class="math inline">\(P^\prime_1\)</span> and <span class="math inline">\(\mathcal{P}^\prime_1\)</span> than <span class="math inline">\(P_{1^\prime}\)</span> and <span class="math inline">\(\mathcal{P}_{1^\prime}\)</span>…right?</span></p>
+<p>Another way VAE might be applied, for particular values of <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, is to evenly redistribute micropanels into a modified total number of macropanels, say <span class="math inline">\(M^{\prime} \in \{5,7,10,14\}, \ M^{\prime} \neq M\)</span>, where <span class="math inline">\(M^{\prime}\)</span> is still a factor of <span class="math inline">\(R\)</span>, and the modified macropanel sampling intensity is <span class="math inline">\(k^\prime = \frac{R}{M^\prime}\)</span>. If <span class="math inline">\(M^{\prime} &gt; M\)</span> the cycle length is extended, and the annual effort <span class="math inline">\(k^\prime\)</span> is reduced (<span class="math inline">\(k^\prime &lt; k\)</span>). Conversely, if <span class="math inline">\(M^{\prime} &lt; M\)</span> the cycle length is shortened, and the annual effort in each newly configured macropanel <span class="math inline">\(P^\prime_{m^\prime}\)</span> (in the modified cycle <span class="math inline">\(\mathcal{P}^\prime_{M^\prime}\)</span>) is increased (<span class="math inline">\(k^\prime &gt; k\)</span>).</p>
 <section id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths" class="level5" data-number="2.3.2.1">
 <h5 data-number="2.3.2.1" class="anchored" data-anchor-id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths"><span class="header-section-number">2.3.2.1</span> A modified macropanel lookup function for extended and shortened cycle lengths</h5>
-<p>To map any micropanel from its originally prescribed macropanel <span class="math inline">\(P_m\)</span> to its new macropanel <span class="math inline">\(P^\prime_m\)</span> under a shortened or extended cycle length, we define a function that uses both the original macropanel index <span class="math inline">\(m\)</span> and the local micropanel offset <span class="math inline">\(l\)</span> within that macropanel.</p>
-<p>Let <span class="math inline">\(M^\prime\)</span> and <span class="math inline">\(k^\prime\)</span> be parameters of the reconfigured cycle <span class="math inline">\(\mathcal{P}^\prime_M\)</span> under a shortened or extended cycle length, analogous to their originally prescribed values <span class="math inline">\(M\)</span> and <span class="math inline">\(k\)</span>. Further, let <span class="math inline">\(l\)</span> be the local index of the micropanel within <span class="math inline">\(P_m\)</span>, where <span class="math inline">\(l \in \{1, 2, \dots, k\}\)</span>.</p>
-<p>A micropanel’s local macropanel coordinate (i.e., the two unique values that determine its chronological position within its originally assigned macropanel and cycle) <span class="math inline">\((m,l)\)</span> links to its fixed global index <span class="math inline">\(r \in \{1,\ldots,R\}\)</span> via:</p>
-<p><span class="math display">\[r = (m - 1)k + l\]</span></p>
-<p>which implies the local index <span class="math inline">\(l\)</span> can be obtained via <span class="math inline">\(l = r - (m - 1)k = r - mk + k\)</span>.</p>
-<p>In the new cycle configuration <span class="math inline">\(\mathcal{P}^\prime_M\)</span>, each macropanel <span class="math inline">\(P^\prime_m\)</span> contains exactly <span class="math inline">\(k^\prime\)</span> micropanels. To determine which macropanel (i.e., which sequence of <span class="math inline">\(k^\prime\)</span> micropanels) the index <span class="math inline">\(r\)</span> falls within, we divide <span class="math inline">\(r\)</span> by <span class="math inline">\(k^\prime\)</span> and apply the ceiling function <span class="math inline">\(\lceil \cdot \rceil\)</span> to round up to the nearest integer:</p>
-<p><span class="math display">\[m^\prime = \left\lceil \frac{r}{k^\prime} \right\rceil\]</span></p>
-<p>Combining both steps yields the modified macropanel lookup function <span class="math inline">\(\mathbf{f}(m,l)\)</span>:</p>
-<p><span class="math display">\[\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil\]</span></p>
-<p>Where <span class="math inline">\(\mathbf{f}(m,l) = m^\prime\)</span> represents the index of the modified macropanel (<span class="math inline">\(m^\prime \in \{1, 2, \dots, M^\prime\}\)</span>) to which micropanel <span class="math inline">\(r\)</span> is newly assigned and <span class="math inline">\(\lceil \cdot \rceil\)</span> represents the ceiling function described above.</p>
+<p>Analogous to the baseline lookup function <span class="math inline">\(f(r)\)</span>, the new macropanel assignment <span class="math inline">\(m^\prime \in \{1, \dots, M^\prime\}\)</span> of any micropanel <span class="math inline">\(r \in \{1, \dots, R\}\)</span> under a shortened or extended cycle length is given by</p>
+<p><span class="math display">\[f^\prime(r) = \left\lceil \frac{r}{k^\prime} \right\rceil = \left\lceil \frac{r \cdot M^\prime}{R} \right\rceil\]</span></p>
+<p>where the ceiling function <span class="math inline">\(\lceil x \rceil\)</span> returns the smallest integer not less than <span class="math inline">\(x\)</span>, and <span class="math inline">\(f^\prime(r) = m^\prime\)</span> outputs the index of the newly assigned macropanel.</p>
+<p>In operational settings where a micropanel is indexed by its baseline macropanel <span class="math inline">\(m \in \{1, \dots, M\}\)</span> and its within-macropanel position <span class="math inline">\(l \in \{1, \dots, k\}\)</span> rather than its global index <span class="math inline">\(r\)</span>, this mapping can equivalently be evaluated via <span class="math inline">\(r = (m - 1)k + l\)</span>, yielding <span class="math inline">\(f^\prime((m - 1)k + l)\)</span>.</p>
+<p>Table <a href="#tbl-cycle-length-scenarios" class="quarto-xref">Table&nbsp;2</a> describes the extended and shortened cycle lengths investigated for each state and nominally prescribed cycle length.</p>
+<div class="cell">
+<div id="tbl-cycle-length-scenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Baseline (<span class="math inline">\(M, k\)</span>) and modified (<span class="math inline">\(M^{\prime} \in {5, 7, 10, 14}\)</span>, <span class="math inline">\(k^{\prime} = R/M^{\prime}\)</span>) cycle lengths and macropanel sampling intensities across <span class="math inline">\(R = 70\)</span> micropanels for shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>) and extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table data-quarto-disable-processing="true" class="table table-striped table-condensed" style="font-size: 12px; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> State </th>
+   <th style="text-align:center;"> $M$ </th>
+   <th style="text-align:center;"> $k$ </th>
+   <th style="text-align:left;"> Scenario </th>
+   <th style="text-align:center;"> $M^{\prime}$ </th>
+   <th style="text-align:center;"> $k^{\prime}$ </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> Maine </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:left;"> Baseline </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Alabama </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:left;"> Baseline </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Montana </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:left;"> Baseline </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 5 </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{\prime}$ is the modified inventory cycle length (years); and $k^{\prime} = R/M^{\prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{\prime}$ and $k^{\prime}$ are left blank.</td></tr></tfoot>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<!--##### A modified macropanel lookup function for extended and shortened cycle lengths
+
+To map any micropanel from its originally prescribed macropanel $P_m$ to its 
+new macropanel $P^\prime_m$ under a shortened or extended cycle length, 
+we define a function that uses both the original macropanel index $m$ 
+and the local micropanel offset $l$ within that macropanel.
+
+Let $M^\prime$ and $\(k^\prime = \frac{R}{M^\prime}\)$ be 
+parameters of the reconfigured cycle $\mathcal{P}^\prime_M$
+under a shortened or extended cycle length, analogous to their originally prescribed
+values $M$ and $k$. Further, let $l$ be the local index of the micropanel 
+within $P_m$, where $l \in \{1, 2, \dots, k\}$.
+
+A micropanel's local macropanel coordinate (i.e., the two unique values that determine
+its chronological position within its originally assigned macropanel and cycle)
+$(m,l)$ links to its fixed global index $r \in \{1,\ldots,R\}$ via:
+
+$$r = (m - 1)k + l$$
+
+which implies the local index $l$ can be obtained via $l = r - (m - 1)k = r - mk + k$.
+
+In the new cycle configuration $\mathcal{P}^\prime_M$, each macropanel $P^\prime_m$
+contains exactly $k^\prime$ micropanels. To determine which macropanel (i.e., which 
+sequence of $k^\prime$ micropanels) the index $r$ falls within, we divide $r$ by $k^\prime$ 
+and apply the ceiling function $\lceil \cdot \rceil$ to round up to the nearest integer:
+
+$$m^\prime = \left\lceil \frac{r}{k^\prime} \right\rceil$$
+
+Combining both steps yields the modified macropanel lookup function $\mathbf{f}(m,l)$:
+
+$$\mathbf{f}(m,l) = \left\lceil \frac{(m - 1) k + l}{k^\prime} \right\rceil$$
+
+Where $\mathbf{f}(m,l) = m^\prime$ represents the index of the modified macropanel 
+($m^\prime \in \{1, 2, \dots, M^\prime\}$) to which micropanel $r$ is newly assigned 
+and $\lceil \cdot \rceil$ represents the ceiling function described above. -->
 <!-- ---
 title: "dropped-p70s" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 </section>
 </section>
-<section id="dropped-micropanels" class="level4" data-number="2.3.3">
-<h4 data-number="2.3.3" class="anchored" data-anchor-id="dropped-micropanels"><span class="header-section-number">2.3.3</span> Dropped Micropanels</h4>
+</section>
+<section id="dropped-micropanels" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="dropped-micropanels"><span class="header-section-number">2.4</span> Dropped Micropanels</h3>
 <p>Under the slow and fast start scenarios, both the total number of micropanels <span class="math inline">\(R\)</span> and the total number of macropanels <span class="math inline">\(M\)</span> within the cycle are preserved, but some micropanels are reassigned to other macropanels such that the number of micropanels per macropanel is no longer the fixed value <span class="math inline">\(k\)</span> as under the original configuration. Under the extended and shortened cycle length scenarios, the total number of micropanels <span class="math inline">\(R\)</span> is retained, but micropanels are evenly and sequentially redistributed across macropanels such that <span class="math inline">\(M\)</span> either gets larger or smaller.</p>
-<p>It’s conceivable that FIA could encounter such dire obstacles to field operations that sampling intensities must be consistently reduced within every macropanel in a cycle, with no intention (or capability) to regain the nominal sampling intensity before the end of the cycle. This could be achieved by simply eliminating one or more micropanels per macropanel from consideration for field visitation, until its prescribed position in the following inventory cycle at the earliest. We refer to this cirucmstance as a “dropped micropanel” scenario.</p>
-<section id="micropanel-exclusion-notation" class="level5" data-number="2.3.3.1">
-<h5 data-number="2.3.3.1" class="anchored" data-anchor-id="micropanel-exclusion-notation"><span class="header-section-number">2.3.3.1</span> Micropanel Exclusion Notation</h5>
-<p>To generalize dropped micropanel scenarios, let <span class="math inline">\(d \in \{0, 1, \dots, k\}\)</span> denote the number of trailing micropanels dropped from each macropanel in a cycle. Let <span class="math inline">\(\mathcal{D}_{M,d} \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span> under a sampling intensity reduction of the last <span class="math inline">\(d\)</span> micropanels in each macropanl. Because the final <span class="math inline">\(d\)</span> micropanels in macropanel <span class="math inline">\(m\)</span> span the micropanel indices <span class="math inline">\(r = mk - d + 1\)</span> through <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be expressed as:</p>
+<p>It’s conceivable that FIA could encounter such dire obstacles to field operations that sampling intensities must be consistently reduced within every macropanel in a cycle, with no intention (or capability) to regain the nominal sampling intensity before the end of the cycle. This could be achieved by simply eliminating one or more micropanels per macropanel from consideration for field visitation, until its prescribed position in the following inventory cycle at the earliest. We refer to this circumstance as a “dropped micropanel” scenario.</p>
+<section id="micropanel-exclusion-notation" class="level5" data-number="2.4.0.1">
+<h5 data-number="2.4.0.1" class="anchored" data-anchor-id="micropanel-exclusion-notation"><span class="header-section-number">2.4.0.1</span> Micropanel Exclusion Notation</h5>
+<p>To generalize dropped micropanel scenarios, let <span class="math inline">\(d \in \{0, 1, \dots, k\}\)</span> denote the number of trailing micropanels dropped from each macropanel in a cycle. Let <span class="math inline">\(\mathcal{D}_{M,d} \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span> under a sampling intensity reduction of the last <span class="math inline">\(d\)</span> micropanels in each macropanel. Because the final <span class="math inline">\(d\)</span> micropanels in macropanel <span class="math inline">\(m\)</span> span the micropanel indices <span class="math inline">\(r = mk - d + 1\)</span> through <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be expressed as:</p>
 <p><span class="math display">\[\mathcal{D}_{M,d} = \{ q_r \in \mathcal{Q} : mk - d + 1 \leq r \leq mk, \text{ for } m = 1, 2, \dots, M \}\]</span></p>
-<p>The modified cycle <span class="math inline">\(\mathcal{P}'_{M,d}\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at <span class="math inline">\(r = mk - d\)</span>:</p>
-<p><span class="math display">\[\mathcal{P}'_{M,d} = \{P'_1, P'_2, \dots, P'_M\}\]</span></p>
-<p>where each truncated macropanel <span class="math inline">\(P'_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
-<p><span class="math display">\[P'_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - d \}\]</span></p>
-<p>Under this generalized form, the modified number of micropanels per macropanel is reduced from <span class="math inline">\(k\)</span> to <span class="math inline">\(k - d\)</span>. Note that when <span class="math inline">\(d = 0\)</span>, <span class="math inline">\(\mathcal{D}_{M,0} = \emptyset\)</span> and <span class="math inline">\(\mathcal{P}'_{M,0} = \mathcal{P}_M\)</span> (because the inequality in the expression for <span class="math inline">\(\mathcal{D}_{M,d}\)</span> yields no valid integer solution); and, when <span class="math inline">\(d = k\)</span>, all micropanels are dropped (<span class="math inline">\(\mathcal{D}_{M,k} = \mathcal{Q}\)</span>) and each macropanel and therefore the entire cycle becomes empty (<span class="math inline">\(P'_m = \emptyset\)</span>).</p>
-<p>In the simulation study, we evaluated <span class="math inline">\(d = (1,2,3)\)</span> for each of the three states.</p>
+<p>The modified cycle <span class="math inline">\(\tilde{\mathcal{P}}_{M,d}\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at <span class="math inline">\(r = mk - d\)</span>:</p>
+<p><span class="math display">\[\tilde{\mathcal{P}}_{M,d} = \{\tilde{P}_1, \tilde{P}_2, \dots, \tilde{P}_M\}\]</span></p>
+<p>where each truncated macropanel <span class="math inline">\(\tilde{P}_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
+<p><span class="math display">\[\tilde{P}_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - d \}\]</span></p>
+<p>Under this generalized form, the modified number of micropanels per macropanel is reduced from <span class="math inline">\(k\)</span> to <span class="math inline">\(k - d\)</span>. Note that when <span class="math inline">\(d = 0\)</span>, <span class="math inline">\(\mathcal{D}_{M,0} = \emptyset\)</span> and <span class="math inline">\(\tilde{\mathcal{P}}_{M,0} = \mathcal{P}_M\)</span> (because the inequality in the expression for <span class="math inline">\(\mathcal{D}_{M,d}\)</span> yields no valid integer solution); and, when <span class="math inline">\(d = k\)</span>, all micropanels are dropped (<span class="math inline">\(\mathcal{D}_{M,k} = \mathcal{Q}\)</span>) and each macropanel and therefore the entire cycle becomes empty (<span class="math inline">\(\tilde{P}_m = \emptyset\)</span>).</p>
+<p>In the simulation study, we evaluated <span class="math inline">\(d \in \{1, 2, 3\}\)</span> for each of the three states. Details can be seen in <a href="#tbl-dropped-scenarios" class="quarto-xref">Table&nbsp;3</a>.</p>
+<div class="cell">
+<div id="tbl-dropped-scenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dropped-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Baseline (<span class="math inline">\(d = 0\)</span>) and dropped micropanel (<span class="math inline">\(d \in {1, 2, 3}\)</span>) parameterizations, retained micropanels per macropanel (<span class="math inline">\(k - d\)</span>), total retained micropanels per cycle (<span class="math inline">\(R - Md\)</span>), and proportional sampling reductions (<span class="math inline">\(d/k\)</span>) across <span class="math inline">\(R = 70\)</span> micropanels in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-dropped-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table data-quarto-disable-processing="true" class="table table-striped table-condensed" style="font-size: 12px; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> State </th>
+   <th style="text-align:center;"> $M$ </th>
+   <th style="text-align:center;"> $k$ </th>
+   <th style="text-align:left;"> Scenario </th>
+   <th style="text-align:center;"> $d$ </th>
+   <th style="text-align:center;"> $k - d$ </th>
+   <th style="text-align:center;"> $R - Md$ </th>
+   <th style="text-align:right;"> Reduction ($d/k$) </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> Maine </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:left;"> Baseline ($d = 0$) </td>
+   <td style="text-align:center;"> 0 </td>
+   <td style="text-align:center;"> 14 </td>
+   <td style="text-align:center;"> 70 </td>
+   <td style="text-align:right;"> 0.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 1$) </td>
+   <td style="text-align:center;"> 1 </td>
+   <td style="text-align:center;"> 13 </td>
+   <td style="text-align:center;"> 65 </td>
+   <td style="text-align:right;"> 7.1% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 2$) </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:center;"> 12 </td>
+   <td style="text-align:center;"> 60 </td>
+   <td style="text-align:right;"> 14.3% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 3$) </td>
+   <td style="text-align:center;"> 3 </td>
+   <td style="text-align:center;"> 11 </td>
+   <td style="text-align:center;"> 55 </td>
+   <td style="text-align:right;"> 21.4% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Alabama </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:left;"> Baseline ($d = 0$) </td>
+   <td style="text-align:center;"> 0 </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 70 </td>
+   <td style="text-align:right;"> 0.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 1$) </td>
+   <td style="text-align:center;"> 1 </td>
+   <td style="text-align:center;"> 9 </td>
+   <td style="text-align:center;"> 63 </td>
+   <td style="text-align:right;"> 10.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 2$) </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:center;"> 8 </td>
+   <td style="text-align:center;"> 56 </td>
+   <td style="text-align:right;"> 20.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 3$) </td>
+   <td style="text-align:center;"> 3 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 49 </td>
+   <td style="text-align:right;"> 30.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Montana </td>
+   <td style="text-align:center;"> 10 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:left;"> Baseline ($d = 0$) </td>
+   <td style="text-align:center;"> 0 </td>
+   <td style="text-align:center;"> 7 </td>
+   <td style="text-align:center;"> 70 </td>
+   <td style="text-align:right;"> 0.0% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 1$) </td>
+   <td style="text-align:center;"> 1 </td>
+   <td style="text-align:center;"> 6 </td>
+   <td style="text-align:center;"> 60 </td>
+   <td style="text-align:right;"> 14.3% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 2$) </td>
+   <td style="text-align:center;"> 2 </td>
+   <td style="text-align:center;"> 5 </td>
+   <td style="text-align:center;"> 50 </td>
+   <td style="text-align:right;"> 28.6% </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:center;">  </td>
+   <td style="text-align:left;"> Dropped ($d = 3$) </td>
+   <td style="text-align:center;"> 3 </td>
+   <td style="text-align:center;"> 4 </td>
+   <td style="text-align:center;"> 40 </td>
+   <td style="text-align:right;"> 42.9% </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Note: $R = 70$ total nominal micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $d$ is the number of trailing micropanels dropped per macropanel; $k - d$ is the number of retained micropanels per macropanel; $R - Md$ is the total number of retained micropanels across the full cycle; and $d/k$ is the proportional reduction in sampling intensity (expressed as a percentage). Baseline rows ($d = 0$) reflect each state's nominally prescribed annual panel design.</td></tr></tfoot>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
 <!-- ---
 title: "dropped-p70s" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 </section>
 </section>
-</section>
-<section id="fia-data" class="level3" data-number="2.4">
-<h3 data-number="2.4" class="anchored" data-anchor-id="fia-data"><span class="header-section-number">2.4</span> FIA Data</h3>
-<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for describing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, of course, the purpose in FIA of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest (and, in some cases, nonforest) attributes at the locations they contain.</p>
-<section id="measurement-data" class="level4" data-number="2.4.1">
-<h4 data-number="2.4.1" class="anchored" data-anchor-id="measurement-data"><span class="header-section-number">2.4.1</span> Measurement Data</h4>
+<section id="fia-data" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="fia-data"><span class="header-section-number">2.5</span> FIA Data</h3>
+<p>Apart from some conceptual linkages to inventory cycles and annual periods, the Data and Methods section has focused exclusively on the development of notation for representing the micropanels and macropanels prescribed by the annual FIA sample design, and versions of them modified to represent 3 VAE scenarios. However, the purpose in FIA of the micropanel and macropanel structures is to schedule, in particular field season years, measurements of forest (and, in some cases, nonforest) attributes at the physical, time-invariant sample locations that comprise them.</p>
+<section id="measurement-data" class="level4" data-number="2.5.1">
+<h4 data-number="2.5.1" class="anchored" data-anchor-id="measurement-data"><span class="header-section-number">2.5.1</span> Measurement Data</h4>
 <p>VAE may influence FIA-based parameter estimates for different forest (and/or non-forest) attributes differently. Owing to the need to constrain the scope of this study, and to the broad importance of merchantable timber volume (as well as its often fairly high correlation with other attributes of common interest), we chose to focus on plot-level observations of net cubic foot volume, for large trees (diameter at breast height <span class="math inline">\(\geq 5\)</span> inches) of timber (i.e., non-woodland) species, stored in the FIA Tree Table as VOLCFNET.</p>
-<p>Therefore, let <span class="math inline">\(y_{i}\)</span> be a plot-level measurement of wood volume in <span class="math inline">\(ft^3\)</span> made at location <span class="math inline">\(\mathbf{s}_i\)</span>, in a yet-to-be-determined year.</p>
+<p>Therefore, let <span class="math inline">\(y(i,t)\)</span> be a plot-level measurement of wood volume in <span class="math inline">\(\text{ft}^3\)</span> made at location <span class="math inline">\(\mathbf{s}_i\)</span> in year <span class="math inline">\(t\)</span>. Here, <span class="math inline">\(t \in \{1,\ldots,T\}\)</span> indexes a chronological sequence of field measurement years spanning an inventory cycle, where <span class="math inline">\(T = M\)</span>. Under the nominally prescribed annual schedule, each macropanel <span class="math inline">\(P_m \in \mathcal{P}_M\)</span> is assigned to be measured in cycle year <span class="math inline">\(t = m\)</span>, linking the time-invariant spatial partition <span class="math inline">\(P_m\)</span> to the time-dependent observations <span class="math inline">\(y(i,t)\)</span> made therein. Plot-level observations are compiled according to Eq. 16 in <span class="citation" data-cites="gb2">Westfall, Coulston, et al. (<a href="#ref-gb2" role="doc-biblioref">2022</a>)</span>; that is, they use standard FIA procedures for adjusting plot-level observations for stratum-level nonresponse and accessible forested conditions.</p>
 </section>
-<section id="poststratified-estimation" class="level4" data-number="2.4.2">
-<h4 data-number="2.4.2" class="anchored" data-anchor-id="poststratified-estimation"><span class="header-section-number">2.4.2</span> Poststratified estimation</h4>
-<p>A poststratified estimator of the mean cycle-wide volume on forest land for a poststratum within a state of interest can be written as</p>
-<p><span id="eq-mu-hat-h"><span class="math display">\[\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y_i \times \text{I}(i \in H_h) \tag{1}\]</span></span></p>
-<p>where <span class="math inline">\(w_m\)</span> represent macropanel-specific weights, the summation</p>
+<section id="poststratified-estimation" class="level4" data-number="2.5.2">
+<h4 data-number="2.5.2" class="anchored" data-anchor-id="poststratified-estimation"><span class="header-section-number">2.5.2</span> Poststratified estimation</h4>
+<p>FIA uses poststratified estimation for variance reduction and to moderate the introduction of nonresponse bias <span class="citation" data-cites="sarndal_model freeman2024post">(see, e.g., <a href="#ref-sarndal_model" role="doc-biblioref">Särndal et al. 2003, 7.6</a>; and <a href="#ref-freeman2024post" role="doc-biblioref">Freeman et al. 2024</a>)</span>. Using the notation developed above, a poststratified estimator of the mean cycle-wide volume on forest land for a single poststratum <span class="math inline">\(h\)</span> within a state of interest can be written (equivalently to Eq. 1 in <span class="citation" data-cites="gb2">Westfall, Coulston, et al. (<a href="#ref-gb2" role="doc-biblioref">2022</a>)</span>, with no domain, or with state as the domain) as</p>
+<p><span id="eq-mu-hat-h"><span class="math display">\[\hat{\mu}_h = \frac{1}{n_h} \sum\limits_{m=1}^M w_m \sum\limits_{i \in P_m} y(i,t) \times \text{I}(i \in H_h) \tag{1}\]</span></span></p>
+<p>where where <span class="math inline">\(t = m\)</span> under nominal scheduling (whereas <span class="math inline">\(t = m^*\)</span> or <span class="math inline">\(t = m^\prime\)</span> under reconfigured VAE schedules), <span class="math inline">\(n_h = \sum\limits_{i \in \mathcal{P}_M} \ \text{I}(i \in H_h)\)</span> is the stratum sample size, the <span class="math inline">\(w_m\)</span> represent macropanel-specific weights, the summation <span class="math inline">\(\sum\limits_{i \in \mathcal{P}_M}\)</span> can be interpreted as</p>
+<p><span class="math display">\[\sum\limits_{m=1}^M \sum\limits_{i \in P_m},\]</span></p>
+<p>the summation <span class="math inline">\(\sum\limits_{i \in P_m}\)</span> can be interpreted as</p>
 <p><span class="math display">\[\sum\limits_{i \in P_m} = \sum\limits_{q_r \in P_m} \ \sum\limits_{i \in q_r},\]</span></p>
-<p>and where <span class="math inline">\(\text{I}(i \in H_h)\)</span> is a binary <span class="math inline">\([0,1]\)</span> poststratum membership indicator variable. In this study, and in practice in FIA, <span class="math inline">\(w_m = 1 \ \forall \ m\)</span>, though other weights could be considered.</p>
-<p>For poststratum mean estimation under the fast start and slow start scenarios described above, we substitute <span class="math inline">\(P_m*\)</span> where <span class="math inline">\(P_m\)</span> appears in <a href="#eq-mu-hat-h" class="quarto-xref">Eq.&nbsp;1</a>. Under the extended and shortened cycle length scenarios we substitute <span class="math inline">\(P^\prime_m\)</span> where <span class="math inline">\(P_m\)</span> appears in <a href="#eq-mu-hat-h" class="quarto-xref">Eq.&nbsp;1</a>. And finally</p>
+<p>and where <span class="math inline">\(\text{I}(i \in H_h)\)</span> is a binary <span class="math inline">\([0,1]\)</span> poststratum membership indicator variable. In this study, and in practice in FIA, <span class="math inline">\(w_m = 1 \ \forall \ m\)</span>, though other weights could be considered to govern variable contributions of macropanels observed at different times to estimates specific to a particular time period.</p>
+<p>The state-level mean can then be estimated by <span id="eq-mu-hat"><span class="math display">\[\hat{\mu} = \sum\limits_{h=1}^H W_h \ \hat{\mu}_h \tag{2}\]</span></span></p>
+<p>where the <span class="math inline">\(W_h\)</span> represent stratum weights, or the areal proportion of the population within stratum <span class="math inline">\(h\)</span> in the focal state. The variance of <a href="#eq-mu-hat" class="quarto-xref">Eq.&nbsp;2</a> can be estimated by</p>
+<p><span id="eq-var-mu-hat"><span class="math display">\[\hat{v}(\hat{\mu}) = \frac{1}{n} \left[\sum\limits_{h=1}^H W_h \ n_h \ \hat{v}(\hat{\mu}_h) \ + \
+\sum\limits_{h=1}^H (1 - W_h) \ n_h \ n^{-1} \hat{v}(\hat{\mu}_h) \right] \tag{3}\]</span></span></p>
+<p>where <span class="math inline">\(n = \sum\limits_{h=1}^H n_h\)</span> is the full, state-scale sample size and</p>
+<p><span id="eq-var-mu-hat-h"><span class="math display">\[\begin{aligned}
+\hat{v}(\hat{\mu}_h) &amp;= \frac{\sum\limits_{i=1}^{n_h} (y(i,t) - \bar{y}_h)^2}{n_h(n_h - 1)} \\
+&amp;= \frac{\sum\limits_{i \in \mathcal{P}_M} \left(\left[y(i,t) - \bar{y}_h \right]^2 \times \text{I}(i \in H_h)\right)}{n_h(n_h - 1)}
+\end{aligned} \tag{4}\]</span></span></p>
+<p>where <span class="math inline">\(\bar{y}_h\)</span> is the mean of <span class="math inline">\(y(i,t)\)</span> for <span class="math inline">\(i \in \mathcal{P}_M \cap h\)</span>, i.e., <span class="math inline">\(\hat\mu_h\)</span> with equal weights <span class="math inline">\(w_m\)</span>.</p>
+<p>Finally, the poststratified estimate of the cycle and state-scale volume total can be estimated by</p>
+<p><span id="eq-tau-hat"><span class="math display">\[\hat{\tau} = A_T \ \hat{\mu} \tag{5}\]</span></span></p>
+<p>with estimated variance</p>
+<p><span id="eq-var-tau-hat"><span class="math display">\[\hat{v}(\hat{\tau}) = A^2_T \ \hat{v}(\hat{\mu}) \tag{6}\]</span></span> where <span class="math inline">\(A_T\)</span> is the known total area of the population in the focal state.</p>
+<p>The focus of this study is the influence of VAE on poststratified estimation of the cycle-wide (i.e., “temporally indifferent”), state-scale volume total, and its variance, for ME, AL, and MT. Therefore, as the basis for comparison with our simulated VAE scenarios, we computed the realized estimates represented by <a href="#eq-tau-hat" class="quarto-xref">Eq.&nbsp;5</a> and <a href="#eq-var-tau-hat" class="quarto-xref">Eq.&nbsp;6</a> using the tabular data <span class="math inline">\(y(i,t)\)</span> from the most recent complete inventory cycle for each state, which we’ll denote as <span class="math inline">\(\mathcal{P}_{M_1}\)</span>. These estimates are equivalent to those one would obtain from the FIA estimation tool EVALIDATOR for the forest land attribute, state, and time period of interest. We report total estimates in <span class="math inline">\(ft^3\)</span>, and variance estimates as coefficients of variation (CV); that is, the estimated standard error expressed as a percentage of the estimated total:</p>
+<p><span id="eq-se-pct"><span class="math display">\[\widehat{SE} \% = 100 \ \times \ \frac{\sqrt{\hat{v}(\hat{\tau})}}{\hat{\tau}} \tag{7}\]</span></span></p>
+</section>
+<section id="simulation" class="level4" data-number="2.5.3">
+<h4 data-number="2.5.3" class="anchored" data-anchor-id="simulation"><span class="header-section-number">2.5.3</span> Simulation</h4>
+<p>To simulate the influence of our VAE strategies on estimated volume totals and their CVs, we devised a simple mechanism to apply plot-level volume adjustments to those measurements artificially held back or pushed forward under our VAE scenarios. First, in addition to <span class="math inline">\(y(i,t)\)</span> for forested <span class="math inline">\(i \in \mathcal{P}_{M_1}\)</span>, we compiled plot-level observations <span class="math inline">\(y(i,t-M)\)</span> from <span class="math inline">\(\mathcal{P}_{M_0}\)</span>, where <span class="math inline">\(t - M\)</span> denotes the corresponding measurement year in the complete inventory cycle immediately preceding <span class="math inline">\(\mathcal{P}_{M_1}\)</span>. Then, for all observed, forested <span class="math inline">\(i \in (\mathcal{P}_{M_0} \cap \mathcal{P}_{M_1})\)</span>, we computed the annualized differences</p>
+<p><span class="math display">\[g_i = [y(i,t) - y(i,t-M)] / M\]</span></p>
+<p>i.e., the volume growth (or removal, if <span class="math inline">\(g_i &lt; 0\)</span>) accrued over the remeasurement interval, divided by the remeasurement period (in practice, we divided by the actual remeasurement period, i.e., <code>REMPER</code> in the FIADB, which can differ from <span class="math inline">\(M\)</span> when the measurement at time <span class="math inline">\(t-M\)</span>, <span class="math inline">\(t\)</span>, or both was made off schedule by one or more years). Together, these observations <span class="math inline">\(g_i\)</span> yield the annualized empirical cumulative distribution function (ECDF) <span class="math inline">\(\hat{G}\)</span>.</p>
+<p>Each slow/fast start and extended/shortened cycle length regimen described in <a href="#tbl-vae-scenarios" class="quarto-xref">Table&nbsp;1</a> and <a href="#tbl-cycle-length-scenarios" class="quarto-xref">Table&nbsp;2</a> yields fixed sets and numbers of shifted micropanels, and therefore sample locations and associated volume observations shifted either forward into future macropanels (i.e., late) or backward into past macropanels (i.e., early). We denote the set of shifted micropanels by <span class="math inline">\(s_{\text{VAE}}\)</span> and the number of locations contained therein by <span class="math inline">\(n_{\text{VAE}}\)</span>. For each state, VAE scenario, and regimen, we selected 1,000 <span class="math inline">\(n_{\text{VAE}}\)</span>-length vectors using simple random sampling with replacement of empirical annualized growth values from <span class="math inline">\(\hat{G}\)</span>. For each shifted forested plot <span class="math inline">\(i \in q_r \subset s_{\text{VAE}}\)</span> originally assigned to macropanel <span class="math inline">\(m = f(r)\)</span> (and nominal measurement year <span class="math inline">\(t = m\)</span>), the sampled annualized value <span class="math inline">\(g_i\)</span> was scaled by the signed number of shifted years <span class="math inline">\(\Delta m = m^* - m\)</span> (where <span class="math inline">\(m^* = f_*(r)\)</span> under slow and fast start scenarios) or <span class="math inline">\(\Delta m = m^\prime - m\)</span> (where <span class="math inline">\(m^\prime = f^\prime(r)\)</span> under extended and shortened cycle length scenarios) and added to the current-cycle measurement <span class="math inline">\(y(i,t)\)</span> to obtain the artificially modified volume observation:</p>
+<p><span class="math display">\[y(i,t)_{\hat{G}} = \max\big(0,\; y(i,t) + \Delta m \cdot g_i\big)\]</span></p>
+<p>where negative resulting volumes are truncated at zero. Note that when <span class="math inline">\(\Delta m &gt; 0\)</span> (delayed remeasurement, <span class="math inline">\(t^* &gt; t\)</span> or <span class="math inline">\(t^\prime &gt; t\)</span>), positive draws of <span class="math inline">\(g_i\)</span> increase plot volume, whereas when <span class="math inline">\(\Delta m &lt; 0\)</span> (expedited remeasurement, <span class="math inline">\(t^* &lt; t\)</span> or <span class="math inline">\(t^\prime &lt; t\)</span>), positive draws of <span class="math inline">\(g_i\)</span> reduce plot volume; conversely, because <span class="math inline">\(g_i\)</span> can be negative following disturbance or harvest, negative draws can result in the addition of volume to plots simulated as early and the removal of volume from plots simulated as late.</p>
+<p>For each of the 1000 trials for each of the three states, two scenarios, and all associated regimens, this procedure yielded a new set of current-cycle volume observations <span class="math inline">\(\mathcal{P}^*_{M_1}\)</span> or <span class="math inline">\(\mathcal{P}^\prime_{M_1}\)</span> partially modified to represent stochastic volume growth (or removal) for <span class="math inline">\(i \ \in q_r\)</span> pushed forward or backward. New estimates of <span class="math inline">\(\mu_h\)</span> were then obtained as</p>
+<p><span id="eq-mu-hat-h-vae"><span class="math display">\[\begin{aligned}
+\hat{\mu}_{h,\text{VAE}} &amp;= \left(\frac{n_h - n_{h,\text{VAE}}}{n_h}\right)\left[\frac{1}{n_h - n_{h,\text{VAE}}} \sum\limits_{m=1}^{M\cdot} w_m \sum\limits_{i \in P_m\cdot \setminus s_{\text{VAE}}} y(i,t) \times \text{I}(i \in H_h)\right] \\
+&amp;\quad + \left(\frac{n_{h,\text{VAE}}}{n_h}\right)\left[\frac{1}{n_{h,\text{VAE}}} \sum\limits_{m=1}^{M\cdot} w_m \sum\limits_{i \in P_m\cdot \cap s_{\text{VAE}}} y(i,t)_{\hat{G}} \times \text{I}(i \in H_h)\right] \\
+&amp;= \frac{1}{n_h}\sum\limits_{m=1}^{M\cdot} w_m\left(\left[ \sum\limits_{i \in P_m\cdot \setminus s_{\text{VAE}}} y(i,t) \times \text{I}(i \in H_h)\right] + \left[\sum\limits_{i \in P_m\cdot \cap s_{\text{VAE}}} y(i,t)_{\hat{G}} \times \text{I}(i \in H_h)\right]\right)
+\end{aligned} \tag{8}\]</span></span></p>
+<p>where <span class="math inline">\(P_m \cdot = P_m^*\)</span> for slow and fast start scenarios, and <span class="math inline">\(P_m \cdot = P_m^\prime\)</span> for extended and shortened cycle length scenarios. Analogous artificially modified versions of the state-level mean <span class="math inline">\(\hat{\mu}_{VAE}\)</span> and its estimated variance <span class="math inline">\(\hat{v}(\hat{\mu}_{VAE})\)</span> were then obtained by substituting <span class="math inline">\(\hat{\mu}_{h,VAE}\)</span> for <span class="math inline">\(\hat{\mu}_{h}\)</span> in <a href="#eq-mu-hat" class="quarto-xref">Eq.&nbsp;2</a> and <a href="#eq-var-mu-hat" class="quarto-xref">Eq.&nbsp;3</a>, where now,</p>
+<!-- AS OF NOW:
+
+$$\hat{v}(\hat{\mu}_{h,VAE}) = \frac{\left(\left[\sum\limits_{i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot} y(i,t) - \bar{y}\right]^2 + \left[\sum\limits_{i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M} y(i,t)_{\hat{G}} - \bar{y}_{\hat{G}}\right]^2 \text{I}(i \in H_h) \right)}{n_h(n_h - 1)}$$
+
+where $\bar{y}$ is the average of $y(i,t)$ for $i \in \mathcal{P}_M \setminus \mathcal{P}_M \cdot \cap \ h$
+and $\bar{y}_{\hat{G}}$ is the average of $y(i,t)_{\hat{G}}$ for  
+$i \in \mathcal{P}_M \cdot \setminus \mathcal{P}_M \cap \ h$.
+-->
+<p><span class="math display">\[\hat{v}(\hat{\mu}_{h,\text{VAE}}) = \frac{\sum\limits_{m=1}^{M\cdot} \left(\sum\limits_{i \in P_m\cdot \setminus s_{\text{VAE}}} \left[y(i,t) - \hat{\mu}_{h,\text{VAE}}\right]^2 \text{I}(i \in H_h) + \sum\limits_{i \in P_m\cdot \cap s_{\text{VAE}}} \left[y(i,t)_{\hat{G}} - \hat{\mu}_{h,\text{VAE}}\right]^2 \text{I}(i \in H_h) \right)}{n_h(n_h - 1)}\]</span> where <span class="math inline">\(\hat{\mu}_{h,VAE}\)</span> is the pooled poststratum mean defined in <a href="#eq-mu-hat-h-vae" class="quarto-xref">Eq.&nbsp;8</a>.</p>
+<p>Finally, simulated total estimates <span class="math inline">\(\hat\tau_{VAE}\)</span> and variance estimates <span class="math inline">\(\hat{v}(\hat\tau_{VAE})\)</span> were obtained by substituting <span class="math inline">\(\hat{\mu}_{VAE}\)</span> for <span class="math inline">\(\hat{\mu}\)</span> in <a href="#eq-tau-hat" class="quarto-xref">Eq.&nbsp;5</a> and <a href="#eq-var-tau-hat" class="quarto-xref">Eq.&nbsp;6</a>, and simulated CV’s were obtained by substituting <span class="math inline">\(\hat{v}(\hat\tau_{VAE})\)</span> for <span class="math inline">\(\hat{v}(\hat\tau)\)</span> in <a href="#eq-se-pct" class="quarto-xref">Eq.&nbsp;7</a> for each of the 1000 trials in each simulation. The 1000 simulated estimated totals and CV’s for each state, scenario and regimen were then visually compared with the singular realized estimates obtained using <a href="#eq-tau-hat" class="quarto-xref">Eq.&nbsp;5</a> and <a href="#eq-var-tau-hat" class="quarto-xref">Eq.&nbsp;6</a> to evaluate trends in deviation of simulated VAE scenarios from the historic operational status quo.</p>
+<p>The procedure described above represents a conceptually and computationally simple way to apply additional annual volume growth to plot observations we want to simulate as measured late under VAE, or to remove annual growth from plot observations we want to simulate as measured early under VAE, over 1000 alternative realizations of random plot-level growth processes. We then use these artificially modified datasets to compute simulated total and CV estimates to compare visually against the single realized operational database estimate for each state as indication of anticipated statistical consequences of operational VAE.</p>
+<p>We compared end results obtained by sampling directly from the empirical distribution <span class="math inline">\(\hat{G}\)</span> with end results obtained by selecting <span class="math inline">\(n_{VAE}\)</span> random vectors from 2-parameter Weibull distributions fit to the empirical <span class="math inline">\(\hat{G}\)</span> in each state. Though the results were fairly similar, we chose the ECDF-based approach to assuage concerns about poor visual correspondence between fitted Weibull density plots and and observed empirical density plots of <span class="math inline">\(\hat{G}\)</span>.</p>
+<p>Finally, under the dropped micropanel scenarios, no plots are simulated to be measured early or late; rather, they are simply skipped altogether, and so there is no opportunity to simulate random volume change as was done for the other two scenarios. Instead, for each fixed value of <span class="math inline">\(d\)</span> in each state, we randomized which <span class="math inline">\(d\)</span> micropanels per macropanel were selected to be dropped. We then computed estimated totals and CVs using <a href="#eq-tau-hat" class="quarto-xref">Eq.&nbsp;5</a> and <a href="#eq-se-pct" class="quarto-xref">Eq.&nbsp;7</a>, but substituting <span class="math inline">\(\tilde{\mathcal{P}}_M\)</span> and <span class="math inline">\(\tilde{P}_m\)</span> into the appropriate summation supports in the preceding equations.</p>
+<!--In this study, for poststratum mean estimation under the fast start and slow start scenarios described above, 
+we substitute $P_m*$ where $P_m$ appears in @eq-mu-hat-h. Under the extended and shortened 
+cycle length scenarios we substitute $P^\prime_m$ where $P_m$ appears in @eq-mu-hat-h.
+And finally, under the dropped micropanel scenarios, we substitute $\tilde{P}_m$
+where $P_m$ appears in @eq-mu-hat-h.-->
 </section>
 </section>
 </section>
 <section id="sec-results" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="sec-results"><span class="header-section-number">3</span> Results</h2>
+<!-- ---
+title: "results" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+--- -->
+<section id="maybe-some-stuff-here" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="maybe-some-stuff-here"><span class="header-section-number">3.1</span> Maybe some stuff here</h3>
+<p>Do I need some initial summary stuff of some kind up front? A table with numbers of forested/nonforested plots and so forth perhaps? Figures of <span class="math inline">\(\hat{g}\)</span>?</p>
+<p>Figures of measurement year sample means and mixed annual estimates over the two cycles of interest in each state, to support the simulation results?</p>
+</section>
+<section id="slow-and-fast-start" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="slow-and-fast-start"><span class="header-section-number">3.2</span> Slow and Fast Start</h3>
+<p><a href="#fig-slow-fast" class="quarto-xref">Figure&nbsp;1</a> plots the percent deviation of simulated total estimates from the single realized total estimate in each of the three states on the <span class="math inline">\(x\)</span>-axis, against CV% on the <span class="math inline">\(y\)</span>-axis. The individual state panels are ordered increasing by their three different prescribed cycle lengths, seen in parentheses next to each state abbreviation. 1000 simulations each of a fast start scenario, in blue, and a slow start scenario, in gold, are shown. The black dots represent the actual realized total net merchantable volume estimates one would obtain from operational databases and estimators, (i.e., from FIADB using equations 5 and 8 in <span class="citation" data-cites="gb2">Westfall, Coulston, et al. (<a href="#ref-gb2" role="doc-biblioref">2022</a>)</span> and from EVALIDATOR), for the most recent complete cycle in each state.</p>
+<div id="fig-slow-fast" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-slow-fast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="./images/fast_slow_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for slow start (gold dots) and fast start (blue points) scenarios in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="./images/fast_slow_three_states_manuscript.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-slow-fast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for slow start (gold dots) and fast start (blue points) scenarios in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation.
+</figcaption>
+</figure>
+</div>
+<p>Under the fast start scenario in Maine, some plots were simulated to have less time to accumulate volume, so estimates of the total declined in simulation; that is, they generally shifted to the left of the realized total estimate, with variation attributable to the random backward growth artificially applied to the “early” plot measurements. CV’s increase slightly, owing to the smaller estimated total in the denominator of <a href="#eq-se-pct" class="quarto-xref">Eq.&nbsp;7</a>. The opposite happens under the slow start scenario represented by the gold cloud of dots in the first panel: late plots were simulated to have more time to accumulate volume, and therefore larger total estimates, and therefore slightly smaller CV’s, owing to the larger estimated totals in the denominators.</p>
+<p>In Alabama, the directions of the behavior are about the same, though the magnitudes are a bit greater, attributable to faster southeastern forest growth rates. <span style="color: red;">Is this defenisible? Do I need to compare <span class="math inline">\(\hat{G}\)</span> for Maine and Alabama to support this statement?</span></p>
+<p>In Montana, however, the directions of the relationships essentially invert; we obtain smaller simulated totals and larger CVs under the slow start scenario, and larger estimated totals and commensurate or slightly smaller CVs under the fast start scenario. This is likely attributable to high rates of disturbance in western forests. As noted in the Methods section, <span class="math inline">\(g_i\)</span> can be negative, reflecting observed plot-level volume loss in the intervening period between the previous and most recent measurement. This happens more often in MT than in ME and AL, leading to a higher likelihood of a negative random draw from <span class="math inline">\(\hat{G}\)</span>, and therefore higher frequencies of simulated volume loss.</p>
+<p>In this case, late measurements appear to lead to longer exposure to chronic or episodic disturbance potential, and therefore more time to lose volume on average. This effect, when sampling from the empirical distribution of observed volume changes<br>
+since the last complete cycle to simulate growth, appears to outweigh the positive growth in our simulations, and so total estimates are actually larger under slow start and smaller under fast start in Montana.</p>
+</section>
+<section id="shortened-and-extended-cycle-length" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="shortened-and-extended-cycle-length"><span class="header-section-number">3.3</span> Shortened and Extended Cycle Length</h3>
+<p><a href="#fig-ext-cycle" class="quarto-xref">Figure&nbsp;2</a> is analogous to <a href="#fig-slow-fast" class="quarto-xref">Figure&nbsp;1</a>, but for shortened and extended cycle length scenarios. In Maine, with its 5-year prescribed inventory cycle length, the cycle can only be extended to 7, 10, or 14 years. Therefore in every case, plots are simulated to be measured later than they actually were. Total estimates therefore increase as a function of the magnitude of the cycle length extension, and the overall increasing but also increasingly diffuse CV’s result from higher within-sample variability among the 1000 simulations arising from the increased incorporation of the random growth mechanism as more measurements are shifted and “grown forward” under the longer simulated lengths.</p>
+<p>In Alabama, we observe lower simulated totals than the realized total under the nominal 7-year cycle length when we shorten to a 5-year cycle (the blue points in the middle panel). We then observe higher totals when we extend to 10 and 14 years—though again at greater magnitudes than in Maine, owing to faster rates of volume accumulation.</p>
+<div id="fig-ext-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ext-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="./images/ext_cycle_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for shortened and extended cycle length scenarios (of 5, 7, 10 and/or 14 years, differentiated by other colors) relative to nominally prescribed cycle length in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="./images/ext_cycle_three_states_manuscript.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ext-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for shortened and extended cycle length scenarios (of 5, 7, 10 and/or 14 years, differentiated by other colors) relative to nominally prescribed cycle length in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation.
+</figcaption>
+</figure>
+</div>
+<p>Finally in Montana, the relationship between scenario and simulated volume deviation is once again essentially inverted: when we extend the cycle length from 10 to 14 years, average simulated total estimates decline, because our simulation method suggests that plots artificially shifted forward had more time to lose volume to disturbance. When we shorten maximally from the 10-year cycle to a 5-year cycle, we observe<br>
+fairly large gains in simulated estimated total volume from the relatively many plots artificially spared from disturbance. When we shorten to the lesser extent of 7 years, we also gain simulated total volume, but less. However, the magnitudes of this effect in both directions are compressed toward the realized estimate in comparison with the other two states.</p>
+</section>
+<section id="dropped-micropanels-1" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="dropped-micropanels-1"><span class="header-section-number">3.4</span> Dropped Micropanels</h3>
+<p><a href="#fig-dropped" class="quarto-xref">Figure&nbsp;3</a> plots the percent deviation of simulated total estimates from the single realized total estimate in each of the three states on the <span class="math inline">\(x\)</span>-axis, against CV% on the <span class="math inline">\(y\)</span>-axis as a function of <span class="math inline">\(d\)</span>, or the number of micropanels dropped per micropanel under simulation. As described in the Methods section, because plot measurements are only simulated to be dropped or retained here, and not measured early or late, we randomized which sets of micropanels were dropped over the thousand simulations for each state and regimen to obtain some since of the variation one might expect.</p>
+<div id="fig-dropped" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dropped-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="./images/incomplete_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel (blue, gold, and purple points, respectively) in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="./images/incomplete_three_states_manuscript.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dropped-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel (blue, gold, and purple points, respectively) in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation.
+</figcaption>
+</figure>
+</div>
+<p>The most obvious outcome is that in every state, estimated standard errors increase with the number of micropanels dropped owing to increasing declines in sample size, with random variation in the total itself attributable to which specific micropanels, and measurements contained therein, were dropped in any particular trial. The effect is greatest in the state with the longest prescribed inventory cycle, i.e., MT (10-year cycle length), where dropping 1 micropanel per macropanel amounts to dropping <span class="math inline">\(\frac{1}{7}\)</span> of each panel, and the effect is least in the state with the shortest inventory cycle length, i.e., ME (5-year cycle length), where dropping one micropanel per macropanel only amounts to dropping <span class="math inline">\(\frac{1}{14}\)</span> of each macropanel.</p>
+<p>In Montana under the most severe reduction (<span class="math inline">\(d = 3\)</span>, representing a 42.9% reduction in sampling intensity relative to the prescribed intensity), standard errors could not be computed in 16 of the 1,000 simulations because random micropanel exclusions reduced at least one estimation-unit poststratum to fewer than two sample locations <span class="math inline">\((n_h &lt; 2)\)</span>), rendering the within-stratum variance estimator (<a href="#eq-var-mu-hat-h" class="quarto-xref">Eq.&nbsp;4</a>) undefined.</p>
+</section>
 </section>
 <section id="sec-discussion" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="sec-discussion"><span class="header-section-number">4</span> Discussion</h2>
+<!-- ---
+title: "discussion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+--- -->
+<section id="what-should-the-discussion-contain" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="what-should-the-discussion-contain"><span class="header-section-number">4.1</span> What should the discussion contain?</h3>
+<p>Some things to consider:</p>
+<ul>
+<li>Absolute deviation of simulated volume estimates from realized estimates was greater in regions with faster growth rates.</li>
+<li>Directions of relationships between realized estimates and simulated estimates across VAE regimens can vary with regional disturbance regimes (e.g, MT).</li>
+<li>SE expressed as a percentage of the estimated total (CV), a common way to communicate uncertainty in official estimates, increased with decreased simulated total estimates for fast/slow start and shortened/extended cycle lengths, and vice versa.</li>
+<li>The increase in CV associated with a fixed number of dropped micropanels per macropanel was higher (and more variable) in states with longer inventory cycles.</li>
+<li>Severe sampling reductions in long-cycle states (such as <span class="math inline">\(d = 3\)</span> in Montana, a 42.9% sample reduction) can deplete individual poststrata below the <span class="math inline">\((n_h \geq 2)\)</span> threshold required for design-based variance estimation, necessitating poststratum collapsing or re-stratification protocols if aggressive micropanel exclusions are ever implemented operationally.</li>
+<li>We could have developed a more complex way to simulate plot-level volume shifts resulting from<br>
+expedited or delayed remeasurement, including potentially by using tree-level growth and yield models or “linear state-space models”. But, the primary analytical objective of this study wasn’t to propose or investigate a sophisticated way to model volume accumulation or loss. The objective was to devise a simple and preliminary assessment of possible anticipated statistical implications of operational implementation of VAE in the FIA program.</li>
+<li>Micropanels can be (and are being) used to increase logistical flexibility (including with <span class="math inline">\(R = 140\)</span> in PNWRS FIA).</li>
+<li>This isn’t a trivial matter - there are statistical consequences (some more predictable than others), and they need to be weighed against budgetary, workforce, and many other considerations.</li>
+<li>More research is needed to
+<ul>
+<li>Assess outcomes on forest area estimates, ratio-of-means estimates, other attributes, and other parameters, e.g., change.</li>
+<li>Assess outcomes for other states and domains, including small domains</li>
+<li>Possibly improve methods for simulating plot-level change rather than<br>
+sampling from <span class="math inline">\(\hat{G}\)</span> observed empirically between <span class="math inline">\(\mathcal{P}_{M_0}\)</span> and <span class="math inline">\(\mathcal{P}_{M_1}\)</span></li>
+</ul></li>
+<li>The development of new estimators that flexibly assimilate time-dynamic measurement data for inference on forest population parameters will likely proliferate as a research topic area in national forest inventories in the coming years. Another objective of this research was to develop a foundational notation, linking inherently time-invariant permanent sample locations with inherently time-dependent measurements of forest traits observed at those locations, and expressing the status-quo estimators through a slightly modified lens, that could be used to support this work.</li>
+</ul>
+</section>
 </section>
 <section id="sec-conclusion" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="sec-conclusion"><span class="header-section-number">5</span> Conclusion</h2>
+<!-- ---
+title: "conclusion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+--- -->
+<section id="what-should-the-conclusion-contain" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="what-should-the-conclusion-contain"><span class="header-section-number">5.1</span> What should the conclusion contain?</h3>
+<p>Some Good Stuff Here</p>
+</section>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
@@ -463,7 +1069,7 @@ title: "dropped-p70s" (commenting out title to keep it from replacing main title
 <section id="sec-supp-mat" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="sec-supp-mat"><span class="header-section-number">6</span> Supplementary Materials</h2>
 <!-- ---
-title: "extend-shorten" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+title: "supplementary-materials" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 <section id="appendix-a-examples" class="level3" data-number="6.1">
 <h3 data-number="6.1" class="anchored" data-anchor-id="appendix-a-examples"><span class="header-section-number">6.1</span> Appendix A: Examples</h3>
@@ -473,38 +1079,38 @@ title: "extend-shorten" (commenting out title to keep it from replacing main tit
 <section id="slow-start-1" class="level5" data-number="6.1.1.1">
 <h5 data-number="6.1.1.1" class="anchored" data-anchor-id="slow-start-1"><span class="header-section-number">6.1.1.1</span> Slow Start</h5>
 <p>Consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 5\)</span>, which implies that <span class="math inline">\(k = \frac{R}{M} = 14\)</span> micropanels per macropanel. Consider further that for <span class="math inline">\(m = \{1,2\}\)</span>, we shift the last four micropanels <span class="math inline">\(q_r \in P_m\)</span> forward one macropanel. In the context of FIA, this might represent a budgetary or workforce shortfall in the first two years in an inventory cycle, necessitating a planned reduction of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in the first two macropanels.</p>
-<p>Envision then that the for <span class="math inline">\(m = \{3,4\}\)</span>, we shift the first four micropanels <span class="math inline">\(q_r \in P_m\)</span> backward one macropanel. This might represent a budgetary or workforce recovery in the following two years in the inventory cycle, enabling a planned increase of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in those next two macropanels. Finally, assume that for the final macropanel, <span class="math inline">\(m = 5\)</span> work capacity stabilizes, and the <span class="math inline">\(k = 14\)</span> micropanels in <span class="math inline">\(P_5\)</span> retain their original assignments.</p>
-<p>Under this “slow start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}\)</span> are explicitly assigned to be:</p>
-<p><span class="math display">\[\mathbf{B} = (0, 10, 20, 38, 56, 70)\]</span></p>
+<p>Envision then that for <span class="math inline">\(m = \{3,4\}\)</span>, we shift the first four micropanels <span class="math inline">\(q_r \in P_m\)</span> backward one macropanel. This might represent a budgetary or workforce recovery in the following two years in the inventory cycle, enabling a planned increase of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in those next two macropanels. Finally, assume that for the final macropanel, <span class="math inline">\(m = 5\)</span>, work capacity stabilizes, and the <span class="math inline">\(k = 14\)</span> micropanels in <span class="math inline">\(P_5\)</span> retain their original assignments.</p>
+<p>Under this “slow start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}_5\)</span> are explicitly assigned to be:</p>
+<p><span class="math display">\[\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)\]</span></p>
 <p>yielding the new macropanel assignments</p>
 <ul>
-<li><span class="math inline">\(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 10 \} = \{q_1,\ldots,q_{10}\}\)</span></li>
-<li><span class="math inline">\(P_2* = \{ q_r \in \mathcal{Q} \mid 11 \leq r \leq 20 \}\)</span></li>
-<li><span class="math inline">\(P_3* = \{ q_r \in \mathcal{Q} \mid 21 \leq r \leq 38 \}\)</span></li>
-<li><span class="math inline">\(P_4* = \{ q_r \in \mathcal{Q} \mid 39 \leq r \leq 56 \}\)</span></li>
-<li><span class="math inline">\(P_5* = \{ q_r \in \mathcal{Q} \mid 57 \leq r \leq 70 \}.\)</span></li>
+<li><span class="math inline">\(P^*_1 = \{ q_r \in \mathcal{Q} : 1 \leq r \leq 10 \} = \{q_1,\ldots,q_{10}\}\)</span></li>
+<li><span class="math inline">\(P^*_2 = \{ q_r \in \mathcal{Q} : 11 \leq r \leq 20 \}\)</span></li>
+<li><span class="math inline">\(P^*_3 = \{ q_r \in \mathcal{Q} : 21 \leq r \leq 38 \}\)</span></li>
+<li><span class="math inline">\(P^*_4 = \{ q_r \in \mathcal{Q} : 39 \leq r \leq 56 \}\)</span></li>
+<li><span class="math inline">\(P^*_5 = \{ q_r \in \mathcal{Q} : 57 \leq r \leq 70 \}.\)</span></li>
 </ul>
 </section>
 <section id="fast-start-1" class="level5" data-number="6.1.1.2">
 <h5 data-number="6.1.1.2" class="anchored" data-anchor-id="fast-start-1"><span class="header-section-number">6.1.1.2</span> Fast Start</h5>
-<p>Alternatively, consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 7\)</span>, which implies <span class="math inline">\(k = \frac{R}{M} = 10\)</span> micropanels per macropanel, and that our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources of field work is reversed. That is, extra resources for field work enable two “early” micropanels per macropanel for <span class="math inline">\(m = \{1,2,3\}\)</span>; annual sampling effort is then reduced by two micropanels per macropanel for <span class="math inline">\(m = \{4,5,6\}\)</span> to<br>
+<p>Alternatively, consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 7\)</span>, which implies <span class="math inline">\(k = \frac{R}{M} = 10\)</span> micropanels per macropanel, and that our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources for field work is reversed. That is, extra resources for field work enable two “early” micropanels per macropanel for <span class="math inline">\(m = \{1,2,3\}\)</span>; annual sampling effort is then reduced by two micropanels per macropanel for <span class="math inline">\(m = \{4,5,6\}\)</span> to<br>
 get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span> is finally reestablished for <span class="math inline">\(m = 7\)</span>.</p>
-<p>Under this “fast start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}\)</span> are explicitly assigned to be:</p>
-<p><span class="math display">\[\mathbf{B} = (0, 12, 24, 36, 44, 52, 60, 70)\]</span></p>
+<p>Under this “fast start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}_7\)</span> are explicitly assigned to be:</p>
+<p><span class="math display">\[\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)\]</span></p>
 <p>yielding the new macropanel assignments</p>
 <ul>
-<li><span class="math inline">\(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 12 \} = \{q_1,\ldots,q_{12}\}\)</span></li>
-<li><span class="math inline">\(P_2* = \{ q_r \in \mathcal{Q} \mid 13 \leq r \leq 24 \}\)</span></li>
-<li><span class="math inline">\(P_3* = \{ q_r \in \mathcal{Q} \mid 25 \leq r \leq 36 \}\)</span></li>
-<li><span class="math inline">\(P_4* = \{ q_r \in \mathcal{Q} \mid 37 \leq r \leq 44 \}\)</span></li>
-<li><span class="math inline">\(P_5* = \{ q_r \in \mathcal{Q} \mid 45 \leq r \leq 52 \}\)</span></li>
-<li><span class="math inline">\(P_6* = \{ q_r \in \mathcal{Q} \mid 53 \leq r \leq 60 \}\)</span></li>
-<li><span class="math inline">\(P_7* = \{ q_r \in \mathcal{Q} \mid 61 \leq r \leq 70 \}.\)</span></li>
+<li><span class="math inline">\(P^*_1 = \{ q_r \in \mathcal{Q} : 1 \leq r \leq 12 \} = \{q_1,\ldots,q_{12}\}\)</span></li>
+<li><span class="math inline">\(P^*_2 = \{ q_r \in \mathcal{Q} : 13 \leq r \leq 24 \}\)</span></li>
+<li><span class="math inline">\(P^*_3 = \{ q_r \in \mathcal{Q} : 25 \leq r \leq 36 \}\)</span></li>
+<li><span class="math inline">\(P^*_4 = \{ q_r \in \mathcal{Q} : 37 \leq r \leq 44 \}\)</span></li>
+<li><span class="math inline">\(P^*_5 = \{ q_r \in \mathcal{Q} : 45 \leq r \leq 52 \}\)</span></li>
+<li><span class="math inline">\(P^*_6 = \{ q_r \in \mathcal{Q} : 53 \leq r \leq 60 \}\)</span></li>
+<li><span class="math inline">\(P^*_7 = \{ q_r \in \mathcal{Q} : 61 \leq r \leq 70 \}.\)</span></li>
 </ul>
 </section>
 <section id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors" class="level5" data-number="6.1.1.3">
 <h5 data-number="6.1.1.3" class="anchored" data-anchor-id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors"><span class="header-section-number">6.1.1.3</span> Illustration of the baseline and shifted boundary deviation vectors</h5>
-<p>Continuing with the example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
+<p>Continuing with the slow start example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
 <p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span></p>
 <ul>
 <li><strong>Inputs:</strong> <span class="math inline">\(z = 2\)</span> years, <span class="math inline">\(s = -1\)</span> (slow start), and <span class="math inline">\(\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4\)</span> micropanels per year.</li>
@@ -526,33 +1132,20 @@ get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span
 </section>
 <section id="conditions-to-ensure-validity-of-the-boundary-deviation-vector" class="level5" data-number="6.1.1.4">
 <h5 data-number="6.1.1.4" class="anchored" data-anchor-id="conditions-to-ensure-validity-of-the-boundary-deviation-vector"><span class="header-section-number">6.1.1.4</span> Conditions to ensure validity of the boundary deviation vector</h5>
-<p>To ensure that a boundary deviation vector yields a physically valid modified boundary sequence under proposed slow start and fast start VAE regimens (i.e., that it precludes overlapping or empty macropanels and that it covers all <span class="math inline">\(R\)</span> micropanels), the elements of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> must satisfy the following three criteria. Firstly, the outer micropanel boundaries cannot shift; that is, the sequence <span class="math inline">\(\boldsymbol{\delta}\)</span> must always start at 0 and end at R such that <span class="math inline">\(\delta_0 = 0\)</span> and <span class="math inline">\(\quad \delta_M = 0\)</span>. Secondly, every deviation must be an integer to preserve whole micropanel blocks, i.e., <span class="math inline">\(\delta_m \in \mathbb{Z} \quad \forall i \in \{0, 1, \dots, M\}\)</span>. Finally, to prevent empty macro panels or inverted boundaries, adjacent elements must maintain ordering such that <span class="math inline">\((u_m + \delta_m) &gt; (u_{m-1} + \delta_{m-1}), \quad \forall m \in \{1, 2, \dots, M\}\)</span>.</p>
+<p>To ensure that a boundary deviation vector yields a physically valid modified boundary sequence under proposed slow start and fast start VAE regimens (i.e., that it precludes overlapping or empty macropanels and that it covers all <span class="math inline">\(R\)</span> micropanels), the elements of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> must satisfy the following three criteria. Firstly, the outer micropanel boundaries cannot shift; that is, the sequence <span class="math inline">\(\mathbf{B}_M\)</span> must always start at <span class="math inline">\(0\)</span> and end at <span class="math inline">\(R\)</span> such that <span class="math inline">\(\delta_0 = 0\)</span> and <span class="math inline">\(\delta_M = 0\)</span>. Secondly, every deviation must be an integer to preserve whole micropanel blocks, i.e., <span class="math inline">\(\delta_m \in \mathbb{Z} \quad \forall m \in \{0, 1, \dots, M\}\)</span>. Finally, to prevent empty macropanels or inverted boundaries, adjacent elements must maintain ordering such that <span class="math inline">\((u_m + \delta_m) &gt; (u_{m-1} + \delta_{m-1}), \quad \forall m \in \{1, 2, \dots, M\}\)</span>.</p>
 </section>
 <section id="example-evaluation-of-the-modified-macropanel-lookup-function-for-fastslow-start" class="level5" data-number="6.1.1.5">
 <h5 data-number="6.1.1.5" class="anchored" data-anchor-id="example-evaluation-of-the-modified-macropanel-lookup-function-for-fastslow-start"><span class="header-section-number">6.1.1.5</span> Example evaluation of the modified macropanel lookup function for fast/slow start</h5>
-<p>To locate micropanel <span class="math inline">\(q_{25}\)</span> using the upper bounds contained in <span class="math inline">\(\mathbf{B}\)</span> for the <span class="math inline">\(M = 5\)</span> slow start example described above (i.e., <span class="math inline">\(b_1=10, b_2=20, b_3=38, b_4=56, b_5 = 70)\)</span>:</p>
-<p><span class="math display">\[f_b(25) = 1 + [25 &gt; 10] + [25 &gt; 20] + [25 &gt; 38] + [25 &gt; 56]\]</span> <span class="math display">\[f_b(25) = 1 + 1 + 1 + 0 + 0 = 3.\]</span></p>
-<p>This correctly links micropanel <span class="math inline">\(q_{25}\)</span> to modified macropanel <span class="math inline">\(P_3*\)</span>.</p>
-<!--#### Approach 2: The Interval Mapping / Step Function Approach
-Alternatively, the modified macropanel lookup function $f_b(r)$ can be explicitly 
-mapped using a piecewise step function that matches the distinct index windows 
-of our chosen $M=5$ shifted layout:
-
-$$f_b(r) = \begin{cases} 
-1 & \text{if } 1 \le j \le 10 \\ 
-2 & \text{if } 11 \le j \le 20 \\ 
-3 & \text{if } 21 \le j \le 38 \\ 
-4 & \text{if } 39 \le j \le 56 \\ 
-5 & \text{if } 57 \le j \le 70 
-\end{cases}$$
--->
+<p>To locate micropanel <span class="math inline">\(q_{25}\)</span> using the upper bounds contained in <span class="math inline">\(\mathbf{B}_5\)</span> for the <span class="math inline">\(M = 5\)</span> slow start example described above (i.e., <span class="math inline">\(b_1=10, b_2=20, b_3=38, b_4=56, b_5 = 70)\)</span>:</p>
+<p><span class="math display">\[f_*(25) = 1 + [25 &gt; 10] + [25 &gt; 20] + [25 &gt; 38] + [25 &gt; 56]\]</span> <span class="math display">\[f_*(25) = 1 + 1 + 1 + 0 + 0 = 3.\]</span></p>
+<p>This correctly links micropanel <span class="math inline">\(q_{25}\)</span> to modified macropanel <span class="math inline">\(P^*_3\)</span>.</p>
 </section>
 </section>
 <section id="extended-and-shortened-cycle-lengths-1" class="level4" data-number="6.1.2">
 <h4 data-number="6.1.2" class="anchored" data-anchor-id="extended-and-shortened-cycle-lengths-1"><span class="header-section-number">6.1.2</span> Extended and Shortened Cycle Lengths</h4>
-<section id="subpanel-redistribution-from-mathcalp_5-to-mathcalp_7" class="level5" data-number="6.1.2.1">
-<h5 data-number="6.1.2.1" class="anchored" data-anchor-id="subpanel-redistribution-from-mathcalp_5-to-mathcalp_7"><span class="header-section-number">6.1.2.1</span> Subpanel Redistribution: From <span class="math inline">\(\mathcal{P}_{5}\)</span> to <span class="math inline">\(\mathcal{P}_{7}\)</span></h5>
-<p>The 70 micropanels are reallocated from 5 blocks of 14 into 7 blocks of 10. This redistribution preserves a contiguous partitioning across the entire set of micropanels <span class="math inline">\(q_r \in Q\)</span>.</p>
+<section id="subpanel-redistribution-from-mathcalp_5-to-mathcalpprime_7" class="level5" data-number="6.1.2.1">
+<h5 data-number="6.1.2.1" class="anchored" data-anchor-id="subpanel-redistribution-from-mathcalp_5-to-mathcalpprime_7"><span class="header-section-number">6.1.2.1</span> Subpanel Redistribution: From <span class="math inline">\(\mathcal{P}_{5}\)</span> to <span class="math inline">\(\mathcal{P}^\prime_{7}\)</span></h5>
+<p>The 70 micropanels are reallocated from 5 blocks of 14 into 7 blocks of 10. This redistribution preserves a contiguous partitioning across the entire set of micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span>.</p>
 <hr>
 </section>
 <section id="the-original-partition-structure-mathcalp_5" class="level5" data-number="6.1.2.2">
@@ -567,17 +1160,17 @@ $$f_b(r) = \begin{cases}
 </ul>
 <hr>
 </section>
-<section id="the-new-extended-partition-structure-mathcalp_7" class="level5" data-number="6.1.2.3">
-<h5 data-number="6.1.2.3" class="anchored" data-anchor-id="the-new-extended-partition-structure-mathcalp_7"><span class="header-section-number">6.1.2.3</span> 2. The New Extended Partition Structure (<span class="math inline">\(\mathcal{P}_{7}\)</span>)</h5>
-<p>When the configuration expands to <span class="math inline">\(M^\prime = 7\)</span> and <span class="math inline">\(k^\prime = 10\)</span>, the layout partition updates to <span class="math inline">\(\mathcal{P}^\prime_7 = \{P'_1, P'_2, P'_3, P'_4, P'_5, P'_6, P'_7\}\)</span>:</p>
+<section id="the-new-extended-partition-structure-mathcalpprime_7" class="level5" data-number="6.1.2.3">
+<h5 data-number="6.1.2.3" class="anchored" data-anchor-id="the-new-extended-partition-structure-mathcalpprime_7"><span class="header-section-number">6.1.2.3</span> 2. The New Extended Partition Structure (<span class="math inline">\(\mathcal{P}^\prime_{7}\)</span>)</h5>
+<p>When the configuration expands to <span class="math inline">\(M^\prime = 7\)</span> and <span class="math inline">\(k^\prime = 10\)</span>, the layout partition updates to <span class="math inline">\(\mathcal{P}^\prime_7 = \{P^\prime_1, P^\prime_2, P^\prime_3, P^\prime_4, P^\prime_5, P^\prime_6, P^\prime_7\}\)</span>:</p>
 <ul>
-<li><span class="math inline">\(P'_1 = \{q_1, \dots, q_{10}\}\)</span></li>
-<li><span class="math inline">\(P'_2 = \{q_{11}, \dots, q_{20}\}\)</span></li>
-<li><span class="math inline">\(P'_3 = \{q_{21}, \dots, q_{30}\}\)</span></li>
-<li><span class="math inline">\(P'_4 = \{q_{31}, \dots, q_{40}\}\)</span></li>
-<li><span class="math inline">\(P'_5 = \{q_{41}, \dots, q_{50}\}\)</span></li>
-<li><span class="math inline">\(P'_6 = \{q_{51}, \dots, q_{60}\}\)</span></li>
-<li><span class="math inline">\(P'_7 = \{q_{61}, \dots, q_{70}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_1 = \{q_1, \dots, q_{10}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_2 = \{q_{11}, \dots, q_{20}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_3 = \{q_{21}, \dots, q_{30}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_4 = \{q_{31}, \dots, q_{40}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_5 = \{q_{41}, \dots, q_{50}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_6 = \{q_{51}, \dots, q_{60}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_7 = \{q_{61}, \dots, q_{70}\}\)</span></li>
 </ul>
 <hr>
 </section>
@@ -592,44 +1185,44 @@ $$f_b(r) = \begin{cases}
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">New Macropanel (<span class="math inline">\(P'_i\)</span>)</th>
-<th style="text-align: left;">Composition from Original Macropanels (<span class="math inline">\(P_j\)</span>)</th>
+<th style="text-align: left;">New Macropanel (<span class="math inline">\(P^\prime_{m^\prime}\)</span>)</th>
+<th style="text-align: left;">Composition from Original Macropanels (<span class="math inline">\(P_m\)</span>)</th>
 <th style="text-align: left;">Subpanel Range</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_1\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_1\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of <span class="math inline">\(P_1\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_1, \dots, q_{10}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_2\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_2\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_1\)</span> (4 subpanels) + the first part of <span class="math inline">\(P_2\)</span> (6 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{11}, \dots, q_{14}\} \cup \{q_{15}, \dots, q_{20}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_3\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_3\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_2\)</span> (8 subpanels) + the first part of <span class="math inline">\(P_3\)</span> (2 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{21}, \dots, q_{28}\} \cup \{q_{29}, \dots, q_{30}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_4\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_4\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of the middle of <span class="math inline">\(P_3\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{31}, \dots, q_{40}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_5\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_5\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_3\)</span> (2 subpanels) + the first part of <span class="math inline">\(P_4\)</span> (8 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{41}, \dots, q_{42}\} \cup \{q_{43}, \dots, q_{50}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_6\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_6\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_4\)</span> (6 subpanels) + the first part of <span class="math inline">\(P_5\)</span> (4 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{51}, \dots, q_{56}\} \cup \{q_{57}, \dots, q_{60}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_7\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_7\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of the remainder of <span class="math inline">\(P_5\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{61}, \dots, q_{70}\}\)</span></td>
 </tr>
@@ -641,78 +1234,77 @@ $$f_b(r) = \begin{cases}
 <section id="example-cases-for-cycle-length-extension-m5-k14-implies-mprime7-kprime10" class="level6" data-number="6.1.2.5.1">
 <h6 data-number="6.1.2.5.1" class="anchored" data-anchor-id="example-cases-for-cycle-length-extension-m5-k14-implies-mprime7-kprime10"><span class="header-section-number">6.1.2.5.1</span> Example cases for cycle length extension (<span class="math inline">\(M=5, k=14 \implies M^\prime=7, k^\prime=10\)</span>)</h6>
 <ul>
-<li><strong>Boundary Case A: The absolute first micropanel</strong>
+<li><strong>Boundary Case A: The absolute first micropanel (<span class="math inline">\(q_1\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(l = 1\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)14 + 1}{10} \right\rceil = \left\lceil \frac{1}{10} \right\rceil = 1\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_1\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)14 + 1) = f^\prime(1) = \left\lceil \frac{1}{10} \right\rceil = 1\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_1\)</span></strong> (Correct).</li>
 </ul></li>
-<li><strong>Boundary Case B: An overlapping boundary micropanel</strong>
+<li><strong>Boundary Case B: An overlapping boundary micropanel (<span class="math inline">\(q_{12}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(l = 12\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 12) = \left\lceil \frac{(1 - 1)14 + 12}{10} \right\rceil
-= \left\lceil \frac{12}{10} \right\rceil = \lceil 1.2 \rceil = 2\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_{12}\)</span> shifts into the second macro panel).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)14 + 12) = f^\prime(12) = \left\lceil \frac{12}{10} \right\rceil = \lceil 1.2 \rceil = 2\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_{12}\)</span> shifts into the second macropanel).</li>
 </ul></li>
-<li><strong>Boundary Case C: The absolute final micropanel</strong>
+<li><strong>Boundary Case C: The absolute final micropanel (<span class="math inline">\(q_{70}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 5\)</span>, <span class="math inline">\(l = 14\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(5, 14) = \left\lceil \frac{(5 - 1)14 + 14}{10} \right\rceil = \left\lceil \frac{56 + 14}{10} \right\rceil = \left\lceil \frac{70}{10} \right\rceil = 7\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_7\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((5 - 1)14 + 14) = f^\prime(70) = \left\lceil \frac{70}{10} \right\rceil = 7\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_7\)</span></strong> (Correct).</li>
 </ul></li>
 </ul>
 </section>
 <section id="example-cases-for-cycle-length-shortening-m14-k5-implies-mprime10-kprime7" class="level6" data-number="6.1.2.5.2">
 <h6 data-number="6.1.2.5.2" class="anchored" data-anchor-id="example-cases-for-cycle-length-shortening-m14-k5-implies-mprime10-kprime7"><span class="header-section-number">6.1.2.5.2</span> Example cases for cycle length shortening (<span class="math inline">\(M=14, k=5 \implies M^\prime=10, k^\prime=7\)</span>)</h6>
-<p>The general mapping formula works for shortening cycle lengths as well. Because the formula tracks the unique sequential micropanel index <span class="math inline">\(r\)</span>, it remains valid whether the macropanel count <span class="math inline">\(M\)</span> increases or decreases.</p>
+<p>The general mapping formula works for shortening cycle lengths as well. Because the formula tracks the unique sequential micropanel index <span class="math inline">\(r = (m - 1)k + l\)</span>, it remains valid whether the macropanel count <span class="math inline">\(M^\prime\)</span> increases or decreases.</p>
 <ul>
 <li><strong>Test Case A: The absolute first micropanel (<span class="math inline">\(q_1\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1, l = 1\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)5 + 1}{7} \right\rceil = \left\lceil \frac{1}{7} \right\rceil = 1\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_1\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)5 + 1) = f^\prime(1) = \left\lceil \frac{1}{7} \right\rceil = 1\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_1\)</span></strong> (Correct).</li>
 </ul></li>
 <li><strong>Test Case B: A mid-point boundary crossing micropanel (<span class="math inline">\(q_8\)</span>)</strong>
 <ul>
-<li>Input: <span class="math inline">\(m = 2, l = 3\)</span> (The 3rd micropanel of the 2nd original macro panel)</li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(2, 3) = \left\lceil \frac{(2 - 1)5 + 3}{7} \right\rceil = \left\lceil \frac{8}{7} \right\rceil = \lceil 1.14 \rceil = 2\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_8\)</span> shifts into the second new macro panel).</li>
+<li>Input: <span class="math inline">\(m = 2, l = 3\)</span> (The 3rd micropanel of the 2nd original macropanel)</li>
+<li>Calculation: <span class="math display">\[f^\prime((2 - 1)5 + 3) = f^\prime(8) = \left\lceil \frac{8}{7} \right\rceil = \lceil 1.14 \rceil = 2\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_8\)</span> shifts into the second new macropanel).</li>
 </ul></li>
 <li><strong>Test Case C: The absolute final micropanel (<span class="math inline">\(q_{70}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 14, l = 5\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(14, 5) = \left\lceil \frac{(14 - 1)5 + 5}{7} \right\rceil = \left\lceil \frac{65 + 5}{7} \right\rceil = \left\lceil \frac{70}{7} \right\rceil = 10\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_{10}\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((14 - 1)5 + 5) = f^\prime(70) = \left\lceil \frac{70}{7} \right\rceil = 10\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_{10}\)</span></strong> (Correct).</li>
 </ul></li>
 </ul>
 </section>
 </section>
 </section>
-<section id="dropped-micropanels-1" class="level4" data-number="6.1.3">
-<h4 data-number="6.1.3" class="anchored" data-anchor-id="dropped-micropanels-1"><span class="header-section-number">6.1.3</span> Dropped Micropanels</h4>
-<p>To represent the dropped micropanel scenario where the final micropanel in each macropanel in a cycle is dropped, we can modify the upper bound constraint of the index sets. Let <span class="math inline">\(\mathcal{D}_M \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span>. Because the final micropanel in each macropanel has index <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be generally expressed as</p>
-<p><span class="math display">\[\mathcal{D}_M = \{ q_r \in \mathcal{Q} \mid r = m \cdot k, \text{ for } m = 1, 2, \dots, M \}\]</span></p>
-<p>The modified cycle <span class="math inline">\(\mathcal{P}'_M\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at the value <span class="math inline">\(r = mk - 1\)</span>:</p>
-<p><span class="math display">\[\mathcal{P}'_M = \{P'_1, P'_2, \dots, P'_M\}\]</span></p>
-<p>Where each truncated macro panel <span class="math inline">\(P'_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
-<p><span class="math display">\[P'_m = \{ q_r \in \mathcal{Q} \mid (m-1)k + 1 \leq r \leq mk - 1 \}\]</span></p>
-<section id="dropped-micropanel-examples" class="level5" data-number="6.1.3.1">
-<h5 data-number="6.1.3.1" class="anchored" data-anchor-id="dropped-micropanel-examples"><span class="header-section-number">6.1.3.1</span> Dropped micropanel examples:</h5>
+<section id="dropped-micropanels-2" class="level4" data-number="6.1.3">
+<h4 data-number="6.1.3" class="anchored" data-anchor-id="dropped-micropanels-2"><span class="header-section-number">6.1.3</span> Dropped Micropanels</h4>
+<p>To represent the dropped micropanel scenario where the final micropanel (<span class="math inline">\(d = 1\)</span>) in each macropanel in a cycle is dropped, we can modify the upper bound constraint of the index sets. Let <span class="math inline">\(\mathcal{D}_{M,1} \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span> under <span class="math inline">\(d = 1\)</span>. Because the final micropanel in each macropanel has index <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be generally expressed as</p>
+<p><span class="math display">\[\mathcal{D}_{M,1} = \{ q_r \in \mathcal{Q} : r = m \cdot k, \text{ for } m = 1, 2, \dots, M \}\]</span></p>
+<p>The modified cycle <span class="math inline">\(\tilde{\mathcal{P}}_{M,1}\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at the value <span class="math inline">\(r = mk - 1\)</span>:</p>
+<p><span class="math display">\[\tilde{\mathcal{P}}_{M,1} = \{\tilde{P}_1, \tilde{P}_2, \dots, \tilde{P}_M\}\]</span></p>
+<p>where each truncated macropanel <span class="math inline">\(\tilde{P}_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
+<p><span class="math display">\[\tilde{P}_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - 1 \}\]</span></p>
+<section id="dropped-micropanel-examples-d-1" class="level5" data-number="6.1.3.1">
+<h5 data-number="6.1.3.1" class="anchored" data-anchor-id="dropped-micropanel-examples-d-1"><span class="header-section-number">6.1.3.1</span> Dropped micropanel examples (<span class="math inline">\(d = 1\)</span>):</h5>
 <ul>
 <li><strong>For <span class="math inline">\(M = 5\)</span></strong> (<span class="math inline">\(k = 14\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_5 = \{q_{14}, q_{28}, q_{42}, q_{56}, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, \dots, q_{13}\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{5,1} = \{q_{14}, q_{28}, q_{42}, q_{56}, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, \dots, q_{13}\}\)</span></li>
 </ul></li>
 <li><strong>For <span class="math inline">\(M = 7\)</span></strong> (<span class="math inline">\(k = 10\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_7 = \{q_{10}, q_{20}, q_{30}, q_{40}, q_{50}, q_{60}, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, \dots, q_{9}\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{7,1} = \{q_{10}, q_{20}, q_{30}, q_{40}, q_{50}, q_{60}, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, \dots, q_{9}\}\)</span></li>
 </ul></li>
 <li><strong>For <span class="math inline">\(M = 14\)</span></strong> (<span class="math inline">\(k = 5\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{14} = \{q_5, q_{10}, \dots, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, q_3, q_4\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{14,1} = \{q_5, q_{10}, \dots, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, q_3, q_4\}\)</span></li>
 </ul></li>
 </ul>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -728,8 +1320,14 @@ Bechtold, William A, and Paul L Patterson. 2005. <em>The Enhanced Forest Invento
 <div id="ref-conroy_thesis" class="csl-entry" role="listitem">
 Conroy, Cici. 2026. <em>Elevated FIA Nonresponse Rates in Wilderness: Investigating Barriers and Potential Solutions</em>.
 </div>
+<div id="ref-freeman2024post" class="csl-entry" role="listitem">
+Freeman, Elizabeth, Jennifer Bakken, Gretchen Moisen, Chris Toney, Mark DD Nelson, and Paul L Patterson. 2024. <span>“Poststratification for Increasing Precision in Forest Inventory and Analysis Estimates in the Rocky Mountain States.”</span> <em>Res. Note RMRS-RN-102. Fort Collins, CO: US Department of Agriculture, Forest Service, Rocky Mountain Research Station. 121 p. Https://Doi. Org/10.2737/RMRS-RN-102.</em> 102.
+</div>
 <div id="ref-sarndal_nonresponse" class="csl-entry" role="listitem">
 Särndal, Carl-Erik, and Sixten Lundström. 2005. <em>Estimation in Surveys with Nonresponse</em>. John Wiley &amp; Sons.
+</div>
+<div id="ref-sarndal_model" class="csl-entry" role="listitem">
+Särndal, Carl-Erik, Bengt Swensson, and Jan Wretman. 2003. <em>Model Assisted Survey Sampling</em>. Springer Science &amp; Business Media.
 </div>
 <div id="ref-westfall2022estimation" class="csl-entry" role="listitem">
 Westfall, James A. 2022. <span>“An Estimation Method to Reduce Complete and Partial Nonresponse Bias in Forest Inventory.”</span> <em>European Journal of Forest Research</em> 141 (5): 901–7.
@@ -754,7 +1352,7 @@ Westfall, James A, Todd A Schroeder, Joseph M McCollum, and Paul L Patterson. 20
     and Westfall, Jim},
   title = {Assessing the Influence of Variable Annual Sampling Effort on
     Official National Forest Inventory Statistics},
-  date = {2026-11-30},
+  date = {2026-12-11},
   langid = {en},
   abstract = {In this study we...}
 }
@@ -762,7 +1360,7 @@ Westfall, James A, Todd A Schroeder, Joseph M McCollum, and Paul L Patterson. 20
 C. Gaines III, George, Bryce Frank, KaDonna Randolph, and Jim Westfall.
 2026. <span>“Assessing the Influence of Variable Annual Sampling Effort
 on Official National Forest Inventory Statistics.”</span> Forest Ecology
-and Management, November 30.
+and Management, December 11.
 </div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1267,6 +1865,38 @@ and Management, November 30.
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

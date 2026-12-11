@@ -1,0 +1,50 @@
+<!-- ---
+title: "discussion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+--- -->
+### What should the discussion contain?
+
+Some things to consider:
+
+- Absolute deviation of simulated volume estimates from realized estimates was greater 
+in regions with faster growth rates.
+- Directions of relationships between realized estimates and simulated estimates across 
+VAE regimens can vary with regional disturbance regimes (e.g, MT).
+- SE expressed as a percentage of the estimated total (CV), a common way to 
+communicate uncertainty in official estimates, increased with decreased 
+simulated total estimates for fast/slow start and shortened/extended cycle lengths,
+and vice versa.
+- The increase in CV associated with a fixed number of dropped micropanels per macropanel 
+was higher (and more variable) in states with longer inventory cycles.
+- Severe sampling reductions in long-cycle states (such as $d = 3$ in Montana, a 42.9\% 
+sample reduction) can deplete individual poststrata below the $(n_h \geq 2)$ 
+threshold required for design-based variance estimation, necessitating 
+poststratum collapsing or re-stratification protocols if aggressive micropanel 
+exclusions are ever implemented operationally.
+- We could have developed a more complex way to simulate plot-level volume shifts 
+resulting from  
+expedited or delayed remeasurement, including potentially by using
+tree-level growth and yield models or "linear state-space models". 
+But, the primary analytical objective of this study wasn't to propose or investigate a sophisticated way to model 
+volume accumulation or loss. The objective was to devise a simple and preliminary 
+assessment of possible anticipated statistical implications of operational implementation of VAE
+in the FIA program.
+- Micropanels can be (and are being) used to increase logistical flexibility 
+(including with $R = 140$ in PNWRS FIA).
+- This isn’t a trivial matter - there are statistical consequences 
+(some more predictable than others), and they need to be weighed against budgetary, 
+workforce, and many other considerations.
+- More research is needed to 
+  - Assess outcomes on forest area estimates, ratio-of-means estimates, other attributes, 
+  and other parameters, e.g., change.
+  - Assess outcomes for other states and domains, including small domains
+  - Possibly improve methods for simulating plot-level change rather than  
+  sampling from $\hat{G}$ observed empirically between $\mathcal{P}_{M_0}$
+  and $\mathcal{P}_{M_1}$
+- The development of new estimators that flexibly assimilate time-dynamic measurement data for inference on 
+forest population parameters will likely proliferate as a research topic area
+in national forest inventories in the coming years. Another objective of this research was to develop 
+a foundational notation, linking inherently time-invariant permanent sample locations 
+with inherently time-dependent measurements of forest traits observed at those locations,
+and expressing the status-quo estimators through a slightly modified lens,
+that could be used to support this work. 
+

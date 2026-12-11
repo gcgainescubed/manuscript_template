@@ -190,7 +190,7 @@
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">      <!-- ---
-title: "extend-shorten" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
+title: "supplementary-materials" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
 <section id="appendix-a-examples" class="level3">
 <h3 class="anchored" data-anchor-id="appendix-a-examples">Appendix A: Examples</h3>
@@ -200,38 +200,38 @@ title: "extend-shorten" (commenting out title to keep it from replacing main tit
 <section id="slow-start" class="level5">
 <h5 class="anchored" data-anchor-id="slow-start">Slow Start</h5>
 <p>Consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 5\)</span>, which implies that <span class="math inline">\(k = \frac{R}{M} = 14\)</span> micropanels per macropanel. Consider further that for <span class="math inline">\(m = \{1,2\}\)</span>, we shift the last four micropanels <span class="math inline">\(q_r \in P_m\)</span> forward one macropanel. In the context of FIA, this might represent a budgetary or workforce shortfall in the first two years in an inventory cycle, necessitating a planned reduction of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in the first two macropanels.</p>
-<p>Envision then that the for <span class="math inline">\(m = \{3,4\}\)</span>, we shift the first four micropanels <span class="math inline">\(q_r \in P_m\)</span> backward one macropanel. This might represent a budgetary or workforce recovery in the following two years in the inventory cycle, enabling a planned increase of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in those next two macropanels. Finally, assume that for the final macropanel, <span class="math inline">\(m = 5\)</span> work capacity stabilizes, and the <span class="math inline">\(k = 14\)</span> micropanels in <span class="math inline">\(P_5\)</span> retain their original assignments.</p>
-<p>Under this “slow start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}\)</span> are explicitly assigned to be:</p>
-<p><span class="math display">\[\mathbf{B} = (0, 10, 20, 38, 56, 70)\]</span></p>
+<p>Envision then that for <span class="math inline">\(m = \{3,4\}\)</span>, we shift the first four micropanels <span class="math inline">\(q_r \in P_m\)</span> backward one macropanel. This might represent a budgetary or workforce recovery in the following two years in the inventory cycle, enabling a planned increase of field visitation by <span class="math inline">\(\frac{2}{7}\)</span> micropanels in those next two macropanels. Finally, assume that for the final macropanel, <span class="math inline">\(m = 5\)</span>, work capacity stabilizes, and the <span class="math inline">\(k = 14\)</span> micropanels in <span class="math inline">\(P_5\)</span> retain their original assignments.</p>
+<p>Under this “slow start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}_5\)</span> are explicitly assigned to be:</p>
+<p><span class="math display">\[\mathbf{B}_5 = (0, 10, 20, 38, 56, 70)\]</span></p>
 <p>yielding the new macropanel assignments</p>
 <ul>
-<li><span class="math inline">\(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 10 \} = \{q_1,\ldots,q_{10}\}\)</span></li>
-<li><span class="math inline">\(P_2* = \{ q_r \in \mathcal{Q} \mid 11 \leq r \leq 20 \}\)</span></li>
-<li><span class="math inline">\(P_3* = \{ q_r \in \mathcal{Q} \mid 21 \leq r \leq 38 \}\)</span></li>
-<li><span class="math inline">\(P_4* = \{ q_r \in \mathcal{Q} \mid 39 \leq r \leq 56 \}\)</span></li>
-<li><span class="math inline">\(P_5* = \{ q_r \in \mathcal{Q} \mid 57 \leq r \leq 70 \}.\)</span></li>
+<li><span class="math inline">\(P^*_1 = \{ q_r \in \mathcal{Q} : 1 \leq r \leq 10 \} = \{q_1,\ldots,q_{10}\}\)</span></li>
+<li><span class="math inline">\(P^*_2 = \{ q_r \in \mathcal{Q} : 11 \leq r \leq 20 \}\)</span></li>
+<li><span class="math inline">\(P^*_3 = \{ q_r \in \mathcal{Q} : 21 \leq r \leq 38 \}\)</span></li>
+<li><span class="math inline">\(P^*_4 = \{ q_r \in \mathcal{Q} : 39 \leq r \leq 56 \}\)</span></li>
+<li><span class="math inline">\(P^*_5 = \{ q_r \in \mathcal{Q} : 57 \leq r \leq 70 \}.\)</span></li>
 </ul>
 </section>
 <section id="fast-start" class="level5">
 <h5 class="anchored" data-anchor-id="fast-start">Fast Start</h5>
-<p>Alternatively, consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 7\)</span>, which implies <span class="math inline">\(k = \frac{R}{M} = 10\)</span> micropanels per macropanel, and that our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources of field work is reversed. That is, extra resources for field work enable two “early” micropanels per macropanel for <span class="math inline">\(m = \{1,2,3\}\)</span>; annual sampling effort is then reduced by two micropanels per macropanel for <span class="math inline">\(m = \{4,5,6\}\)</span> to<br>
+<p>Alternatively, consider a case where <span class="math inline">\(R = 70\)</span> and <span class="math inline">\(M = 7\)</span>, which implies <span class="math inline">\(k = \frac{R}{M} = 10\)</span> micropanels per macropanel, and that our VAE intentions are analogous to the slow start scenario described above, but the timing of the availability of resources for field work is reversed. That is, extra resources for field work enable two “early” micropanels per macropanel for <span class="math inline">\(m = \{1,2,3\}\)</span>; annual sampling effort is then reduced by two micropanels per macropanel for <span class="math inline">\(m = \{4,5,6\}\)</span> to<br>
 get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span> is finally reestablished for <span class="math inline">\(m = 7\)</span>.</p>
-<p>Under this “fast start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}\)</span> are explicitly assigned to be:</p>
-<p><span class="math display">\[\mathbf{B} = (0, 12, 24, 36, 44, 52, 60, 70)\]</span></p>
+<p>Under this “fast start” VAE regimen, the boundaries <span class="math inline">\(b_m\)</span> in <span class="math inline">\(\mathbf{B}_7\)</span> are explicitly assigned to be:</p>
+<p><span class="math display">\[\mathbf{B}_7 = (0, 12, 24, 36, 44, 52, 60, 70)\]</span></p>
 <p>yielding the new macropanel assignments</p>
 <ul>
-<li><span class="math inline">\(P_1* = \{ q_r \in \mathcal{Q} \mid 1 \leq r \leq 12 \} = \{q_1,\ldots,q_{12}\}\)</span></li>
-<li><span class="math inline">\(P_2* = \{ q_r \in \mathcal{Q} \mid 13 \leq r \leq 24 \}\)</span></li>
-<li><span class="math inline">\(P_3* = \{ q_r \in \mathcal{Q} \mid 25 \leq r \leq 36 \}\)</span></li>
-<li><span class="math inline">\(P_4* = \{ q_r \in \mathcal{Q} \mid 37 \leq r \leq 44 \}\)</span></li>
-<li><span class="math inline">\(P_5* = \{ q_r \in \mathcal{Q} \mid 45 \leq r \leq 52 \}\)</span></li>
-<li><span class="math inline">\(P_6* = \{ q_r \in \mathcal{Q} \mid 53 \leq r \leq 60 \}\)</span></li>
-<li><span class="math inline">\(P_7* = \{ q_r \in \mathcal{Q} \mid 61 \leq r \leq 70 \}.\)</span></li>
+<li><span class="math inline">\(P^*_1 = \{ q_r \in \mathcal{Q} : 1 \leq r \leq 12 \} = \{q_1,\ldots,q_{12}\}\)</span></li>
+<li><span class="math inline">\(P^*_2 = \{ q_r \in \mathcal{Q} : 13 \leq r \leq 24 \}\)</span></li>
+<li><span class="math inline">\(P^*_3 = \{ q_r \in \mathcal{Q} : 25 \leq r \leq 36 \}\)</span></li>
+<li><span class="math inline">\(P^*_4 = \{ q_r \in \mathcal{Q} : 37 \leq r \leq 44 \}\)</span></li>
+<li><span class="math inline">\(P^*_5 = \{ q_r \in \mathcal{Q} : 45 \leq r \leq 52 \}\)</span></li>
+<li><span class="math inline">\(P^*_6 = \{ q_r \in \mathcal{Q} : 53 \leq r \leq 60 \}\)</span></li>
+<li><span class="math inline">\(P^*_7 = \{ q_r \in \mathcal{Q} : 61 \leq r \leq 70 \}.\)</span></li>
 </ul>
 </section>
 <section id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors" class="level5">
 <h5 class="anchored" data-anchor-id="illustration-of-the-baseline-and-shifted-boundary-deviation-vectors">Illustration of the baseline and shifted boundary deviation vectors</h5>
-<p>Continuing with the example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
+<p>Continuing with the slow start example above, the transformation from the uniform <span class="math inline">\(R = 70\)</span>, <span class="math inline">\(M = 5\)</span>, and <span class="math inline">\(k = 14\)</span> boundary vector to the specific VAE regimen described can be obtained via:</p>
 <p><span class="math display">\[\mathbf{U}_5 = (0, 14, 28, 42, 56, 70)\]</span></p>
 <ul>
 <li><strong>Inputs:</strong> <span class="math inline">\(z = 2\)</span> years, <span class="math inline">\(s = -1\)</span> (slow start), and <span class="math inline">\(\rho = \frac{2}{7} \approx 0.286 \implies c = \frac{2}{7} \cdot 14 = 4\)</span> micropanels per year.</li>
@@ -253,33 +253,20 @@ get back on schedule; and the nominal <span class="math inline">\(k = 10\)</span
 </section>
 <section id="conditions-to-ensure-validity-of-the-boundary-deviation-vector" class="level5">
 <h5 class="anchored" data-anchor-id="conditions-to-ensure-validity-of-the-boundary-deviation-vector">Conditions to ensure validity of the boundary deviation vector</h5>
-<p>To ensure that a boundary deviation vector yields a physically valid modified boundary sequence under proposed slow start and fast start VAE regimens (i.e., that it precludes overlapping or empty macropanels and that it covers all <span class="math inline">\(R\)</span> micropanels), the elements of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> must satisfy the following three criteria. Firstly, the outer micropanel boundaries cannot shift; that is, the sequence <span class="math inline">\(\boldsymbol{\delta}\)</span> must always start at 0 and end at R such that <span class="math inline">\(\delta_0 = 0\)</span> and <span class="math inline">\(\quad \delta_M = 0\)</span>. Secondly, every deviation must be an integer to preserve whole micropanel blocks, i.e., <span class="math inline">\(\delta_m \in \mathbb{Z} \quad \forall i \in \{0, 1, \dots, M\}\)</span>. Finally, to prevent empty macro panels or inverted boundaries, adjacent elements must maintain ordering such that <span class="math inline">\((u_m + \delta_m) &gt; (u_{m-1} + \delta_{m-1}), \quad \forall m \in \{1, 2, \dots, M\}\)</span>.</p>
+<p>To ensure that a boundary deviation vector yields a physically valid modified boundary sequence under proposed slow start and fast start VAE regimens (i.e., that it precludes overlapping or empty macropanels and that it covers all <span class="math inline">\(R\)</span> micropanels), the elements of <span class="math inline">\(\boldsymbol{\delta}_M\)</span> must satisfy the following three criteria. Firstly, the outer micropanel boundaries cannot shift; that is, the sequence <span class="math inline">\(\mathbf{B}_M\)</span> must always start at <span class="math inline">\(0\)</span> and end at <span class="math inline">\(R\)</span> such that <span class="math inline">\(\delta_0 = 0\)</span> and <span class="math inline">\(\delta_M = 0\)</span>. Secondly, every deviation must be an integer to preserve whole micropanel blocks, i.e., <span class="math inline">\(\delta_m \in \mathbb{Z} \quad \forall m \in \{0, 1, \dots, M\}\)</span>. Finally, to prevent empty macropanels or inverted boundaries, adjacent elements must maintain ordering such that <span class="math inline">\((u_m + \delta_m) &gt; (u_{m-1} + \delta_{m-1}), \quad \forall m \in \{1, 2, \dots, M\}\)</span>.</p>
 </section>
 <section id="example-evaluation-of-the-modified-macropanel-lookup-function-for-fastslow-start" class="level5">
 <h5 class="anchored" data-anchor-id="example-evaluation-of-the-modified-macropanel-lookup-function-for-fastslow-start">Example evaluation of the modified macropanel lookup function for fast/slow start</h5>
-<p>To locate micropanel <span class="math inline">\(q_{25}\)</span> using the upper bounds contained in <span class="math inline">\(\mathbf{B}\)</span> for the <span class="math inline">\(M = 5\)</span> slow start example described above (i.e., <span class="math inline">\(b_1=10, b_2=20, b_3=38, b_4=56, b_5 = 70)\)</span>:</p>
-<p><span class="math display">\[f_b(25) = 1 + [25 &gt; 10] + [25 &gt; 20] + [25 &gt; 38] + [25 &gt; 56]\]</span> <span class="math display">\[f_b(25) = 1 + 1 + 1 + 0 + 0 = 3.\]</span></p>
-<p>This correctly links micropanel <span class="math inline">\(q_{25}\)</span> to modified macropanel <span class="math inline">\(P_3*\)</span>.</p>
-<!--#### Approach 2: The Interval Mapping / Step Function Approach
-Alternatively, the modified macropanel lookup function $f_b(r)$ can be explicitly 
-mapped using a piecewise step function that matches the distinct index windows 
-of our chosen $M=5$ shifted layout:
-
-$$f_b(r) = \begin{cases} 
-1 & \text{if } 1 \le j \le 10 \\ 
-2 & \text{if } 11 \le j \le 20 \\ 
-3 & \text{if } 21 \le j \le 38 \\ 
-4 & \text{if } 39 \le j \le 56 \\ 
-5 & \text{if } 57 \le j \le 70 
-\end{cases}$$
--->
+<p>To locate micropanel <span class="math inline">\(q_{25}\)</span> using the upper bounds contained in <span class="math inline">\(\mathbf{B}_5\)</span> for the <span class="math inline">\(M = 5\)</span> slow start example described above (i.e., <span class="math inline">\(b_1=10, b_2=20, b_3=38, b_4=56, b_5 = 70)\)</span>:</p>
+<p><span class="math display">\[f_*(25) = 1 + [25 &gt; 10] + [25 &gt; 20] + [25 &gt; 38] + [25 &gt; 56]\]</span> <span class="math display">\[f_*(25) = 1 + 1 + 1 + 0 + 0 = 3.\]</span></p>
+<p>This correctly links micropanel <span class="math inline">\(q_{25}\)</span> to modified macropanel <span class="math inline">\(P^*_3\)</span>.</p>
 </section>
 </section>
 <section id="extended-and-shortened-cycle-lengths" class="level4">
 <h4 class="anchored" data-anchor-id="extended-and-shortened-cycle-lengths">Extended and Shortened Cycle Lengths</h4>
-<section id="subpanel-redistribution-from-mathcalp_5-to-mathcalp_7" class="level5">
-<h5 class="anchored" data-anchor-id="subpanel-redistribution-from-mathcalp_5-to-mathcalp_7">Subpanel Redistribution: From <span class="math inline">\(\mathcal{P}_{5}\)</span> to <span class="math inline">\(\mathcal{P}_{7}\)</span></h5>
-<p>The 70 micropanels are reallocated from 5 blocks of 14 into 7 blocks of 10. This redistribution preserves a contiguous partitioning across the entire set of micropanels <span class="math inline">\(q_r \in Q\)</span>.</p>
+<section id="subpanel-redistribution-from-mathcalp_5-to-mathcalpprime_7" class="level5">
+<h5 class="anchored" data-anchor-id="subpanel-redistribution-from-mathcalp_5-to-mathcalpprime_7">Subpanel Redistribution: From <span class="math inline">\(\mathcal{P}_{5}\)</span> to <span class="math inline">\(\mathcal{P}^\prime_{7}\)</span></h5>
+<p>The 70 micropanels are reallocated from 5 blocks of 14 into 7 blocks of 10. This redistribution preserves a contiguous partitioning across the entire set of micropanels <span class="math inline">\(q_r \in \mathcal{Q}\)</span>.</p>
 <hr>
 </section>
 <section id="the-original-partition-structure-mathcalp_5" class="level5">
@@ -294,17 +281,17 @@ $$f_b(r) = \begin{cases}
 </ul>
 <hr>
 </section>
-<section id="the-new-extended-partition-structure-mathcalp_7" class="level5">
-<h5 class="anchored" data-anchor-id="the-new-extended-partition-structure-mathcalp_7">2. The New Extended Partition Structure (<span class="math inline">\(\mathcal{P}_{7}\)</span>)</h5>
-<p>When the configuration expands to <span class="math inline">\(M^\prime = 7\)</span> and <span class="math inline">\(k^\prime = 10\)</span>, the layout partition updates to <span class="math inline">\(\mathcal{P}^\prime_7 = \{P'_1, P'_2, P'_3, P'_4, P'_5, P'_6, P'_7\}\)</span>:</p>
+<section id="the-new-extended-partition-structure-mathcalpprime_7" class="level5">
+<h5 class="anchored" data-anchor-id="the-new-extended-partition-structure-mathcalpprime_7">2. The New Extended Partition Structure (<span class="math inline">\(\mathcal{P}^\prime_{7}\)</span>)</h5>
+<p>When the configuration expands to <span class="math inline">\(M^\prime = 7\)</span> and <span class="math inline">\(k^\prime = 10\)</span>, the layout partition updates to <span class="math inline">\(\mathcal{P}^\prime_7 = \{P^\prime_1, P^\prime_2, P^\prime_3, P^\prime_4, P^\prime_5, P^\prime_6, P^\prime_7\}\)</span>:</p>
 <ul>
-<li><span class="math inline">\(P'_1 = \{q_1, \dots, q_{10}\}\)</span></li>
-<li><span class="math inline">\(P'_2 = \{q_{11}, \dots, q_{20}\}\)</span></li>
-<li><span class="math inline">\(P'_3 = \{q_{21}, \dots, q_{30}\}\)</span></li>
-<li><span class="math inline">\(P'_4 = \{q_{31}, \dots, q_{40}\}\)</span></li>
-<li><span class="math inline">\(P'_5 = \{q_{41}, \dots, q_{50}\}\)</span></li>
-<li><span class="math inline">\(P'_6 = \{q_{51}, \dots, q_{60}\}\)</span></li>
-<li><span class="math inline">\(P'_7 = \{q_{61}, \dots, q_{70}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_1 = \{q_1, \dots, q_{10}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_2 = \{q_{11}, \dots, q_{20}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_3 = \{q_{21}, \dots, q_{30}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_4 = \{q_{31}, \dots, q_{40}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_5 = \{q_{41}, \dots, q_{50}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_6 = \{q_{51}, \dots, q_{60}\}\)</span></li>
+<li><span class="math inline">\(P^\prime_7 = \{q_{61}, \dots, q_{70}\}\)</span></li>
 </ul>
 <hr>
 </section>
@@ -319,44 +306,44 @@ $$f_b(r) = \begin{cases}
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">New Macropanel (<span class="math inline">\(P'_i\)</span>)</th>
-<th style="text-align: left;">Composition from Original Macropanels (<span class="math inline">\(P_j\)</span>)</th>
+<th style="text-align: left;">New Macropanel (<span class="math inline">\(P^\prime_{m^\prime}\)</span>)</th>
+<th style="text-align: left;">Composition from Original Macropanels (<span class="math inline">\(P_m\)</span>)</th>
 <th style="text-align: left;">Subpanel Range</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_1\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_1\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of <span class="math inline">\(P_1\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_1, \dots, q_{10}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_2\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_2\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_1\)</span> (4 subpanels) + the first part of <span class="math inline">\(P_2\)</span> (6 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{11}, \dots, q_{14}\} \cup \{q_{15}, \dots, q_{20}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_3\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_3\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_2\)</span> (8 subpanels) + the first part of <span class="math inline">\(P_3\)</span> (2 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{21}, \dots, q_{28}\} \cup \{q_{29}, \dots, q_{30}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_4\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_4\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of the middle of <span class="math inline">\(P_3\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{31}, \dots, q_{40}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_5\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_5\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_3\)</span> (2 subpanels) + the first part of <span class="math inline">\(P_4\)</span> (8 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{41}, \dots, q_{42}\} \cup \{q_{43}, \dots, q_{50}\}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_6\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_6\)</span></strong></td>
 <td style="text-align: left;">Composed of the remainder of <span class="math inline">\(P_4\)</span> (6 subpanels) + the first part of <span class="math inline">\(P_5\)</span> (4 subpanels)</td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{51}, \dots, q_{56}\} \cup \{q_{57}, \dots, q_{60}\}\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P'_7\)</span></strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(P^\prime_7\)</span></strong></td>
 <td style="text-align: left;">Completely carved out of the remainder of <span class="math inline">\(P_5\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{q_{61}, \dots, q_{70}\}\)</span></td>
 </tr>
@@ -368,48 +355,47 @@ $$f_b(r) = \begin{cases}
 <section id="example-cases-for-cycle-length-extension-m5-k14-implies-mprime7-kprime10" class="level6">
 <h6 class="anchored" data-anchor-id="example-cases-for-cycle-length-extension-m5-k14-implies-mprime7-kprime10">Example cases for cycle length extension (<span class="math inline">\(M=5, k=14 \implies M^\prime=7, k^\prime=10\)</span>)</h6>
 <ul>
-<li><strong>Boundary Case A: The absolute first micropanel</strong>
+<li><strong>Boundary Case A: The absolute first micropanel (<span class="math inline">\(q_1\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(l = 1\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)14 + 1}{10} \right\rceil = \left\lceil \frac{1}{10} \right\rceil = 1\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_1\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)14 + 1) = f^\prime(1) = \left\lceil \frac{1}{10} \right\rceil = 1\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_1\)</span></strong> (Correct).</li>
 </ul></li>
-<li><strong>Boundary Case B: An overlapping boundary micropanel</strong>
+<li><strong>Boundary Case B: An overlapping boundary micropanel (<span class="math inline">\(q_{12}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(l = 12\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 12) = \left\lceil \frac{(1 - 1)14 + 12}{10} \right\rceil
-= \left\lceil \frac{12}{10} \right\rceil = \lceil 1.2 \rceil = 2\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_{12}\)</span> shifts into the second macro panel).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)14 + 12) = f^\prime(12) = \left\lceil \frac{12}{10} \right\rceil = \lceil 1.2 \rceil = 2\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_{12}\)</span> shifts into the second macropanel).</li>
 </ul></li>
-<li><strong>Boundary Case C: The absolute final micropanel</strong>
+<li><strong>Boundary Case C: The absolute final micropanel (<span class="math inline">\(q_{70}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 5\)</span>, <span class="math inline">\(l = 14\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(5, 14) = \left\lceil \frac{(5 - 1)14 + 14}{10} \right\rceil = \left\lceil \frac{56 + 14}{10} \right\rceil = \left\lceil \frac{70}{10} \right\rceil = 7\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_7\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((5 - 1)14 + 14) = f^\prime(70) = \left\lceil \frac{70}{10} \right\rceil = 7\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_7\)</span></strong> (Correct).</li>
 </ul></li>
 </ul>
 </section>
 <section id="example-cases-for-cycle-length-shortening-m14-k5-implies-mprime10-kprime7" class="level6">
 <h6 class="anchored" data-anchor-id="example-cases-for-cycle-length-shortening-m14-k5-implies-mprime10-kprime7">Example cases for cycle length shortening (<span class="math inline">\(M=14, k=5 \implies M^\prime=10, k^\prime=7\)</span>)</h6>
-<p>The general mapping formula works for shortening cycle lengths as well. Because the formula tracks the unique sequential micropanel index <span class="math inline">\(r\)</span>, it remains valid whether the macropanel count <span class="math inline">\(M\)</span> increases or decreases.</p>
+<p>The general mapping formula works for shortening cycle lengths as well. Because the formula tracks the unique sequential micropanel index <span class="math inline">\(r = (m - 1)k + l\)</span>, it remains valid whether the macropanel count <span class="math inline">\(M^\prime\)</span> increases or decreases.</p>
 <ul>
 <li><strong>Test Case A: The absolute first micropanel (<span class="math inline">\(q_1\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 1, l = 1\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(1, 1) = \left\lceil \frac{(1 - 1)5 + 1}{7} \right\rceil = \left\lceil \frac{1}{7} \right\rceil = 1\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_1\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((1 - 1)5 + 1) = f^\prime(1) = \left\lceil \frac{1}{7} \right\rceil = 1\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_1\)</span></strong> (Correct).</li>
 </ul></li>
 <li><strong>Test Case B: A mid-point boundary crossing micropanel (<span class="math inline">\(q_8\)</span>)</strong>
 <ul>
-<li>Input: <span class="math inline">\(m = 2, l = 3\)</span> (The 3rd micropanel of the 2nd original macro panel)</li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(2, 3) = \left\lceil \frac{(2 - 1)5 + 3}{7} \right\rceil = \left\lceil \frac{8}{7} \right\rceil = \lceil 1.14 \rceil = 2\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_8\)</span> shifts into the second new macro panel).</li>
+<li>Input: <span class="math inline">\(m = 2, l = 3\)</span> (The 3rd micropanel of the 2nd original macropanel)</li>
+<li>Calculation: <span class="math display">\[f^\prime((2 - 1)5 + 3) = f^\prime(8) = \left\lceil \frac{8}{7} \right\rceil = \lceil 1.14 \rceil = 2\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_2\)</span></strong> (Correct, as global micropanel <span class="math inline">\(q_8\)</span> shifts into the second new macropanel).</li>
 </ul></li>
 <li><strong>Test Case C: The absolute final micropanel (<span class="math inline">\(q_{70}\)</span>)</strong>
 <ul>
 <li>Input: <span class="math inline">\(m = 14, l = 5\)</span></li>
-<li>Calculation: <span class="math display">\[\mathbf{f}(14, 5) = \left\lceil \frac{(14 - 1)5 + 5}{7} \right\rceil = \left\lceil \frac{65 + 5}{7} \right\rceil = \left\lceil \frac{70}{7} \right\rceil = 10\]</span></li>
-<li><em>Result:</em> Destination is <strong><span class="math inline">\(P'_{10}\)</span></strong> (Correct).</li>
+<li>Calculation: <span class="math display">\[f^\prime((14 - 1)5 + 5) = f^\prime(70) = \left\lceil \frac{70}{7} \right\rceil = 10\]</span></li>
+<li><em>Result:</em> Destination is <strong><span class="math inline">\(P^\prime_{10}\)</span></strong> (Correct).</li>
 </ul></li>
 </ul>
 </section>
@@ -417,29 +403,29 @@ $$f_b(r) = \begin{cases}
 </section>
 <section id="dropped-micropanels" class="level4">
 <h4 class="anchored" data-anchor-id="dropped-micropanels">Dropped Micropanels</h4>
-<p>To represent the dropped micropanel scenario where the final micropanel in each macropanel in a cycle is dropped, we can modify the upper bound constraint of the index sets. Let <span class="math inline">\(\mathcal{D}_M \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span>. Because the final micropanel in each macropanel has index <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be generally expressed as</p>
-<p><span class="math display">\[\mathcal{D}_M = \{ q_r \in \mathcal{Q} \mid r = m \cdot k, \text{ for } m = 1, 2, \dots, M \}\]</span></p>
-<p>The modified cycle <span class="math inline">\(\mathcal{P}'_M\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at the value <span class="math inline">\(r = mk - 1\)</span>:</p>
-<p><span class="math display">\[\mathcal{P}'_M = \{P'_1, P'_2, \dots, P'_M\}\]</span></p>
-<p>Where each truncated macro panel <span class="math inline">\(P'_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
-<p><span class="math display">\[P'_m = \{ q_r \in \mathcal{Q} \mid (m-1)k + 1 \leq r \leq mk - 1 \}\]</span></p>
-<section id="dropped-micropanel-examples" class="level5">
-<h5 class="anchored" data-anchor-id="dropped-micropanel-examples">Dropped micropanel examples:</h5>
+<p>To represent the dropped micropanel scenario where the final micropanel (<span class="math inline">\(d = 1\)</span>) in each macropanel in a cycle is dropped, we can modify the upper bound constraint of the index sets. Let <span class="math inline">\(\mathcal{D}_{M,1} \subset \mathcal{Q}\)</span> be the set of dropped micropanels for cycle configuration <span class="math inline">\(\mathcal{P}_M\)</span> under <span class="math inline">\(d = 1\)</span>. Because the final micropanel in each macropanel has index <span class="math inline">\(r = mk\)</span>, the set of dropped micropanels can be generally expressed as</p>
+<p><span class="math display">\[\mathcal{D}_{M,1} = \{ q_r \in \mathcal{Q} : r = m \cdot k, \text{ for } m = 1, 2, \dots, M \}\]</span></p>
+<p>The modified cycle <span class="math inline">\(\tilde{\mathcal{P}}_{M,1}\)</span> preserves the original <span class="math inline">\(M\)</span> distinct macropanels, but truncates the upper micropanel boundary within each macropanel at the value <span class="math inline">\(r = mk - 1\)</span>:</p>
+<p><span class="math display">\[\tilde{\mathcal{P}}_{M,1} = \{\tilde{P}_1, \tilde{P}_2, \dots, \tilde{P}_M\}\]</span></p>
+<p>where each truncated macropanel <span class="math inline">\(\tilde{P}_m\)</span> (for <span class="math inline">\(m = 1, 2, \dots, M\)</span>) is explicitly defined by:</p>
+<p><span class="math display">\[\tilde{P}_m = \{ q_r \in \mathcal{Q} : (m-1)k + 1 \leq r \leq mk - 1 \}\]</span></p>
+<section id="dropped-micropanel-examples-d-1" class="level5">
+<h5 class="anchored" data-anchor-id="dropped-micropanel-examples-d-1">Dropped micropanel examples (<span class="math inline">\(d = 1\)</span>):</h5>
 <ul>
 <li><strong>For <span class="math inline">\(M = 5\)</span></strong> (<span class="math inline">\(k = 14\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_5 = \{q_{14}, q_{28}, q_{42}, q_{56}, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, \dots, q_{13}\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{5,1} = \{q_{14}, q_{28}, q_{42}, q_{56}, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, \dots, q_{13}\}\)</span></li>
 </ul></li>
 <li><strong>For <span class="math inline">\(M = 7\)</span></strong> (<span class="math inline">\(k = 10\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_7 = \{q_{10}, q_{20}, q_{30}, q_{40}, q_{50}, q_{60}, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, \dots, q_{9}\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{7,1} = \{q_{10}, q_{20}, q_{30}, q_{40}, q_{50}, q_{60}, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, \dots, q_{9}\}\)</span></li>
 </ul></li>
 <li><strong>For <span class="math inline">\(M = 14\)</span></strong> (<span class="math inline">\(k = 5\)</span>):
 <ul>
-<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{14} = \{q_5, q_{10}, \dots, q_{70}\}\)</span></li>
-<li>Macro Panel 1: <span class="math inline">\(P'_1 = \{q_1, q_2, q_3, q_4\}\)</span></li>
+<li>Dropped Set: <span class="math inline">\(\mathcal{D}_{14,1} = \{q_5, q_{10}, \dots, q_{70}\}\)</span></li>
+<li>Macropanel 1: <span class="math inline">\(\tilde{P}_1 = \{q_1, q_2, q_3, q_4\}\)</span></li>
 </ul></li>
 </ul>
 </section>
