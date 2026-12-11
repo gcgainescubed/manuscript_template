@@ -25,10 +25,10 @@ cycle_tbl <- data.frame(
     "", "10", "", "",
     "", "", "7", ""
   ),
-  Scenario = c(
-    "Baseline", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))",
-    "Shortened (\\(M^{\\prime} < M\\))", "Baseline", "Extended (\\(M^{\\prime} > M\\))", "Extended (\\(M^{\\prime} > M\\))",
-    "Shortened (\\(M^{\\prime} < M\\))", "Shortened (\\(M^{\\prime} < M\\))", "Baseline", "Extended (\\(M^{\\prime} > M\\))"
+    Scenario = c(
+    "Baseline", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)",
+    "Shortened ($M^{\\prime} < M$)", "Baseline", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)",
+    "Shortened ($M^{\\prime} < M$)", "Shortened ($M^{\\prime} < M$)", "Baseline", "Extended ($M^{\\prime} > M$)"
   ),
   M_prime = c(
     "", "7", "10", "14",
@@ -44,17 +44,17 @@ cycle_tbl <- data.frame(
 
 col_headers <- c(
   "State",
-  "\\(M\\)",
-  "\\(k\\)",
+  "$M$",
+  "$k$",
   "Scenario",
-  "\\(M^{\\prime}\\)",
-  "\\(k^{\\prime}\\)"
+  "$M^{\\prime}$",
+  "$k^{\\prime}$"
 )
 
 is_latex <- knitr::is_latex_output()
 is_html  <- knitr::is_html_output()
 
-note_text <- "Note: \\(R = 70\\) total micropanels across all states; \\(M\\) is the nominal inventory cycle length (years); \\(k = R/M\\) is the baseline number of micropanels per macropanel; \\(M^{\\prime}\\) is the modified inventory cycle length (years); and \\(k^{\\prime} = R/M^{\\prime}\\) is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which \\(M^{\\prime}\\) and \\(k^{\\prime}\\) are left blank."
+note_text <- "Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{\\prime}$ is the modified inventory cycle length (years); and $k^{\\prime} = R/M^{\\prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{\\prime}$ and $k^{\\prime}$ are left blank."
 
 if (is_latex || is_html) {
   kbl(

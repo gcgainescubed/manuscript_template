@@ -29,10 +29,10 @@ dropped_tbl <- data.frame(
     "10", "", "", "",
     "7", "", "", ""
   ),
-  Scenario = c(
-    "Baseline (\\(d = 0\\))", "Dropped (\\(d = 1\\))", "Dropped (\\(d = 2\\))", "Dropped (\\(d = 3\\))",
-    "Baseline (\\(d = 0\\))", "Dropped (\\(d = 1\\))", "Dropped (\\(d = 2\\))", "Dropped (\\(d = 3\\))",
-    "Baseline (\\(d = 0\\))", "Dropped (\\(d = 1\\))", "Dropped (\\(d = 2\\))", "Dropped (\\(d = 3\\))"
+    Scenario = c(
+    "Baseline ($d = 0$)", "Dropped ($d = 1$)", "Dropped ($d = 2$)", "Dropped ($d = 3$)",
+    "Baseline ($d = 0$)", "Dropped ($d = 1$)", "Dropped ($d = 2$)", "Dropped ($d = 3$)",
+    "Baseline ($d = 0$)", "Dropped ($d = 1$)", "Dropped ($d = 2$)", "Dropped ($d = 3$)"
   ),
   d = c(
     "0", "1", "2", "3",
@@ -61,16 +61,16 @@ dropped_tbl <- data.frame(
 
 col_headers <- c(
   "State",
-  "\\(M\\)",
-  "\\(k\\)",
+  "$M$",
+  "$k$",
   "Scenario",
-  "\\(d\\)",
-  "\\(k - d\\)",
-  "\\(R - Md\\)",
-  "Reduction (\\(d/k\\))"
+  "$d$",
+  "$k - d$",
+  "$R - Md$",
+  "Reduction ($d/k$)"
 )
 
-note_text <- "Note: \\(R = 70\\) total nominal micropanels across all states; \\(M\\) is the nominal inventory cycle length (years); \\(k = R/M\\) is the baseline number of micropanels per macropanel; \\(d\\) is the number of trailing micropanels dropped per macropanel; \\(k - d\\) is the number of retained micropanels per macropanel; \\(R - Md\\) is the total number of retained micropanels across the full cycle; and \\(d/k\\) is the proportional reduction in sampling intensity (expressed as a percentage). Baseline rows (\\(d = 0\\)) reflect each state's nominally prescribed annual panel design."
+note_text <- "Note: $R = 70$ total nominal micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $d$ is the number of trailing micropanels dropped per macropanel; $k - d$ is the number of retained micropanels per macropanel; $R - Md$ is the total number of retained micropanels across the full cycle; and $d/k$ is the proportional reduction in sampling intensity (expressed as a percentage). Baseline rows ($d = 0$) reflect each state's nominally prescribed annual panel design."
 
 if (is_latex || is_html) {
   kbl(
