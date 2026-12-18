@@ -1,7 +1,19 @@
 <!-- ---
 title: "conclusion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
-### What should the conclusion contain?
+Variable annual effort (VAE) via micropanel scheduling offers the USDA Forest 
+Service Forest Inventory and Analysis (FIA) Program a practical way to align 
+field data collection schedules with fluctuating budgets and workforce capacity 
+while preserving spatial dispersion. By formalizing a general notation for micropanel 
+reassignment and exclusion and simulating five VAE regimens across Maine, Alabama, 
+and Montana, we show that the statistical consequences of VAE vary regionally and 
+warrant careful consideration. Point-estimate deviations under temporal shifting 
+scale with regional growth rates and invert in direction where slow growth and 
+frequent disturbances outweigh volume accumulation. Precision losses under dropped 
+micropanel scenarios are steepest in long-cycle states where aggressive exclusions 
+can deplete poststrata below the $n_h \geq 2$ threshold required for design-based 
+variance estimation. Operational adoption of VAE should therefore weigh logistical 
+and financial efficiency with anticipated statistical impacts, though more
+research is need to obtain a more comprehensive understanding of these dynamics.
 
-Some Good Stuff Here
 

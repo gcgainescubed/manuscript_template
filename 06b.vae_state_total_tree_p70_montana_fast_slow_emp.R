@@ -1,12 +1,21 @@
 # Initialize
 source("00.initialize.R")
-# Load plots_p70 (combined previous and current cycle data) for Maine
+# Load plots_p70 (combined previous and current cycle data) for Montana
 load(file.path("data","plots_p70_mt.Rdata"))
 # Load current cycle data for Maine
 load(file.path("data","total_vol_mt.Rdata"))
 
 changes <- plots_p70$VOLCFNET_plot_change[plots_p70$PLOT_STATUS_CD==1&
                                             !is.na(plots_p70$VOLCFNET_plot_change)]
+
+# MT stats for table
+table(for_trees_plots2$INVYR) # INVYRS spanning most recent cycle: 2013 - 2022
+nrow(for_trees_plots2) # Total number of plot observations in current cycle: 15,235
+nrow(for_trees_plots2[for_trees_plots2$PLOT_STATUS_CD==1,]) # Number of sampled plots with at least one accessible forest land condition: 4325
+sum(for_trees_plots2$VOLCFNET_plot>0) # Number of nonzero plots: 3855
+nrow(for_trees_plots2[for_trees_plots2$VOLCFNET_plot>0&
+                        for_trees_plots2$PLOT_STATUS_CD==1,]) # Number of nonzero plots: 3855
+length(changes) # Number of plots used to compute annualized volume change: 4196
 
 # Determine the largest negative annualized change value and add 1
 shift <- abs(min(changes)) + 1
@@ -107,7 +116,7 @@ changes_df <- data.frame(difs = changes, id = 1:length(changes))
 slow_results <- data.frame(matrix(NA, nrow = nsim, ncol = 4))
 colnames(slow_results) <- c("total_weibull","se_pct_weibull","total_empirical","se_pct_empirical")
 
-#i <- 1
+i <- 1
 
 for(i in 1:nsim){
   set.seed(i)
@@ -122,14 +131,17 @@ for(i in 1:nsim){
   slow$NEWVOL_1 <- ifelse(slow$NEWVOL_1 < 0, 0, slow$NEWVOL_1)
   
   # Empirical CDF growth: SRSwR
-  growths_2 <- sample(changes, size = nrow(slow), replace = TRUE)
+  #growths_2 <- sample(changes, size = nrow(slow), replace = TRUE)
+  growths_2 <- rep(0, nrow(slow))
+  # growths_2 <- rep(1, nrow(slow))
+  # growths_2 <- rep(-1, nrow(slow))
+  # growths_2 <- rep(mean(changes), nrow(slow))
   slow$growths_2 <- growths_2
   slow$NEWVOL_2 <- 0
   slow$NEWVOL_2 <- ifelse(slow$PLOT_STATUS_CD==1,
                           slow$VOLCFNET_plot + (slow$INVDIFF * slow$growths_2),
                           0)
   slow$NEWVOL_2 <- ifelse(slow$NEWVOL_2 < 0, 0, slow$NEWVOL_2)
-  
   # Empirical CDF growth: SRSwoR
   # slow$NEWVOL_2 <- 0
   # #j <- 1
@@ -205,6 +217,9 @@ for(i in 1:nsim){
 
 head(slow_results)
 
+plot(slow_results$total_empirical,slow_results$se_pct_empirical)
+points()
+
 #plot(slow_results$total,slow_results$se_pct)
 
 ### FAST START THEN SLOW
@@ -271,7 +286,7 @@ nsim <- 1000
 fast_results <- data.frame(matrix(NA, nrow = nsim, ncol = 4))
 colnames(fast_results) <- c("total_weibull","se_pct_weibull","total_empirical","se_pct_empirical")
 
-#i <- 1
+i <- 1
 
 for(i in 1:nsim){
   set.seed(i)
@@ -286,7 +301,8 @@ for(i in 1:nsim){
   fast$NEWVOL_1 <- ifelse(fast$NEWVOL_1 < 0, 0, fast$NEWVOL_1)
   
   # Empirical CDF growth: SRSwR
-  growths_2 <- sample(changes, size = nrow(fast), replace = TRUE)
+  #growths_2 <- sample(changes, size = nrow(fast), replace = TRUE)
+  growths_2 <- rep(0, nrow(slow))
   fast$growths_2 <- growths_2
   fast$NEWVOL_2 <- 0
   fast$NEWVOL_2 <- ifelse(fast$PLOT_STATUS_CD==1,
@@ -393,14 +409,14 @@ y_bump <- 0.02
 #x_bump <- 0.02 # Fast 2 
 #y_bump <- 0.04
   
-plot(ESTIMATED_TOTAL, se_mt / ESTIMATED_TOTAL * 100, col="red", pch = 19,
+plot(ESTIMATED_TOTAL, se_pct_mt, col="red", pch = 19,
      ylab = "Standard Error (% of Estimated Total)", xlab = "Percent Change in Estimated Total",
      #ylim = c(1.22,1.24),xlim = c(ESTIMATED_TOTAL - 100000000,ESTIMATED_TOTAL + 100000000))
-     ylim = c(se_mt / ESTIMATED_TOTAL * 100 - y_bump, se_mt / ESTIMATED_TOTAL * 100 + y_bump),
+     ylim = c(se_pct_mt - y_bump, se_pct_mt + y_bump),
      xlim = c(ESTIMATED_TOTAL - (x_bump*ESTIMATED_TOTAL),ESTIMATED_TOTAL + (x_bump*ESTIMATED_TOTAL)),
      xaxt = "n",
      main="Montana")
-abline(h = se_mt / ESTIMATED_TOTAL * 100, v = ESTIMATED_TOTAL, col = "lightgray", lty = 3)
+abline(h = se_pct_mt, v = ESTIMATED_TOTAL, col = "lightgray", lty = 3)
 points(slow_results$total_weibull,slow_results$se_pct_weibull, pch=19, col = t_blk)
 points(slow_results$total_empirical,slow_results$se_pct_empirical, pch=19, col = t_prp)
 points(fast_results$total_weibull,fast_results$se_pct_weibull, pch=19, col = t_grn) # Fast 1 Weibull
@@ -409,7 +425,7 @@ points(fast_results$total_empirical,fast_results$se_pct_empirical, pch=19, col =
 #points(fast_results$total_empirical,fast_results$se_pct_empirical, pch=19, col = t_org) # Fast 2 Emp
 #points(fast_results$total,fast_results$se_pct, pch=19, col = t_prp) # Fast 3
 
-points(ESTIMATED_TOTAL, se_mt / ESTIMATED_TOTAL * 100, col="red", pch = 19,)
+points(ESTIMATED_TOTAL, se_pct_mt, col="red", pch = 19,)
 
 
 x_vals <- ESTIMATED_TOTAL * (1 + seq(-0.04, 0.04, by = 0.002))

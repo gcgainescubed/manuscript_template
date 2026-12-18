@@ -8,6 +8,16 @@ load(file.path("data","total_vol_me.Rdata"))
 changes <- plots_p70$VOLCFNET_plot_change[plots_p70$PLOT_STATUS_CD==1&
                                             !is.na(plots_p70$VOLCFNET_plot_change)]
 
+# ME stats for table
+table(for_trees_plots2$INVYR) # INVYRS spanning most recent cycle: 2020 - 2024
+nrow(for_trees_plots2) # Total number of plot observations in current cycle: 3498
+nrow(for_trees_plots2[for_trees_plots2$PLOT_STATUS_CD==1,]) # Number of sampled plots with at least one accessible forest land condition: 3117
+sum(for_trees_plots2$VOLCFNET_plot>0) # Number of nonzero plots: 3073
+nrow(for_trees_plots2[for_trees_plots2$VOLCFNET_plot>0&
+                        for_trees_plots2$PLOT_STATUS_CD==1,]) # Number of nonzero plots: 3855
+length(changes) # Number of plots used to compute annualized volume change: 3086
+
+
 # Determine the largest negative annualized change value and add 1
 shift <- abs(min(changes)) + 1
 # then add this value to all annualized change values to eliminate non-positive values

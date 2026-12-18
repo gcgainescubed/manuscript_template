@@ -20,10 +20,10 @@ the focal state, and $x_1$ and $x_2$ are measures of longitude and latitude resp
 #### Micropanels
 Let 
 
-$$\mathcal{Q} = \{q_r : \ r=1, \ldots, R\}$$
+$$\mathcal{Q}_R = \{q_r : \ r=1, \ldots, R\}$$
 
 be a set of "micropanels" $q_r$ that partition the $n$ sample locations into approximately 
-equivalently-sized subsets, such that each $q_r \in \mathcal{Q}$ achieves approximate spatial 
+equivalently-sized subsets, such that each $q_r \in \mathcal{Q}_R$ achieves approximate spatial 
 dispersion across the focal state of each of the $\mathbf{s}_i$ it contains. The $q_r$ 
 defined here are meant to correspond to collections of sample locations referred
 to in the FIA Program as "Panel 70's", which imply $R = 70$, or "Panel 140's",
@@ -41,7 +41,7 @@ The $R$ micropanels can be further aggregated into the set of $M$ macropanels $\
 $$\mathcal{P}_M = \{P_m : \ m = 1,\ldots,M\}$$
 for any value of $M$ such that $M \vert R$; that is, such that $R$ is evenly divisible by $M$,
 and so the macropanels $P_m \in \mathcal{P}_M$ are perfectly evenly partitioned 
-by the micropanels $q_r \in \mathcal{Q}$ (though the micropanels themselves may contain
+by the micropanels $q_r \in \mathcal{Q}_R$ (though the micropanels themselves may contain
 slightly different numbers of $\mathbf{s}_i$ for various reasons).
 
 <!--In the context of FIA, each $P_m \in \mathcal{P}_M$ can be thought of as an "annual 
@@ -52,10 +52,10 @@ indexed in the set
 $$\mathcal{T} = \{t: t = 1,\ldots,T\}$$
 where $T = M$. Therefore, $\mathcal{P}_M$ can be thought of as in inventory cycle,
 of cycle length $M$, composed of the annual panels $P_m \in \mathcal{P}_M$, which 
-themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}$. -->
+themselves are evenly subdivided into the micropanels $q_r \in \mathcal{Q}_R$. -->
 
 The macropanels described above are intended to correspond to the "annual panels" 
-into which the $s_i$ in each state are partitioned for FIA field measurement scheduling 
+into which the $\mathbf{s}_i$ in each state are partitioned for FIA field measurement scheduling 
 purposes. $M$, therefore, is intended to correspond to conceivable state-level inventory cycle lengths
 prescribed in the FIA program for $R = 70$, and so in this study $M \in \{5, 7, 10, 14\}$. 
 Because the micropanels are initially evenly distributed across the macropanels, the number 
@@ -66,7 +66,7 @@ $$k = \frac{R}{M}$$
 A general expression to recover the identities of the micropanels contained in any 
 macropanel $P_m$ is therefore  
 
-$$P_m = \{ q_r \in \mathcal{Q} : (m - 1) k \ + \ 1 \leq r \leq m k \}$$
+$$P_m = \{ q_r \in \mathcal{Q}_R : (m - 1) k \ + \ 1 \leq r \leq m k \}$$
 
 #### Macropanel Lookup Function
 Conversely, to determine the identity of the macropanel to which micropanel $r$ 

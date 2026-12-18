@@ -1,13 +1,23 @@
+::: {#tbl-cycle-length-scenarios}
 
 ```{r}
-#| label: tbl-cycle-length-scenarios
-#| tbl-cap: 'Baseline ($M, k$) and modified ($M^{\prime} \in \{5, 7, 10, 14\}$, $k^{\prime} = R/M^{\prime}$) cycle lengths and macropanel sampling intensities across $R = 70$ micropanels for shortened ($M^{\prime} < M$) and extended ($M^{\prime} > M$) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.'
 #| echo: false
 #| message: false
 #| warning: false
+#| results: asis
 
 library(knitr)
 library(kableExtra)
+
+is_latex <- knitr::is_latex_output()
+B        <- intToUtf8(92)
+D        <- intToUtf8(36)
+m        <- function(x) paste0(D, x, D)
+mp       <- paste0("M^{", B, "prime}")
+kp       <- paste0("k^{", B, "prime}")
+
+ext_lbl   <- paste0("Extended (", m(paste0(mp, " > M")), ")")
+short_lbl <- paste0("Shortened (", m(paste0(mp, " < M")), ")")
 
 cycle_tbl <- data.frame(
   State = c(
@@ -25,10 +35,10 @@ cycle_tbl <- data.frame(
     "", "10", "", "",
     "", "", "7", ""
   ),
-    Scenario = c(
-    "Baseline", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)",
-    "Shortened ($M^{\\prime} < M$)", "Baseline", "Extended ($M^{\\prime} > M$)", "Extended ($M^{\\prime} > M$)",
-    "Shortened ($M^{\\prime} < M$)", "Shortened ($M^{\\prime} < M$)", "Baseline", "Extended ($M^{\\prime} > M$)"
+  Scenario = c(
+    "Baseline", ext_lbl, ext_lbl, ext_lbl,
+    short_lbl, "Baseline", ext_lbl, ext_lbl,
+    short_lbl, short_lbl, "Baseline", ext_lbl
   ),
   M_prime = c(
     "", "7", "10", "14",
@@ -44,48 +54,41 @@ cycle_tbl <- data.frame(
 
 col_headers <- c(
   "State",
-  "$M$",
-  "$k$",
+  m("M"),
+  m("k"),
   "Scenario",
-  "$M^{\\prime}$",
-  "$k^{\\prime}$"
+  m(mp),
+  m(kp)
 )
 
-is_latex <- knitr::is_latex_output()
-is_html  <- knitr::is_html_output()
-
-note_text <- "Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{\\prime}$ is the modified inventory cycle length (years); and $k^{\\prime} = R/M^{\\prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{\\prime}$ and $k^{\\prime}$ are left blank."
-
-if (is_latex || is_html) {
+if (is_latex) {
+  add_sp <- paste0(B, "addlinespace")
   kbl(
     cycle_tbl,
-    format = if (is_latex) "latex" else "html",
+    format = "latex",
     booktabs = TRUE,
     escape = FALSE,
-    table.attr = if (is_html) 'data-quarto-disable-processing="true"' else NULL,
     align = c("l", "c", "c", "l", "c", "c"),
     col.names = col_headers,
-    linesep = if (is_latex) c("", "", "", "\\addlinespace", "", "", "", "\\addlinespace", "", "", "", "") else ""
+    linesep = c("", "", "", add_sp, "", "", "", add_sp, "", "", "", "")
   ) |>
     kable_styling(
-      latex_options = if (is_latex) c("hold_position") else NULL,
-      bootstrap_options = c("striped", "condensed"),
-      full_width = FALSE,
-      font_size = if (is_latex) 8.5 else 12
+      latex_options = c("hold_position"),
+      font_size = 8.5
     ) |>
-    footnote(
-      general = note_text,
-      general_title = "",
-      threeparttable = is_latex,
-      footnote_as_chunk = TRUE,
-      escape = FALSE
-    )
+    cat()
 } else {
   knitr::kable(
     cycle_tbl,
     format = "pipe",
     align = c("l", "c", "c", "l", "c", "c"),
     col.names = col_headers
-  )
+  ) |>
+    print()
 }
 ```
+
+[Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{\prime}$ is the modified inventory cycle length (years); and $k^{\prime} = R/M^{\prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{\prime}$ and $k^{\prime}$ are left blank.]{style="font-size: 0.85em;"}
+
+Baseline ($M, k$) and modified ($M^{\prime} \in \{5, 7, 10, 14\}$, $k^{\prime} = R/M^{\prime}$) cycle lengths and macropanel sampling intensities across $R = 70$ micropanels for shortened ($M^{\prime} < M$) and extended ($M^{\prime} > M$) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
+:::
