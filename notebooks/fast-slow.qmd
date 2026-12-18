@@ -15,7 +15,7 @@ in the first $z$ macropanels in $\mathcal{P}_M$.
 Then, a budgetary and/or workforce recovery occurs, enabling a planned 
 increase of field visitation by the same fixed proportion of micropanels per macropanel 
 in the subsequent $z$ macropanels. Finally, work capacity stabilizes, 
-and the $k$ micropanels in zero, one, or more of the final macropanels $P_M$ in $\mathcal{P}_M$ 
+and the $k$ micropanels in zero, one, or more of the final macropanels $P_m$ in $\mathcal{P}_M$ 
 retain their original assignments (i.e., the inventory cycle is "back on schedule"). 
 
 ##### Fast Start
@@ -43,10 +43,10 @@ $\mathcal{P}^*_M$ following repositioning of micropanels (i.e., to represent
 a particular slow or fast start VAE regimen across 
 any value of $M \in \{5, 7, 10, 14\}$).
 
-Let $\mathbf{U}_M$ be the baseline uniform boundary sequence vector of length $M+1$, 
+Let $\mathbf{u}_M$ be the baseline uniform boundary sequence vector of length $M+1$, 
 where the elements are determined by the constant step-size $k = \frac{R}{M}$:
 
-$$\mathbf{U}_M = (u_0, u_1, \dots, u_M)$$
+$$\mathbf{u}_M = (u_0, u_1, \dots, u_M)$$
 where $u_0 = 0$ represents an initial boundary index and the subsequent $M$ 
 values $u_m = m \cdot k$ represent the upper
 micropanel boundaries $r$ of each macropanel under the original annualized FIA sample design. 
@@ -85,13 +85,13 @@ obtained as a function of $m$, $z$, $c$, and $s$:
 
 $$\delta_m = \begin{cases} 0, & m = 0 \\ s \cdot m \cdot c, & 1 \leq m \leq z \\ s \cdot (2z - m) \cdot c, & z < m \leq 2z \\ 0, & 2z < m \leq M \end{cases}$$
 
-The shifted boundary sequence vector $\mathbf{B}_M$ can then be obtained by summing the 
+The shifted boundary sequence vector $\mathbf{b}_M$ can then be obtained by summing the 
 baseline boundary vector and the boundary deviation vector:
 
-$$\mathbf{B}_M = \mathbf{U}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).$$
-$\mathbf{B}_M$ ultimately takes the form
+$$\mathbf{b}_M = \mathbf{u}_M + \boldsymbol{\delta}_M = (u_0 + \delta_0, u_1 + \delta_1, \dots, u_M + \delta_M).$$
+$\mathbf{b}_M$ ultimately takes the form
 
-$$\mathbf{B}_M = (b_0, b_1, \ldots,b_M),$$
+$$\mathbf{b}_M = (b_0, b_1, \ldots,b_M),$$
 
 where the $M+1$ elements therein represent an initial index $b_0 = 0$ followed by the $M$ new upper 
 micropanel boundaries; i.e., the values of $r$ associated with the last micropanel 
@@ -99,14 +99,14 @@ in each of the newly reconstituted macropanels.
 
 If the originally prescribed boundaries are unshifted, $\boldsymbol{\delta}_M$ is 
 an $M + 1$ vector of $0$'s, and
-$\mathbf{B}_M$ is therefore simply the baseline boundary vector $\mathbf{U}_M$ 
+$\mathbf{b}_M$ is therefore simply the baseline boundary vector $\mathbf{u}_M$ 
 under the originally prescribed distribution of micropanels across macropanels.
 
-Each modified macropanel $P^*_m \in \mathcal{P}^*_M$ for $m = 1,\ldots, M$ 
+Each modified macropanel $P_m^* \in \mathcal{P}^*_M$ for $m = 1,\ldots, M$ 
 can then be constructed by obtaining indices for micropanels from between adjacent 
-elements of $\mathbf{B}_M$ via
+elements of $\mathbf{b}_M$ via
 
-$$P^*_m = \{ q_r \in \mathcal{Q} : b_{m-1} + 1 \leq r \leq b_m \}.$$
+$$P_m^* = \{ q_r \in \mathcal{Q}_R : b_{m-1} + 1 \leq r \leq b_m \}.$$
 
 ##### Modified Macropanel Lookup Function
 Because the distributions of micropanels across macropanels are no longer uniform
@@ -116,7 +116,7 @@ determine the new macropanel assignment $m$ of a micropanel $r$.
 However, such a function is still useful to describe and implement the slow start 
 and fast start VAE scenarios. We can define a modified macropanel lookup function 
 $f_*(r)$ that counts the number of upper bounds 
-$b_m$ from the sequence $\mathbf{B}_M$ that are strictly less than $r$, and then offsets 
+$b_m$ from the sequence $\mathbf{b}_M$ that are strictly less than $r$, and then offsets 
 the result by 1. Using bracket notation (where the brackets evaluate to 
 $1$ if the enclosed condition is true, and $0$ if false):
 
@@ -124,5 +124,5 @@ $$f_*(r) = 1 + \sum_{m=1}^{M-1} [r > b_m]$$
 
 {{< include /notebooks/_slow_fast_table.qmd >}}
 
-Demonstrative examples of the construction of $\mathbf{U}_M$, $\boldsymbol{\delta}_M$,
-$\mathbf{B}_M$, and the use of $f_*(r)$ can be found in @sec-supp-mat.
+Demonstrative examples of the construction of $\mathbf{u}_M$, $\boldsymbol{\delta}_M$,
+$\mathbf{b}_M$, and the use of $f_*(r)$ can be found in @sec-supp-mat.

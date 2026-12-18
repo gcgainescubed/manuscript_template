@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
     <meta charset="utf-8">
-    <meta name="generator" content="quarto-1.12.3">
+    <meta name="generator" content="quarto-1.11.9">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -25,27 +25,42 @@
         margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
         vertical-align: middle;
       }
+      /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
       @media print {
-        html {
-          color-scheme: light only;
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
         }
-        html, body, pre, code {
-          background-color: transparent;
-        }
-        body, a, a:visited, blockquote {
-          color: black;
-        }
-        pre, code {
-          padding: 0;
-        }
-        p, h2, h3 {
-          orphans: 3;
-          widows: 3;
-        }
-        h2, h3, h4 {
-          page-break-after: avoid;
-        }
-      }    </style>
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -61,15 +76,12 @@
         border-bottom: solid 1px;
       }
 
-      /* The title sits on the theme's primary background, so it inherits the
-         header's contrasting text color instead of the theme heading color */
       #quarto-embed-header h6 {
         font-size: 1.1em;
         padding-top: 0.6em;
         margin-left: 1em;
         margin-right: 1em;
         font-weight: 400;
-        color: inherit;
       }
 
       #quarto-embed-header a.quarto-back-link,
@@ -156,10 +168,10 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-203d8334f7775b59fb1684e64fd01248.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -172,10 +184,10 @@
       </head>
 
   <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
-    <nav id="quarto-embed-header" class="headroom fixed-top text-bg-primary" aria-labelledby="quarto-embed-title">
+    <nav id="quarto-embed-header" class="headroom fixed-top bg-primary" aria-labelledby="quarto-embed-title">
 
       <a href="../index.html" onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
-      <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> Maybe some stuff here</h6>
+      <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> Slow and Fast Start</h6>
 
             <a href="../notebooks/results.qmd" class="btn btn-primary quarto-download-embed" download="results.qmd">Download Source</a>
           </nav>
@@ -186,8 +198,7 @@
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#maybe-some-stuff-here" id="toc-maybe-some-stuff-here" class="nav-link active" data-scroll-target="#maybe-some-stuff-here">Maybe some stuff here</a></li>
-  <li><a href="#slow-and-fast-start" id="toc-slow-and-fast-start" class="nav-link" data-scroll-target="#slow-and-fast-start">Slow and Fast Start</a></li>
+  <li><a href="#slow-and-fast-start" id="toc-slow-and-fast-start" class="nav-link active" data-scroll-target="#slow-and-fast-start">Slow and Fast Start</a></li>
   <li><a href="#shortened-and-extended-cycle-length" id="toc-shortened-and-extended-cycle-length" class="nav-link" data-scroll-target="#shortened-and-extended-cycle-length">Shortened and Extended Cycle Length</a></li>
   <li><a href="#dropped-micropanels" id="toc-dropped-micropanels" class="nav-link" data-scroll-target="#dropped-micropanels">Dropped Micropanels</a></li>
   </ul>
@@ -198,14 +209,125 @@
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">      <!-- ---
 title: "results" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
-<section id="maybe-some-stuff-here" class="level3">
-<h3 class="anchored" data-anchor-id="maybe-some-stuff-here">Maybe some stuff here</h3>
-<p>Do I need some initial summary stuff of some kind up front? A table with numbers of forested/nonforested plots and so forth perhaps? Figures of <span class="math inline">\(\hat{g}\)</span>?</p>
-<p>Figures of measurement year sample means and mixed annual estimates over the two cycles of interest in each state, to support the simulation results?</p>
-</section>
 <section id="slow-and-fast-start" class="level3">
 <h3 class="anchored" data-anchor-id="slow-and-fast-start">Slow and Fast Start</h3>
-<p><span class="citation" data-cites="fig-slow-fast">@fig-slow-fast</span> plots the percent deviation of simulated total estimates from the single realized total estimate in each of the three states on the <span class="math inline">\(x\)</span>-axis, against CV% on the <span class="math inline">\(y\)</span>-axis. The individual state panels are ordered increasing by their three different prescribed cycle lengths, seen in parentheses next to each state abbreviation. 1000 simulations each of a fast start scenario, in blue, and a slow start scenario, in gold, are shown. The black dots represent the actual realized total net merchantable volume estimates one would obtain from operational databases and estimators, (i.e., from FIADB using equations 5 and 8 in <span class="citation" data-cites="gb2">@gb2</span> and from EVALIDATOR), for the most recent complete cycle in each state.</p>
+<div id="tbl-plot-counts" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-plot-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Summary of FIA inventory years and plot sample sizes across the most recent complete inventory cycle (<span class="math inline">\(\mathcal{P}_{M_1}\)</span>) and remeasurement period (<span class="math inline">\(\mathcal{P}_{M_0} \cap \mathcal{P}_{M_1}\)</span>) in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-plot-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Warning: package 'kableExtra' was built under R version 4.5.3</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>is_latex <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>yr_dash  <span class="ot">&lt;-</span> <span class="cf">if</span> (is_latex) <span class="st">"--"</span> <span class="cf">else</span> <span class="st">"–"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>plot_counts_tbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">State =</span> <span class="fu">c</span>(<span class="st">"Maine"</span>, <span class="st">"Alabama"</span>, <span class="st">"Montana"</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cycle_Length =</span> <span class="fu">c</span>(<span class="st">"5"</span>, <span class="st">"7"</span>, <span class="st">"10"</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">INVYR_Span =</span> <span class="fu">c</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">"2020"</span>, yr_dash, <span class="st">"2024"</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">"2013"</span>, yr_dash, <span class="st">"2019"</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">"2013"</span>, yr_dash, <span class="st">"2022"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_Plots =</span> <span class="fu">c</span>(<span class="st">"3,498"</span>, <span class="st">"5,607"</span>, <span class="st">"15,235"</span>),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Forested_Plots =</span> <span class="fu">c</span>(<span class="st">"3,117"</span>, <span class="st">"4,278"</span>, <span class="st">"4,325"</span>),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Nonzero_Vol_Plots =</span> <span class="fu">c</span>(<span class="st">"3,073"</span>, <span class="st">"4,064"</span>, <span class="st">"3,855"</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Change_Plots =</span> <span class="fu">c</span>(<span class="st">"3,086"</span>, <span class="st">"4,260"</span>, <span class="st">"4,196"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>col_headers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"State"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Inventory years"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Total plots (n)"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Accessible forest plots"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Nonzero volume plots"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Remeasured growth plots"</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (is_latex) {</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>(</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    plot_counts_tbl,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"latex"</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>),</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>      <span class="at">latex_options =</span> <span class="fu">c</span>(<span class="st">"hold_position"</span>, <span class="st">"scale_down"</span>),</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">font_size =</span> <span class="fl">8.5</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>()</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    plot_counts_tbl,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>),</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>()</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 3%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 21%">
+<col style="width: 18%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: center;">M</th>
+<th style="text-align: center;">Inventory years</th>
+<th style="text-align: right;">Total plots (n)</th>
+<th style="text-align: right;">Accessible forest plots</th>
+<th style="text-align: right;">Nonzero volume plots</th>
+<th style="text-align: right;">Remeasured growth plots</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maine</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2020–2024</td>
+<td style="text-align: right;">3,498</td>
+<td style="text-align: right;">3,117</td>
+<td style="text-align: right;">3,073</td>
+<td style="text-align: right;">3,086</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alabama</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2013–2019</td>
+<td style="text-align: right;">5,607</td>
+<td style="text-align: right;">4,278</td>
+<td style="text-align: right;">4,064</td>
+<td style="text-align: right;">4,260</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Montana</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">2013–2022</td>
+<td style="text-align: right;">15,235</td>
+<td style="text-align: right;">4,325</td>
+<td style="text-align: right;">3,855</td>
+<td style="text-align: right;">4,196</td>
+</tr>
+</tbody>
+</table>
+<p><span style="font-size: 0.85em;">Note: <span class="math inline">\(M\)</span> is the nominal inventory cycle length (<span class="math inline">\(M = T\)</span>); inventory years span the most recent complete inventory cycle (<span class="math inline">\(\mathcal{P}_{M_1}\)</span>) evaluated in each state; total plots (<span class="math inline">\(n\)</span>) include all sampled locations in the state; accessible forest plots are locations with at least one accessible forest land condition (<code>PLOT_STATUS_CD == 1</code>); nonzero volume plots are accessible forest plots with positive net merchantable cubic-foot volume (<span class="math inline">\(\text{VOLCFNET} &gt; 0\)</span>); and remeasured growth plots are forested locations with <code>VOLCFNET</code> observed in both <span class="math inline">\(\mathcal{P}_{M_0}\)</span> and <span class="math inline">\(\mathcal{P}_{M_1}\)</span> used to construct the empirical annualized volume change distribution <span class="math inline">\(\hat{G}\)</span>.</span></p>
+</div>
+</figure>
+</div>
+<p>For reference, <span class="citation" data-cites="tbl-plot-counts">@tbl-plot-counts</span> summarizes the net merchantable volume observations used to produce the following results. <span class="citation" data-cites="fig-slow-fast">@fig-slow-fast</span> plots the percent deviation of simulated total estimates from the single realized total estimate in each of the three states on the <span class="math inline">\(x\)</span>-axis, against CV% on the <span class="math inline">\(y\)</span>-axis. The individual state panels are ordered increasing by their three different prescribed cycle lengths, seen in parentheses next to each state abbreviation. 1000 simulations each of a fast start scenario, in blue, and a slow start scenario, in gold, are shown. The black dots represent the actual realized total net merchantable volume estimates one would obtain from operational databases and estimators, (i.e., from FIADB using equations 5 and 8 in <span class="citation" data-cites="gb2">@gb2</span> and from EVALIDATOR), for the most recent complete cycle in each state.</p>
 <div id="fig-slow-fast" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-slow-fast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -217,9 +339,20 @@ Percent deviation of simulated total estimates from the single realized operatio
 </figure>
 </div>
 <p>Under the fast start scenario in Maine, some plots were simulated to have less time to accumulate volume, so estimates of the total declined in simulation; that is, they generally shifted to the left of the realized total estimate, with variation attributable to the random backward growth artificially applied to the “early” plot measurements. CV’s increase slightly, owing to the smaller estimated total in the denominator of <span class="citation" data-cites="eq-se-pct">@eq-se-pct</span>. The opposite happens under the slow start scenario represented by the gold cloud of dots in the first panel: late plots were simulated to have more time to accumulate volume, and therefore larger total estimates, and therefore slightly smaller CV’s, owing to the larger estimated totals in the denominators.</p>
-<p>In Alabama, the directions of the behavior are about the same, though the magnitudes are a bit greater, attributable to faster southeastern forest growth rates. <span style="color: red;">Is this defenisible? Do I need to compare <span class="math inline">\(\hat{G}\)</span> for Maine and Alabama to support this statement?</span></p>
-<p>In Montana, however, the directions of the relationships essentially invert; we obtain smaller simulated totals and larger CVs under the slow start scenario, and larger estimated totals and commensurate or slightly smaller CVs under the fast start scenario. This is likely attributable to high rates of disturbance in western forests. As noted in the Methods section, <span class="math inline">\(g_i\)</span> can be negative, reflecting observed plot-level volume loss in the intervening period between the previous and most recent measurement. This happens more often in MT than in ME and AL, leading to a higher likelihood of a negative random draw from <span class="math inline">\(\hat{G}\)</span>, and therefore higher frequencies of simulated volume loss.</p>
-<p>In this case, late measurements appear to lead to longer exposure to chronic or episodic disturbance potential, and therefore more time to lose volume on average. This effect, when sampling from the empirical distribution of observed volume changes<br>
+<p>In Alabama, the directions of the behavior are similar with Maine, though the magnitudes are slightly greater, attributable to faster southeastern forest growth rates. In Montana, however, the directions of the relationships essentially invert; we obtain smaller simulated total estimates and larger CVs under the slow start scenario, and larger estimated totals and commensurate or slightly smaller CVs under the fast start scenario. This is likely attributable to the combination of slow growth rates and high disturbance rates in Montana forests relative to those of Maine and Alabama.</p>
+<p><span class="citation" data-cites="fig-g-hat">@fig-g-hat</span> shows the empirical distributions <span class="math inline">\(\hat{G}\)</span> in <span class="math inline">\(\text{ft}^{3}/\text{ac}/\text{yr}\)</span> for each state with dashed vertical lines indicating distribution means. As noted in the Methods section, <span class="math inline">\(g_i\)</span> can be negative, reflecting observed annualized plot-level volume loss in the intervening period between the previous and most recent measurements made at <span class="math inline">\(\mathbf{s}_i\)</span>. This can lead to <span class="math inline">\(y(i,t)_{\hat{G}} &lt; y(i,t)\)</span> even when <span class="math inline">\(\Delta m &gt; 0\)</span> (i.e., a decrease in volume for a plot measurement even when it was simulated to be measured late), and increased simulated volume for early plots.</p>
+<p>As seen in <span class="citation" data-cites="fig-g-hat">@fig-g-hat</span>, MT is the only of the three states with negative mean annualized volume change, and its median <span class="math inline">\(g_i\)</span> is nearly an order of magnitude smaller than the median in the state with next larger median (ME). This results in a higher likelihood of a negative random draw from <span class="math inline">\(\hat{G}\)</span>, and therefore higher frequencies of simulated plot volume loss under slow start and gain under fast start for MT, and also a greater likelihood of relatively small positive simulated volume growth values <span class="math inline">\(y(i,t)_{\hat{G}}\)</span></p>
+<div id="fig-g-hat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-g-hat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../images/volume_change_densities.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Density plots of empirical distributions \hat{G} (black lines) for ME, AL, and MT. Dashed lines show distribution means. The value n in the panel headings corresponds to the final column in @tbl-plot-counts. Blue lines and text indicate positivity, while orange lines and text indicate negativity."><img src="../images/volume_change_densities.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-g-hat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Density plots of empirical distributions <span class="math inline">\(\hat{G}\)</span> (black lines) for ME, AL, and MT. Dashed lines show distribution means. The value <span class="math inline">\(n\)</span> in the panel headings corresponds to the final column in <span class="citation" data-cites="tbl-plot-counts">@tbl-plot-counts</span>. Blue lines and text indicate positivity, while orange lines and text indicate negativity.
+</figcaption>
+</figure>
+</div>
+<p>In this case, late measurements appear to lead to longer exposure to chronic or episodic disturbance potential, and therefore more time to lose volume. This effect, when sampling from the empirical distribution of observed volume changes<br>
 since the last complete cycle to simulate growth, appears to outweigh the positive growth in our simulations, and so total estimates are actually larger under slow start and smaller under fast start in Montana.</p>
 </section>
 <section id="shortened-and-extended-cycle-length" class="level3">
@@ -229,7 +362,7 @@ since the last complete cycle to simulate growth, appears to outweigh the positi
 <div id="fig-ext-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ext-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/ext_cycle_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for shortened and extended cycle length scenarios (of 5, 7, 10 and/or 14 years, differentiated by other colors) relative to nominally prescribed cycle length in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="../images/ext_cycle_three_states_manuscript.png" class="img-fluid figure-img"></a>
+<a href="../images/ext_cycle_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for shortened and extended cycle length scenarios (of 5, 7, 10 and/or 14 years, differentiated by other colors) relative to nominally prescribed cycle length in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="../images/ext_cycle_three_states_manuscript.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ext-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for shortened and extended cycle length scenarios (of 5, 7, 10 and/or 14 years, differentiated by other colors) relative to nominally prescribed cycle length in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation.
@@ -245,7 +378,7 @@ fairly large gains in simulated estimated total volume from the relatively many 
 <div id="fig-dropped" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dropped-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/incomplete_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel (blue, gold, and purple points, respectively) in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="../images/incomplete_three_states_manuscript.png" class="img-fluid figure-img"></a>
+<a href="../images/incomplete_three_states_manuscript.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel (blue, gold, and purple points, respectively) in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation."><img src="../images/incomplete_three_states_manuscript.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dropped-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Percent deviation of simulated total estimates from the single realized operational total estimate (black dots) for $d = $ 1, 2, and 3 dropped micropanels per macropanel (blue, gold, and purple points, respectively) in ME, AL and MT. Nominally prescribed FIA inventory cycle lengths are parenthesized next to each state abbreviation.
@@ -253,7 +386,7 @@ Percent deviation of simulated total estimates from the single realized operatio
 </figure>
 </div>
 <p>The most obvious outcome is that in every state, estimated standard errors increase with the number of micropanels dropped owing to increasing declines in sample size, with random variation in the total itself attributable to which specific micropanels, and measurements contained therein, were dropped in any particular trial. The effect is greatest in the state with the longest prescribed inventory cycle, i.e., MT (10-year cycle length), where dropping 1 micropanel per macropanel amounts to dropping <span class="math inline">\(\frac{1}{7}\)</span> of each panel, and the effect is least in the state with the shortest inventory cycle length, i.e., ME (5-year cycle length), where dropping one micropanel per macropanel only amounts to dropping <span class="math inline">\(\frac{1}{14}\)</span> of each macropanel.</p>
-<p>In Montana under the most severe reduction (<span class="math inline">\(d = 3\)</span>, representing a 42.9% reduction in sampling intensity relative to the prescribed intensity), standard errors could not be computed in 16 of the 1,000 simulations because random micropanel exclusions reduced at least one estimation-unit poststratum to fewer than two sample locations <span class="math inline">\((n_h &lt; 2)\)</span>), rendering the within-stratum variance estimator (<span class="citation" data-cites="eq-var-mu-hat-h">@eq-var-mu-hat-h</span>) undefined.</p>
+<p>In Montana under the most severe reduction (<span class="math inline">\(d = 3\)</span>, representing a 42.9% reduction in sampling intensity relative to the prescribed intensity), standard errors could not be computed in 16 of the 1,000 simulations because random micropanel exclusions reduced at least one estimation-unit poststratum to fewer than two sample locations <span class="math inline">\((n_h &lt; 2)\)</span>, rendering the within-stratum variance estimator (<span class="citation" data-cites="eq-var-mu-hat-h">@eq-var-mu-hat-h</span>) undefined.</p>
 </section>
      </main>
 <!-- /main column -->  <script id="quarto-html-after-body" type="application/javascript">
@@ -330,28 +463,6 @@ Percent deviation of simulated total estimates from the single realized operatio
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -368,9 +479,6 @@ Percent deviation of simulated total estimates from the single realized operatio
           }
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };

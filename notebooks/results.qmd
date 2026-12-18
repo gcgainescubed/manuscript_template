@@ -1,18 +1,90 @@
 <!-- ---
 title: "results" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
-### Maybe some stuff here
-
-Do I need some initial summary stuff of some kind up front? A table 
-with numbers of forested/nonforested plots and so forth perhaps?
-Figures of $\hat{g}$?
-
-Figures of measurement year sample means and mixed annual estimates
-over the two cycles of interest in each state, to support the simulation
-results?
 
 ### Slow and Fast Start
 
+
+::: {#tbl-plot-counts}
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| results: asis
+
+library(knitr)
+library(kableExtra)
+
+is_latex <- knitr::is_latex_output()
+yr_dash  <- if (is_latex) "--" else "–"
+
+plot_counts_tbl <- data.frame(
+  State = c("Maine", "Alabama", "Montana"),
+  Cycle_Length = c("5", "7", "10"),
+  INVYR_Span = c(
+    paste0("2020", yr_dash, "2024"),
+    paste0("2013", yr_dash, "2019"),
+    paste0("2013", yr_dash, "2022")
+  ),
+  Total_Plots = c("3,498", "5,607", "15,235"),
+  Forested_Plots = c("3,117", "4,278", "4,325"),
+  Nonzero_Vol_Plots = c("3,073", "4,064", "3,855"),
+  Change_Plots = c("3,086", "4,260", "4,196")
+)
+
+col_headers <- c(
+  "State",
+  "M",
+  "Inventory years",
+  "Total plots (n)",
+  "Accessible forest plots",
+  "Nonzero volume plots",
+  "Remeasured growth plots"
+)
+
+if (is_latex) {
+  kbl(
+    plot_counts_tbl,
+    format = "latex",
+    booktabs = TRUE,
+    escape = FALSE,
+    align = c("l", "c", "c", "r", "r", "r", "r"),
+    col.names = col_headers
+  ) |>
+    kable_styling(
+      latex_options = c("hold_position", "scale_down"),
+      font_size = 8.5
+    ) |>
+    cat()
+} else {
+  knitr::kable(
+    plot_counts_tbl,
+    format = "pipe",
+    align = c("l", "c", "c", "r", "r", "r", "r"),
+    col.names = col_headers
+  ) |>
+    print()
+}
+```
+
+[Note: $M$ is the nominal inventory cycle length ($M = T$); inventory years span the 
+most recent complete inventory cycle ($\mathcal{P}_{M_1}$) evaluated in each state; 
+total plots ($n$) include all sampled locations in the state; accessible 
+forest plots are locations with at least one accessible forest land 
+condition (`PLOT_STATUS_CD == 1`); nonzero volume plots are accessible forest plots 
+with positive net merchantable cubic-foot volume ($\text{VOLCFNET} > 0$); and 
+remeasured growth plots are forested locations with `VOLCFNET` observed in both 
+$\mathcal{P}_{M_0}$ and $\mathcal{P}_{M_1}$ used to construct the empirical annualized 
+volume change distribution $\hat{G}$.]{style="font-size: 0.85em;"}
+
+Summary of FIA inventory years and plot sample sizes across the most recent 
+complete inventory cycle ($\mathcal{P}_{M_1}$) and remeasurement 
+period ($\mathcal{P}_{M_0} \cap \mathcal{P}_{M_1}$) in Maine, Alabama, and Montana.
+:::
+
+For reference, @tbl-plot-counts summarizes the net merchantable volume observations
+used to produce the following results.
 @fig-slow-fast plots the percent deviation of simulated total estimates from the single realized 
 total estimate in each of the three states on the $x$-axis, against CV\% on the $y$-axis.
 The individual state panels are ordered increasing by their three different prescribed 
@@ -39,23 +111,42 @@ late plots were simulated to have more time to accumulate volume, and therefore
 larger total estimates, and therefore slightly smaller CV’s, owing to the larger 
 estimated totals in the denominators. 
 
-In Alabama, the directions of the behavior are about the same, though the magnitudes are 
-a bit greater, attributable to faster southeastern forest growth rates.
-[Is this defenisible? Do I need to compare $\hat{G}$ for Maine and 
-Alabama to support this statement?]{style="color: red;"}
-
+In Alabama, the directions of the behavior are similar with Maine, though the magnitudes are 
+slightly greater, attributable to faster southeastern forest growth rates.
 In Montana, however, the directions of the relationships essentially invert; 
-we obtain smaller simulated totals and larger CVs under the slow start scenario, 
+we obtain smaller simulated total estimates and larger CVs under the slow start scenario, 
 and larger estimated totals and commensurate or slightly smaller CVs under the 
-fast start scenario. This is likely attributable to high rates of disturbance in 
-western forests. As noted in the Methods section, $g_i$ can be negative,
-reflecting observed plot-level volume loss in the intervening period between the previous and
-most recent measurement. This happens more often in MT than in ME and AL, leading to 
+fast start scenario. This is likely attributable to the combination of slow growth rates 
+and high disturbance rates in Montana forests relative to those of Maine and Alabama. 
+
+@fig-g-hat shows the empirical distributions $\hat{G}$ in $\text{ft}^{3}/\text{ac}/\text{yr}$ 
+for each state with dashed 
+vertical lines indicating distribution means. 
+As noted in the Methods section, $g_i$ can be negative,
+reflecting observed annualized plot-level volume loss in the 
+intervening period between the previous and
+most recent measurements made at $\mathbf{s}_i$.
+This can lead to $y(i,t)_{\hat{G}} < y(i,t)$ even when 
+$\Delta m > 0$ (i.e., a decrease in volume for a plot measurement 
+even when it was simulated to be measured late), and increased simulated
+volume for early plots.
+
+As seen in @fig-g-hat, MT is the only of the three states with negative mean annualized 
+volume change, and its median $g_i$ is nearly an order of magnitude smaller than
+the median in the state with next larger median (ME). This results in
 a higher likelihood of a negative random draw from $\hat{G}$, and therefore higher
-frequencies of simulated volume loss. 
+frequencies of simulated plot volume loss under slow start and gain under fast start
+for MT, and also a greater likelihood of relatively small positive simulated volume growth
+values $y(i,t)_{\hat{G}}$
+
+![Density plots of empirical distributions $\hat{G}$ (black lines) for ME, AL, and MT. 
+Dashed lines show distribution means. The value $n$ in the panel headings corresponds 
+to the final column in @tbl-plot-counts. 
+Blue lines and text indicate positivity, while orange lines and text indicate
+negativity.](/images/volume_change_densities.png){#fig-g-hat}
 
 In this case, late measurements appear to lead to longer exposure to chronic or 
-episodic disturbance potential, and therefore more time to lose volume on average. 
+episodic disturbance potential, and therefore more time to lose volume.
 This effect, when sampling from the empirical distribution of observed volume changes  
 since the last complete cycle to simulate growth, appears to outweigh the positive 
 growth in our simulations, and so total estimates are actually larger under slow start 
@@ -130,5 +221,5 @@ In Montana under the most severe reduction ($d = 3$, representing a 42.9\% reduc
 in sampling intensity relative to the prescribed intensity), 
 standard errors could not be computed in 16 of the 1,000 simulations because 
 random micropanel exclusions reduced at least one estimation-unit poststratum to 
-fewer than two sample locations $(n_h < 2)$), rendering the within-stratum 
+fewer than two sample locations $(n_h < 2)$, rendering the within-stratum 
 variance estimator (@eq-var-mu-hat-h) undefined.

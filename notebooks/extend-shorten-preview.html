@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
     <meta charset="utf-8">
-    <meta name="generator" content="quarto-1.12.3">
+    <meta name="generator" content="quarto-1.11.9">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -60,27 +60,7 @@
       @media screen {
       pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
       }
-      @media print {
-        html {
-          color-scheme: light only;
-        }
-        html, body, pre, code {
-          background-color: transparent;
-        }
-        body, a, a:visited, blockquote {
-          color: black;
-        }
-        pre, code {
-          padding: 0;
-        }
-        p, h2, h3 {
-          orphans: 3;
-          widows: 3;
-        }
-        h2, h3, h4 {
-          page-break-after: avoid;
-        }
-      }    </style>
+    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -96,15 +76,12 @@
         border-bottom: solid 1px;
       }
 
-      /* The title sits on the theme's primary background, so it inherits the
-         header's contrasting text color instead of the theme heading color */
       #quarto-embed-header h6 {
         font-size: 1.1em;
         padding-top: 0.6em;
         margin-left: 1em;
         margin-right: 1em;
         font-weight: 400;
-        color: inherit;
       }
 
       #quarto-embed-header a.quarto-back-link,
@@ -191,21 +168,20 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-203d8334f7775b59fb1684e64fd01248.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
     document.body.classList.add('hypothesis-enabled');
   });
-</script>  <script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
+</script>   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
       </head>
 
   <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
-    <nav id="quarto-embed-header" class="headroom fixed-top text-bg-primary" aria-labelledby="quarto-embed-title">
+    <nav id="quarto-embed-header" class="headroom fixed-top bg-primary" aria-labelledby="quarto-embed-title">
 
       <a href="../index.html" onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
       <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> Extended and Shortened Cycle Lengths</h6>
@@ -225,225 +201,224 @@ title: "extend-shorten" (commenting out title to keep it from replacing main tit
 <section id="extended-and-shortened-cycle-lengths" class="level4">
 <h4 class="anchored" data-anchor-id="extended-and-shortened-cycle-lengths">Extended and Shortened Cycle Lengths</h4>
 <p>Under the slow and fast start VAE scenarios described above, the number of macropanels in the cycle <span class="math inline">\(\mathcal{P}_M\)</span> (i.e., <span class="math inline">\(M\)</span>, which we can think of as corresponding to “inventory cycle length” in the context of FIA) is preserved by shifting an equivalent number of micropanels forward (for delayed field visitation) in some macropanels as are held backward (for early field visitation) in others.</p>
-<p>Another way VAE might be applied, for particular values of <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, is to evenly redistribute micropanels into a modified total number of macropanels, say <span class="math inline">\(M^{\prime} \in \{5,7,10,14\}, \ M^{\prime} \neq M\)</span>, where <span class="math inline">\(M^{\prime}\)</span> is still a factor of <span class="math inline">\(R\)</span>, and the modified macropanel sampling intensity is <span class="math inline">\(k^\prime = \frac{R}{M^\prime}\)</span>. If <span class="math inline">\(M^{\prime} &gt; M\)</span> the cycle length is extended, and the annual effort <span class="math inline">\(k^\prime\)</span> is reduced (<span class="math inline">\(k^\prime &lt; k\)</span>). Conversely, if <span class="math inline">\(M^{\prime} &lt; M\)</span> the cycle length is shortened, and the annual effort in each newly configured macropanel <span class="math inline">\(P^\prime_{m^\prime}\)</span> (in the modified cycle <span class="math inline">\(\mathcal{P}^\prime_{M^\prime}\)</span>) is increased (<span class="math inline">\(k^\prime &gt; k\)</span>).</p>
+<p>Another way VAE might be applied, for particular values of <span class="math inline">\(R\)</span> and <span class="math inline">\(M\)</span>, is to evenly redistribute micropanels into a modified total number of macropanels, say <span class="math inline">\(M^{\prime} \in \{5,7,10,14\}, \ M^{\prime} \neq M\)</span>, where <span class="math inline">\(M^{\prime}\)</span> is still a factor of <span class="math inline">\(R\)</span>, and the modified macropanel sampling intensity is <span class="math inline">\(k^\prime = \frac{R}{M^\prime}\)</span>. If <span class="math inline">\(M^{\prime} &gt; M\)</span> the cycle length is extended, and the annual effort <span class="math inline">\(k^\prime\)</span> is reduced (<span class="math inline">\(k^\prime &lt; k\)</span>). Conversely, if <span class="math inline">\(M^{\prime} &lt; M\)</span> the cycle length is shortened, and the annual effort in each newly configured macropanel <span class="math inline">\(P_{m^\prime}\)</span> (in the modified cycle <span class="math inline">\(\mathcal{P}_{M^\prime}\)</span>) is increased (<span class="math inline">\(k^\prime &gt; k\)</span>).</p>
 <section id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths" class="level5">
 <h5 class="anchored" data-anchor-id="a-modified-macropanel-lookup-function-for-extended-and-shortened-cycle-lengths">A modified macropanel lookup function for extended and shortened cycle lengths</h5>
 <p>Analogous to the baseline lookup function <span class="math inline">\(f(r)\)</span>, the new macropanel assignment <span class="math inline">\(m^\prime \in \{1, \dots, M^\prime\}\)</span> of any micropanel <span class="math inline">\(r \in \{1, \dots, R\}\)</span> under a shortened or extended cycle length is given by</p>
 <p><span class="math display">\[f^\prime(r) = \left\lceil \frac{r}{k^\prime} \right\rceil = \left\lceil \frac{r \cdot M^\prime}{R} \right\rceil\]</span></p>
 <p>where the ceiling function <span class="math inline">\(\lceil x \rceil\)</span> returns the smallest integer not less than <span class="math inline">\(x\)</span>, and <span class="math inline">\(f^\prime(r) = m^\prime\)</span> outputs the index of the newly assigned macropanel.</p>
 <p>In operational settings where a micropanel is indexed by its baseline macropanel <span class="math inline">\(m \in \{1, \dots, M\}\)</span> and its within-macropanel position <span class="math inline">\(l \in \{1, \dots, k\}\)</span> rather than its global index <span class="math inline">\(r\)</span>, this mapping can equivalently be evaluated via <span class="math inline">\(r = (m - 1)k + l\)</span>, yielding <span class="math inline">\(f^\prime((m - 1)k + l)\)</span>.</p>
-<p>Table <span class="citation" data-cites="tbl-cycle-length-scenarios">@tbl-cycle-length-scenarios</span> describes the extended and shortened cycle lengths investigated for each state and nominally prescribed cycle length.</p>
-<div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div class="cell">
+<p><span class="citation" data-cites="tbl-cycle-length-scenarios">@tbl-cycle-length-scenarios</span> describes the extended and shortened cycle lengths investigated for each state and nominally prescribed cycle length.</p>
+<div id="tbl-cycle-length-scenarios" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Baseline (<span class="math inline">\(M, k\)</span>) and modified (<span class="math inline">\(M^{\prime} \in \{5, 7, 10, 14\}\)</span>, <span class="math inline">\(k^{\prime} = R/M^{\prime}\)</span>) cycle lengths and macropanel sampling intensities across <span class="math inline">\(R = 70\)</span> micropanels for shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>) and extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
+</figcaption>
+<div aria-describedby="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
 <pre><code>Warning: package 'kableExtra' was built under R version 4.5.3</code></pre>
-</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cycle_tbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">State =</span> <span class="fu">c</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Maine"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Alabama"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Montana"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">M =</span> <span class="fu">c</span>(</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">""</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">c</span>(</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">""</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>is_latex <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>B        <span class="ot">&lt;-</span> <span class="fu">intToUtf8</span>(<span class="dv">92</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>D        <span class="ot">&lt;-</span> <span class="fu">intToUtf8</span>(<span class="dv">36</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>m        <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(D, x, D)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>mp       <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"M^{"</span>, B, <span class="st">"prime}"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>kp       <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"k^{"</span>, B, <span class="st">"prime}"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>ext_lbl   <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Extended ("</span>, <span class="fu">m</span>(<span class="fu">paste0</span>(mp, <span class="st">" &gt; M"</span>)), <span class="st">")"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>short_lbl <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Shortened ("</span>, <span class="fu">m</span>(<span class="fu">paste0</span>(mp, <span class="st">" &lt; M"</span>)), <span class="st">")"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>cycle_tbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">State =</span> <span class="fu">c</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Maine"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Alabama"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Montana"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Scenario =</span> <span class="fu">c</span>(</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Shortened ($M^{</span><span class="sc">\\</span><span class="st">prime} &lt; M$)"</span>, <span class="st">"Baseline"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Shortened ($M^{</span><span class="sc">\\</span><span class="st">prime} &lt; M$)"</span>, <span class="st">"Shortened ($M^{</span><span class="sc">\\</span><span class="st">prime} &lt; M$)"</span>, <span class="st">"Baseline"</span>, <span class="st">"Extended ($M^{</span><span class="sc">\\</span><span class="st">prime} &gt; M$)"</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">M =</span> <span class="fu">c</span>(</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">""</span></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">M_prime =</span> <span class="fu">c</span>(</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">"10"</span>, <span class="st">"14"</span>,</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">"14"</span>,</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">"14"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">c</span>(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">""</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">""</span></span>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">k_prime =</span> <span class="fu">c</span>(</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">"7"</span>, <span class="st">"5"</span>,</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">"5"</span>,</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">"5"</span></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>col_headers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">"State"</span>,</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$M$"</span>,</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$k$"</span>,</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Scenario"</span>,</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$M^{</span><span class="sc">\\</span><span class="st">prime}$"</span>,</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="st">"$k^{</span><span class="sc">\\</span><span class="st">prime}$"</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>is_latex <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>is_html  <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">is_html_output</span>()</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>note_text <span class="ot">&lt;-</span> <span class="st">"Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{</span><span class="sc">\\</span><span class="st">prime}$ is the modified inventory cycle length (years); and $k^{</span><span class="sc">\\</span><span class="st">prime} = R/M^{</span><span class="sc">\\</span><span class="st">prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{</span><span class="sc">\\</span><span class="st">prime}$ and $k^{</span><span class="sc">\\</span><span class="st">prime}$ are left blank."</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (is_latex <span class="sc">||</span> is_html) {</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>(</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    cycle_tbl,</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="cf">if</span> (is_latex) <span class="st">"latex"</span> <span class="cf">else</span> <span class="st">"html"</span>,</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">table.attr =</span> <span class="cf">if</span> (is_html) <span class="st">'data-quarto-disable-processing="true"'</span> <span class="cf">else</span> <span class="cn">NULL</span>,</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>),</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers,</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">linesep =</span> <span class="cf">if</span> (is_latex) <span class="fu">c</span>(<span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">addlinespace"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">addlinespace"</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>) <span class="cf">else</span> <span class="st">""</span></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>      <span class="at">latex_options =</span> <span class="cf">if</span> (is_latex) <span class="fu">c</span>(<span class="st">"hold_position"</span>) <span class="cf">else</span> <span class="cn">NULL</span>,</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"condensed"</span>),</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">full_width =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">font_size =</span> <span class="cf">if</span> (is_latex) <span class="fl">8.5</span> <span class="cf">else</span> <span class="dv">12</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="fu">footnote</span>(</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">general =</span> note_text,</span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">general_title =</span> <span class="st">""</span>,</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">threeparttable =</span> is_latex,</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">footnote_as_chunk =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>      <span class="at">escape =</span> <span class="cn">FALSE</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    cycle_tbl,</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>),</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [2]:</pre></div><div id="tbl-cycle-length-scenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Baseline (<span class="math inline">\(M, k\)</span>) and modified (<span class="math inline">\(M^{\prime} \in {5, 7, 10, 14}\)</span>, <span class="math inline">\(k^{\prime} = R/M^{\prime}\)</span>) cycle lengths and macropanel sampling intensities across <span class="math inline">\(R = 70\)</span> micropanels for shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>) and extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>) variable annual effort (VAE) scenarios in Maine, Alabama, and Montana.
-</figcaption>
-<div aria-describedby="tbl-cycle-length-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table data-quarto-disable-processing="true" class="table table-striped table-condensed" style="font-size: 12px; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
- <thead>
-  <tr>
-   <th style="text-align:left;"> State </th>
-   <th style="text-align:center;"> $M$ </th>
-   <th style="text-align:center;"> $k$ </th>
-   <th style="text-align:left;"> Scenario </th>
-   <th style="text-align:center;"> $M^{\prime}$ </th>
-   <th style="text-align:center;"> $k^{\prime}$ </th>
-  </tr>
- </thead>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">Scenario =</span> <span class="fu">c</span>(</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline"</span>, ext_lbl, ext_lbl, ext_lbl,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    short_lbl, <span class="st">"Baseline"</span>, ext_lbl, ext_lbl,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    short_lbl, short_lbl, <span class="st">"Baseline"</span>, ext_lbl</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">M_prime =</span> <span class="fu">c</span>(</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">"10"</span>, <span class="st">"14"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">"14"</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"5"</span>, <span class="st">"7"</span>, <span class="st">""</span>, <span class="st">"14"</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">k_prime =</span> <span class="fu">c</span>(</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">""</span>, <span class="st">"10"</span>, <span class="st">"7"</span>, <span class="st">"5"</span>,</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">""</span>, <span class="st">"7"</span>, <span class="st">"5"</span>,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"14"</span>, <span class="st">"10"</span>, <span class="st">""</span>, <span class="st">"5"</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>col_headers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"State"</span>,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">m</span>(<span class="st">"M"</span>),</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">m</span>(<span class="st">"k"</span>),</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Scenario"</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">m</span>(mp),</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">m</span>(kp)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (is_latex) {</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  add_sp <span class="ot">&lt;-</span> <span class="fu">paste0</span>(B, <span class="st">"addlinespace"</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>(</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    cycle_tbl,</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"latex"</span>,</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>),</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers,</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">linesep =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, add_sp, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, add_sp, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">latex_options =</span> <span class="fu">c</span>(<span class="st">"hold_position"</span>),</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">font_size =</span> <span class="fl">8.5</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>()</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    cycle_tbl,</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>),</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> col_headers</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>()</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 38%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: center;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: center;"><span class="math inline">\(M^{\prime}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(k^{\prime}\)</span></th>
+</tr>
+</thead>
 <tbody>
-  <tr>
-   <td style="text-align:left;"> Maine </td>
-   <td style="text-align:center;"> 5 </td>
-   <td style="text-align:center;"> 14 </td>
-   <td style="text-align:left;"> Baseline </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 7 </td>
-   <td style="text-align:center;"> 10 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 10 </td>
-   <td style="text-align:center;"> 7 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 14 </td>
-   <td style="text-align:center;"> 5 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Alabama </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
-   <td style="text-align:center;"> 5 </td>
-   <td style="text-align:center;"> 14 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;"> 7 </td>
-   <td style="text-align:center;"> 10 </td>
-   <td style="text-align:left;"> Baseline </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 10 </td>
-   <td style="text-align:center;"> 7 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 14 </td>
-   <td style="text-align:center;"> 5 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Montana </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
-   <td style="text-align:center;"> 5 </td>
-   <td style="text-align:center;"> 14 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Shortened ($M^{\prime} &lt; M$) </td>
-   <td style="text-align:center;"> 7 </td>
-   <td style="text-align:center;"> 10 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;"> 10 </td>
-   <td style="text-align:center;"> 7 </td>
-   <td style="text-align:left;"> Baseline </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:center;">  </td>
-   <td style="text-align:left;"> Extended ($M^{\prime} &gt; M$) </td>
-   <td style="text-align:center;"> 14 </td>
-   <td style="text-align:center;"> 5 </td>
-  </tr>
+<tr class="odd">
+<td style="text-align: left;">Maine</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alabama</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Montana</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Shortened (<span class="math inline">\(M^{\prime} &lt; M\)</span>)</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Extended (<span class="math inline">\(M^{\prime} &gt; M\)</span>)</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">5</td>
+</tr>
 </tbody>
-<tfoot><tr><td style="padding: 0; " colspan="100%">
-<sup></sup> Note: $R = 70$ total micropanels across all states; $M$ is the nominal inventory cycle length (years); $k = R/M$ is the baseline number of micropanels per macropanel; $M^{\prime}$ is the modified inventory cycle length (years); and $k^{\prime} = R/M^{\prime}$ is the modified number of micropanels per macropanel. Baseline rows reflect each state's nominally prescribed annual panel design, for which $M^{\prime}$ and $k^{\prime}$ are left blank.</td></tr></tfoot>
 </table>
-</div>
+<p><span style="font-size: 0.85em;">Note: <span class="math inline">\(R = 70\)</span> total micropanels across all states; <span class="math inline">\(M\)</span> is the nominal inventory cycle length (years); <span class="math inline">\(k = R/M\)</span> is the baseline number of micropanels per macropanel; <span class="math inline">\(M^{\prime}\)</span> is the modified inventory cycle length (years); and <span class="math inline">\(k^{\prime} = R/M^{\prime}\)</span> is the modified number of micropanels per macropanel. Baseline rows reflect each state’s nominally prescribed annual panel design, for which <span class="math inline">\(M^{\prime}\)</span> and <span class="math inline">\(k^{\prime}\)</span> are left blank.</span></p>
 </div>
 </figure>
-</div></div>
-</div></div>
+</div>
 <!--##### A modified macropanel lookup function for extended and shortened cycle lengths
 
 To map any micropanel from its originally prescribed macropanel $P_m$ to its 
@@ -556,28 +531,6 @@ and $\lceil \cdot \rceil$ represents the ceiling function described above. -->
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -594,9 +547,6 @@ and $\lceil \cdot \rceil$ represents the ceiling function described above. -->
           }
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };

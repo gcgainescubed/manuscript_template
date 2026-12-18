@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
     <meta charset="utf-8">
-    <meta name="generator" content="quarto-1.12.3">
+    <meta name="generator" content="quarto-1.11.9">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -25,27 +25,7 @@
         margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
         vertical-align: middle;
       }
-      @media print {
-        html {
-          color-scheme: light only;
-        }
-        html, body, pre, code {
-          background-color: transparent;
-        }
-        body, a, a:visited, blockquote {
-          color: black;
-        }
-        pre, code {
-          padding: 0;
-        }
-        p, h2, h3 {
-          orphans: 3;
-          widows: 3;
-        }
-        h2, h3, h4 {
-          page-break-after: avoid;
-        }
-      }    </style>
+    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -61,15 +41,12 @@
         border-bottom: solid 1px;
       }
 
-      /* The title sits on the theme's primary background, so it inherits the
-         header's contrasting text color instead of the theme heading color */
       #quarto-embed-header h6 {
         font-size: 1.1em;
         padding-top: 0.6em;
         margin-left: 1em;
         margin-right: 1em;
         font-weight: 400;
-        color: inherit;
       }
 
       #quarto-embed-header a.quarto-back-link,
@@ -156,10 +133,10 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-93a94ed70b18b7a75be26843297f5c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-203d8334f7775b59fb1684e64fd01248.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -169,52 +146,31 @@
       </head>
 
   <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
-    <nav id="quarto-embed-header" class="headroom fixed-top text-bg-primary" aria-labelledby="quarto-embed-title">
+    <nav id="quarto-embed-header" class="headroom fixed-top bg-primary" aria-labelledby="quarto-embed-title">
 
       <a href="../index.html" onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
-      <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> What should the discussion contain?</h6>
+      <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> discussion.qmd</h6>
 
             <a href="../notebooks/discussion.qmd" class="btn btn-primary quarto-download-embed" download="discussion.qmd">Download Source</a>
           </nav>
 
      <div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
 <div id="quarto-sidebar-toc-left" class="sidebar toc-left">
-  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#what-should-the-discussion-contain" id="toc-what-should-the-discussion-contain" class="nav-link active" data-scroll-target="#what-should-the-discussion-contain">What should the discussion contain?</a></li>
-  </ul>
-</nav>
+  
 </div>
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
-<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">      <!-- ---
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">    <!-- ---
 title: "discussion" (commenting out title to keep it from replacing main title when this .qmd included in main .qmd)
 --- -->
-<section id="what-should-the-discussion-contain" class="level3">
-<h3 class="anchored" data-anchor-id="what-should-the-discussion-contain">What should the discussion contain?</h3>
-<p>Some things to consider:</p>
-<ul>
-<li>Absolute deviation of simulated volume estimates from realized estimates was greater in regions with faster growth rates.</li>
-<li>Directions of relationships between realized estimates and simulated estimates across VAE regimens can vary with regional disturbance regimes (e.g, MT).</li>
-<li>SE expressed as a percentage of the estimated total (CV), a common way to communicate uncertainty in official estimates, increased with decreased simulated total estimates for fast/slow start and shortened/extended cycle lengths, and vice versa.</li>
-<li>The increase in CV associated with a fixed number of dropped micropanels per macropanel was higher (and more variable) in states with longer inventory cycles.</li>
-<li>Severe sampling reductions in long-cycle states (such as <span class="math inline">\(d = 3\)</span> in Montana, a 42.9% sample reduction) can deplete individual poststrata below the <span class="math inline">\((n_h \geq 2)\)</span> threshold required for design-based variance estimation, necessitating poststratum collapsing or re-stratification protocols if aggressive micropanel exclusions are ever implemented operationally.</li>
-<li>We could have developed a more complex way to simulate plot-level volume shifts resulting from<br>
-expedited or delayed remeasurement, including potentially by using tree-level growth and yield models or “linear state-space models”. But, the primary analytical objective of this study wasn’t to propose or investigate a sophisticated way to model volume accumulation or loss. The objective was to devise a simple and preliminary assessment of possible anticipated statistical implications of operational implementation of VAE in the FIA program.</li>
-<li>Micropanels can be (and are being) used to increase logistical flexibility (including with <span class="math inline">\(R = 140\)</span> in PNWRS FIA).</li>
-<li>This isn’t a trivial matter - there are statistical consequences (some more predictable than others), and they need to be weighed against budgetary, workforce, and many other considerations.</li>
-<li>More research is needed to
-<ul>
-<li>Assess outcomes on forest area estimates, ratio-of-means estimates, other attributes, and other parameters, e.g., change.</li>
-<li>Assess outcomes for other states and domains, including small domains</li>
-<li>Possibly improve methods for simulating plot-level change rather than<br>
-sampling from <span class="math inline">\(\hat{G}\)</span> observed empirically between <span class="math inline">\(\mathcal{P}_{M_0}\)</span> and <span class="math inline">\(\mathcal{P}_{M_1}\)</span></li>
-</ul></li>
-<li>The development of new estimators that flexibly assimilate time-dynamic measurement data for inference on forest population parameters will likely proliferate as a research topic area in national forest inventories in the coming years. Another objective of this research was to develop a foundational notation, linking inherently time-invariant permanent sample locations with inherently time-dependent measurements of forest traits observed at those locations, and expressing the status-quo estimators through a slightly modified lens, that could be used to support this work.</li>
-</ul>
-</section>
+<p>Our simulations demonstrate that while disaggregating FIA’s annual panel design into micropanels offers substantial operational flexibility, modifying annual sampling intensity introduces systematic shifts in cycle-wide volume estimates and their precision that vary by regional forest dynamics and prescribed cycle length. Across all three states, the magnitude of deviation between simulated total volume estimates and realized operational estimates scaled with underlying rates of net volume change. Because Alabama encompasses highly productive southern pine plantations and mesic hardwoods with rapid volume accumulation, shifting micropanels forward or backward produced larger absolute percentage deviations in total volume than in slower-growing northern forests in Maine.</p>
+<p>More importantly, the direction of volume deviation under temporal shifting was governed by the balance between regional growth and disturbance regimes. In Maine and Alabama, where the positive densities of empirical annualized volume change distributions are larger, delaying plot measurements under slow-start or extended-cycle regimens allowed plots to accumulate additional volume, shifting simulated totals upward relative to realized estimates. Conversely, expediting measurements under fast-start or shortened-cycle regimens truncated volume accumulation and shifted totals downward. In Montana, however, this relationship inverted: delayed measurements yielded lower simulated volume totals, while expedited measurements yielded higher totals. As shown in <span class="citation" data-cites="fig-g-hat">@fig-g-hat</span>, Montana was the only state with a negative empirical mean annualized volume change and a median nearly an order of magnitude smaller than that of Maine, likely reflecting slow tree growth combined with high rates of fire and other forest disturbances.</p>
+<p>Consequently, under our simulation framework, delaying plot visits in Montana prolonged exposure to episodic or chronic volume loss, whereas expediting visits spared plots from disturbance. For FIA analysts and stakeholders, this inversion underscores that VAE-induced time-lag effects cannot be assumed to bias estimates uniformly upward or downward across regions; rather, they interact directly with local disturbance ecology, to extents that may vary more widely if other states were introduced to the analysis.</p>
+<p>Patterns in relative precision, expressed as the coefficient of variation (<span class="math inline">\(CV\%\)</span>), reflected both denominator effects and sampling intensity reductions. Under the slow-start, fast-start, and cycle-length modification scenarios, overall sampling intensities remained constant (<span class="math inline">\(R=70\)</span> micropanels), so shifts in <span class="math inline">\(CV\%\)</span> were driven primarily by changes in the estimated volume total in the denominator of <span class="citation" data-cites="eq-se-pct">@eq-se-pct</span>—increasing when simulated totals declined and decreasing when totals rose—alongside added variance from stochastic growth adjustments under multi-year cycle extensions. In contrast, under the dropped micropanel scenarios, precision loss was driven directly by reductions in sample size (<span class="math inline">\(n\)</span>) and was markedly more severe and variable in states with longer nominal inventory cycles. Because each macropanel in a 10-year cycle contains fewer micropanels <span class="math inline">\(k = 7\)</span> than in a 7-year <span class="math inline">\(k = 10\)</span> or 5-year <span class="math inline">\(k = 14\)</span> cycle, dropping a fixed number of micropanels (<span class="math inline">\(d\)</span>) per macropanel removes a substantially larger proportion of the total sample in Montana (<span class="math inline">\(14.3\%\)</span> per dropped micropanel) than in Alabama (<span class="math inline">\(10.0\%\)</span>) or Maine (<span class="math inline">\(7.1\%\)</span>).</p>
+<p>Furthermore, severe reductions in long-cycle states—specifically (<span class="math inline">\(d=3\)</span>) in Montana, representing a <span class="math inline">\(42.9\%\)</span> reduction in sampling intensity—depleted individual estimation-unit poststrata below the <span class="math inline">\(n_h \geq 2\)</span> minimum required by <span class="citation" data-cites="eq-var-mu-hat-h">@eq-var-mu-hat-h</span>, rendering design-based variance estimation undefined in 16 of 1,000 trials. If aggressive micropanel exclusions are ever required operationally in western states, FIA will need explicit poststratum-collapsing or re-stratification protocols to maintain valid variance estimates.</p>
+<p>Several methodological caveats bound the interpretation of these results. To simulate volume trajectories for plots shifted forward or backward in time, we resampled empirical annualized plot-level differences (<span class="math inline">\(g_{i}\)</span>) observed between the preceding (<span class="math inline">\(\mathcal{P}_{M_{0}}\)</span>) and current (<span class="math inline">\(\mathcal{P}_{M_{1}}\)</span>) inventory cycles. We could have employed more complex projection mechanisms, such as individual-tree growth-and-yield simulators or linear state-space models. However, our primary analytical objective was not to develop a sophisticated biological growth model, but rather to construct a transparent, computationally tractable baseline assessment of the statistical consequences of operational VAE across contrasting regions. Notably, because empirical draws from <span class="math inline">\(\hat{G}\)</span> represent multi-year remeasurement averages, our linear scaling approach may smooth over non-linear stand dynamics or acute single-year disturbance pulses, and future work could perhaps evaluate alternative simulation mechanisms alongside empirical resampling.</p>
+<p>Operationally, micropanels are already proving valuable for managing field logistics in FIA. And, in the Pacific Northwest Research Station FIA unit, where <span class="math inline">\(R = 140\)</span> micropanels provide even finer scheduling granularity than the <span class="math inline">\(R = 70\)</span> structure evaluated here. Nevertheless, our findings show that VAE is not statistically neutral. Shifting or dropping micropanels alters the temporal window and precision of official cycle-wide estimates in predictable yet region-specific ways that must be weighed carefully against workforce capacity, travel costs, and reporting deadlines.</p>
+<p>Future research should expand this evaluation beyond total state-scale net merchantable volume to examine forest area estimates, ratio-of-means estimators, growth and removal components, and small areas where reduced annual sample sizes may amplify variance inflation. Finally, as national forest inventories increasingly contend with irregular measurement schedules, estimators that explicitly incorporate time-dynamic data—such as mixed estimators, model-assisted approaches, or post-hoc panel weighting (<span class="math inline">\(w_m \neq 1\)</span>) will likely become of increasing interest. The foundational notation developed here, which separates time-invariant spatial partitions from time-dependent forest measurements and frames standard FIA estimators within that structure, provides a common mathematical language to support the development and testing of such estimators.</p>
      </main>
 <!-- /main column -->  <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -290,28 +246,6 @@ sampling from <span class="math inline">\(\hat{G}\)</span> observed empirically 
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -328,9 +262,6 @@ sampling from <span class="math inline">\(\hat{G}\)</span> observed empirically 
           }
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };

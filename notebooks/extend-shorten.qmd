@@ -15,8 +15,8 @@ $M^{\prime} \in \{5,7,10,14\}, \ M^{\prime} \neq M$, where $M^{\prime}$ is still
 a factor of $R$, and the modified macropanel sampling intensity is $k^\prime = \frac{R}{M^\prime}$. 
 If $M^{\prime} > M$ the cycle length is extended, and the annual effort $k^\prime$ is
 reduced ($k^\prime < k$). Conversely, if $M^{\prime} < M$ the cycle length is shortened, and the 
-annual effort in each newly configured macropanel $P^\prime_{m^\prime}$ (in 
-the modified cycle $\mathcal{P}^\prime_{M^\prime}$) is increased ($k^\prime > k$).
+annual effort in each newly configured macropanel $P_{m^\prime}$ 
+(in the modified cycle $\mathcal{P}_{M^\prime}$) is increased ($k^\prime > k$).
 
 ##### A modified macropanel lookup function for extended and shortened cycle lengths
 
@@ -34,7 +34,7 @@ $m \in \{1, \dots, M\}$ and its within-macropanel position $l \in \{1, \dots, k\
 rather than its global index $r$, this mapping can equivalently be evaluated via 
 $r = (m - 1)k + l$, yielding $f^\prime((m - 1)k + l)$.
 
-Table @tbl-cycle-length-scenarios describes the extended and shortened cycle lengths
+@tbl-cycle-length-scenarios describes the extended and shortened cycle lengths
 investigated for each state and nominally prescribed cycle length.
 
 {{< include /notebooks/_ext_short_table.qmd >}}
